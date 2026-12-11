@@ -115,7 +115,7 @@
             text-decoration-thickness: 1px;
             text-underline-offset: 3px;
             text-decoration-color: #9fa4b0;
-            transition: color 0.15s ease, text-decoration-color 0.15s ease;
+            transition: all 0.2s ease;
         }
         .editorial-link:hover {
             text-decoration-color: #151618;
@@ -136,19 +136,19 @@
             background: transparent;
         }
 
-        /* Fast repeatable entrance & tab-click transition animation */
+        /* Repeatable entrance & tab-click transition animation */
         @keyframes editorialFadeSlide {
             0% {
                 opacity: 0;
-                transform: translate3d(0, 10px, 0);
+                transform: translateY(14px);
             }
             100% {
                 opacity: 1;
-                transform: translate3d(0, 0, 0);
+                transform: translateY(0);
             }
         }
         .tab-animate {
-            animation: editorialFadeSlide 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+            animation: editorialFadeSlide 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
 
         @media print {
@@ -168,10 +168,10 @@
         }
     </style>
 </head>
-<body class="bg-warmbg text-ink-800 dark:bg-darkbg dark:text-ink-200 font-sans antialiased">
+<body class="bg-warmbg text-ink-800 dark:bg-darkbg dark:text-ink-200 font-sans antialiased transition-colors duration-300">
 
     <!-- TOP MINIMALIST NAV BAR -->
-    <header class="no-print sticky top-0 z-40 bg-warmbg/90 dark:bg-darkbg/90 backdrop-blur-md border-b border-ink-200/60 dark:border-ink-800/60">
+    <header class="no-print sticky top-0 z-40 bg-warmbg/90 dark:bg-darkbg/90 backdrop-blur-md border-b border-ink-200/60 dark:border-ink-800/60 transition-colors">
         <div class="max-w-4xl mx-auto px-6 h-16 flex items-center justify-between">
             <a href="index.html#about" class="nav-tab inline-flex items-center gap-2.5 text-base font-serif font-medium tracking-tight text-ink-900 dark:text-ink-50 hover:opacity-80 transition-opacity">
                 <span class="font-mono text-xs px-1.5 py-0.5 rounded border border-accent text-accent dark:border-accent-dark dark:text-accent-dark">MF</span>
@@ -840,8 +840,13 @@
 
         if (themeToggleBtn) {
             themeToggleBtn.addEventListener('click', () => {
-                document.documentElement.classList.toggle('dark');
-                localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+                if (document.documentElement.classList.contains('dark')) {
+                    document.documentElement.classList.remove('dark');
+                    localStorage.setItem('theme', 'light');
+                } else {
+                    document.documentElement.classList.add('dark');
+                    localStorage.setItem('theme', 'dark');
+                }
                 if (typeof initParticles === 'function') initParticles();
             });
         }
@@ -862,11 +867,10 @@
         });
     </script>
 
-    <!-- FAST, RESPONSIVE POINTILLIST PORTRAIT CANVAS (DARK & LIGHT THEME SUPPORTED) -->
+    <!-- PURE POINTILLIST PARTICLE CANVAS & TAB TRANSITION SCRIPT -->
     <script>
         const canvas = document.getElementById('particle-canvas');
         const ctx = canvas.getContext('2d');
-        const pixelCache = {};
         let particles = [];
         let animationFrameId = null;
         let mouse = { x: -1000, y: -1000, radius: 50 };
@@ -896,13 +900,13 @@
 
             scatter() {
                 const angle = Math.random() * Math.PI * 2;
-                const dist = Math.random() * 180 + 50;
+                const dist = Math.random() * 240 + 80;
                 this.x = this.originX + Math.cos(angle) * dist;
                 this.y = this.originY + Math.sin(angle) * dist;
-                this.vx = (Math.random() - 0.5) * 4;
-                this.vy = (Math.random() - 0.5) * 4;
-                this.ease = 0.065;
-                this.friction = 0.87;
+                this.vx = (Math.random() - 0.5) * 5;
+                this.vy = (Math.random() - 0.5) * 5;
+                this.ease = Math.random() * 0.038 + 0.032;
+                this.friction = 0.88;
             }
 
             update() {
@@ -920,8 +924,8 @@
                 if (distToMouse < mouse.radius) {
                     const force = (mouse.radius - distToMouse) / mouse.radius;
                     const angle = Math.atan2(my, mx);
-                    this.vx += Math.cos(angle) * force * 10;
-                    this.vy += Math.sin(angle) * force * 10;
+                    this.vx += Math.cos(angle) * force * 12;
+                    this.vy += Math.sin(angle) * force * 12;
                 }
 
                 this.x += this.vx;
@@ -945,58 +949,20 @@
         function triggerEntranceAnimation(targetElement) {
             if (!targetElement) return;
             targetElement.classList.remove('tab-animate');
-            void targetElement.offsetWidth;
+            void targetElement.offsetWidth; // force reflow so animation replays every time
             targetElement.classList.add('tab-animate');
-        }
-
-        function getPortraitSrc(isDark) {
-            return isDark ? "profile-dark.jpg" : "profile-light.jpg";
-        }
-
-        function buildParticlesFromData(imgData, dotColor) {
-            const list = [];
-            const step = 3;
-            for (let y = 0; y < canvas.height; y += step) {
-                for (let x = 0; x < canvas.width; x += step) {
-                    const idx = (y * canvas.width + x) * 4;
-                    if (imgData[idx + 3] < 20) continue;
-
-                    const lum = imgData[idx] * 0.299 + imgData[idx + 1] * 0.587 + imgData[idx + 2] * 0.114;
-                    const darkness = 1 - (lum / 255);
-
-                    if (darkness > 0.1) {
-                        const weighted = Math.pow(darkness, 0.72);
-                        const prob = Math.min(0.95, weighted * 0.85 + 0.08);
-                        if (Math.random() < prob) {
-                            const jx = x + (Math.random() - 0.5) * 1.2;
-                            const jy = y + (Math.random() - 0.5) * 1.2;
-                            const radius = Math.max(0.65, Math.min(1.55, weighted * 1.15 + 0.4));
-                            const alpha = Math.max(0.2, Math.min(0.95, weighted * 0.8 + 0.15)).toFixed(2);
-                            list.push(new StippleDot(jx, jy, radius, alpha, dotColor));
-                        }
-                    }
-                }
-            }
-            return list;
         }
 
         function initParticles() {
             if (animationFrameId) cancelAnimationFrame(animationFrameId);
+            particles = [];
 
             const isDark = document.documentElement.classList.contains('dark');
-            const dotColor = isDark ? 'rgba(232, 236, 242, ' : 'rgba(21, 22, 24, ';
-            const targetSrc = getPortraitSrc(isDark);
+            const dotColor = isDark ? 'rgba(230, 233, 238, ' : 'rgba(21, 22, 24, ';
 
-            if (pixelCache[targetSrc]) {
-                particles = buildParticlesFromData(pixelCache[targetSrc], dotColor);
-                animate();
-                return;
-            }
-
-            particles = [];
             const img = new Image();
             img.crossOrigin = "anonymous";
-            img.src = targetSrc;
+            img.src = "profile.jpg";
 
             img.onload = () => {
                 const offCanvas = document.createElement('canvas');
@@ -1006,30 +972,34 @@
 
                 offCtx.drawImage(img, 0, 0, canvas.width, canvas.height);
                 const imgData = offCtx.getImageData(0, 0, canvas.width, canvas.height).data;
-                const cacheKey = img.src.endsWith("/profile.jpg") ? "profile.jpg" : targetSrc;
-                pixelCache[cacheKey] = imgData;
 
-                particles = buildParticlesFromData(imgData, dotColor);
+                const step = 2;
+                for (let y = 0; y < canvas.height; y += step) {
+                    for (let x = 0; x < canvas.width; x += step) {
+                        const idx = (y * canvas.width + x) * 4;
+                        const r = imgData[idx];
+                        const g = imgData[idx + 1];
+                        const b = imgData[idx + 2];
+                        const lum = (r * 0.299 + g * 0.587 + b * 0.114);
+
+                        if (lum > 24) {
+                            const norm = Math.min(1.0, (lum - 24) / 200);
+                            const prob = Math.pow(norm, 0.6) * 0.82 + 0.15;
+                            if (Math.random() < prob) {
+                                const jx = x + (Math.random() - 0.5) * 1.5;
+                                const jy = y + (Math.random() - 0.5) * 1.5;
+                                const radius = Math.max(0.55, Math.min(1.35, norm * 1.0 + 0.45));
+                                const alpha = Math.min(0.9, norm * 0.7 + 0.35).toFixed(2);
+                                particles.push(new StippleDot(jx, jy, radius, alpha, dotColor));
+                            }
+                        }
+                    }
+                }
                 animate();
             };
 
             img.onerror = () => {
-                if (!targetSrc.endsWith("profile.jpg")) {
-                    const fallbackImg = new Image();
-                    fallbackImg.crossOrigin = "anonymous";
-                    fallbackImg.src = "profile.jpg";
-                    fallbackImg.onload = () => {
-                        const offCanvas = document.createElement('canvas');
-                        const offCtx = offCanvas.getContext('2d');
-                        offCanvas.width = canvas.width;
-                        offCanvas.height = canvas.height;
-                        offCtx.drawImage(fallbackImg, 0, 0, canvas.width, canvas.height);
-                        const imgData = offCtx.getImageData(0, 0, canvas.width, canvas.height).data;
-                        pixelCache["profile.jpg"] = imgData;
-                        particles = buildParticlesFromData(imgData, dotColor);
-                        animate();
-                    };
-                }
+                console.warn("profile.jpg not found in root.");
             };
         }
 
@@ -1045,13 +1015,16 @@
         window.addEventListener('DOMContentLoaded', () => {
             initParticles();
 
+            // Replay the initial transition animation on every click of any navigation tab
             document.querySelectorAll('.nav-tab').forEach(tab => {
                 tab.addEventListener('click', (e) => {
                     const href = tab.getAttribute('href') || '';
                     const hashIndex = href.indexOf('#');
 
+                    // Replay particle scatter-and-assemble transition
                     scatterAllParticles();
 
+                    // Replay section/page fade-in entrance transition
                     const mainEl = document.getElementById('mainContent');
                     triggerEntranceAnimation(mainEl);
 
