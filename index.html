@@ -953,18 +953,23 @@
             targetElement.classList.add('tab-animate');
         }
 
+        let portraitImg = null;
+        let portraitOpacity = 0;
+
         function initParticles() {
             if (animationFrameId) cancelAnimationFrame(animationFrameId);
             particles = [];
+            portraitOpacity = 0;
 
             const isDark = document.documentElement.classList.contains('dark');
-            const dotColor = isDark ? 'rgba(230, 233, 238, ' : 'rgba(21, 22, 24, ';
+            const dotColor = isDark ? 'rgba(240, 244, 248, ' : 'rgba(21, 22, 24, ';
 
             const img = new Image();
             img.crossOrigin = "anonymous";
             img.src = "profile.jpg";
 
             img.onload = () => {
+                portraitImg = img;
                 const offCanvas = document.createElement('canvas');
                 const offCtx = offCanvas.getContext('2d');
                 offCanvas.width = canvas.width;
@@ -973,23 +978,25 @@
                 offCtx.drawImage(img, 0, 0, canvas.width, canvas.height);
                 const imgData = offCtx.getImageData(0, 0, canvas.width, canvas.height).data;
 
-                const step = 2;
+                const step = 1.5;
                 for (let y = 0; y < canvas.height; y += step) {
                     for (let x = 0; x < canvas.width; x += step) {
-                        const idx = (y * canvas.width + x) * 4;
+                        const px = Math.floor(x);
+                        const py = Math.floor(y);
+                        const idx = (py * canvas.width + px) * 4;
                         const r = imgData[idx];
                         const g = imgData[idx + 1];
                         const b = imgData[idx + 2];
                         const lum = (r * 0.299 + g * 0.587 + b * 0.114);
 
-                        if (lum > 24) {
-                            const norm = Math.min(1.0, (lum - 24) / 200);
-                            const prob = Math.pow(norm, 0.6) * 0.82 + 0.15;
+                        if (lum > 12) {
+                            const norm = Math.min(1.0, (lum - 12) / 190);
+                            const prob = Math.pow(norm, 0.5) * 0.88 + 0.12;
                             if (Math.random() < prob) {
-                                const jx = x + (Math.random() - 0.5) * 1.5;
-                                const jy = y + (Math.random() - 0.5) * 1.5;
-                                const radius = Math.max(0.55, Math.min(1.35, norm * 1.0 + 0.45));
-                                const alpha = Math.min(0.9, norm * 0.7 + 0.35).toFixed(2);
+                                const jx = x + (Math.random() - 0.5) * 1.1;
+                                const jy = y + (Math.random() - 0.5) * 1.1;
+                                const radius = Math.max(0.75, Math.min(1.6, norm * 1.15 + 0.55));
+                                const alpha = Math.min(0.96, norm * 0.65 + 0.35).toFixed(2);
                                 particles.push(new StippleDot(jx, jy, radius, alpha, dotColor));
                             }
                         }
@@ -1005,6 +1012,13 @@
 
         function animate() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
+            if (portraitImg) {
+                portraitOpacity = Math.min(0.42, portraitOpacity + 0.015);
+                ctx.save();
+                ctx.globalAlpha = portraitOpacity;
+                ctx.drawImage(portraitImg, 0, 0, canvas.width, canvas.height);
+                ctx.restore();
+            }
             for (let i = 0; i < particles.length; i++) {
                 particles[i].update();
                 particles[i].draw();
@@ -1022,6 +1036,7 @@
                     const hashIndex = href.indexOf('#');
 
                     // Replay particle scatter-and-assemble transition
+                    portraitOpacity = 0.08;
                     scatterAllParticles();
 
                     // Replay section/page fade-in entrance transition
