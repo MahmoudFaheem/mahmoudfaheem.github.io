@@ -6,7 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-
+    
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -15,8 +15,8 @@
             theme: {
                 extend: {
                     colors: {
-                        warmbg: '#f6f4ef',
-                        warmcard: '#fcfbf8',
+                        warmbg: '#faf9f6',
+                        warmcard: '#ffffff',
                         darkbg: '#0f1115',
                         darkcard: '#16181d',
                         ink: {
@@ -27,9 +27,9 @@
                             500: '#7c818c',
                             400: '#9fa4b0',
                             300: '#c5c9d3',
-                            200: '#e4e1da',
-                            100: '#efede7',
-                            50: '#f9f8f5',
+                            200: '#e2e5eb',
+                            100: '#f0f2f6',
+                            50: '#f8f9fa',
                         },
                         accent: {
                             DEFAULT: '#2a5b64',
@@ -52,17 +52,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-
+    
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
 
     <style>
-        html, body {
-            background-color: #f6f4ef;
-        }
-        html.dark, html.dark body {
-            background-color: #0f1115;
-        }
         ::selection {
             background-color: #2a5b64;
             color: #ffffff;
@@ -90,24 +84,8 @@
             width: 100%;
             height: auto;
             max-height: 480px;
-            background: #f6f4ef;
+            background: transparent;
         }
-
-        /* Smooth repeatable entrance & tab-click transition animation */
-        @keyframes editorialFadeSlide {
-            0% {
-                opacity: 0;
-                transform: translate3d(0, 12px, 0);
-            }
-            100% {
-                opacity: 1;
-                transform: translate3d(0, 0, 0);
-            }
-        }
-        .tab-animate {
-            animation: editorialFadeSlide 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
-        }
-
         @media print {
             body {
                 background: white !important;
@@ -128,7 +106,7 @@
 <body class="bg-warmbg text-ink-800 dark:bg-darkbg dark:text-ink-200 font-sans antialiased transition-colors duration-300">
 
     <!-- TOP MINIMALIST NAV BAR -->
-    <header class="no-print sticky top-0 z-40 bg-warmbg/90 dark:bg-darkbg/90 backdrop-blur-md border-b border-ink-200/70 dark:border-ink-800/60 transition-colors">
+    <header class="no-print sticky top-0 z-40 bg-warmbg/90 dark:bg-darkbg/90 backdrop-blur-md border-b border-ink-200/60 dark:border-ink-800/60 transition-colors">
         <div class="max-w-4xl mx-auto px-6 h-16 flex items-center justify-between">
             <a href="index.html" class="inline-flex items-center gap-2.5 text-base font-serif font-medium tracking-tight text-ink-900 dark:text-ink-50 hover:opacity-80 transition-opacity">
                 <span class="font-mono text-xs px-1.5 py-0.5 rounded border border-accent text-accent dark:border-accent-dark dark:text-accent-dark">MF</span>
@@ -138,11 +116,11 @@
             <!-- Desktop Links -->
             <nav aria-label="Primary Navigation" class="hidden md:flex items-center space-x-6 text-xs uppercase tracking-widest text-ink-600 dark:text-ink-400 font-medium">
                 <a href="index.html#about" class="hover:text-ink-900 dark:hover:text-ink-100 transition-colors">About</a>
-                <a href="research.html" class="hover:text-ink-900 dark:hover:text-ink-100 transition-colors">Research</a>
+                <a href="index.html#projects" class="hover:text-ink-900 dark:hover:text-ink-100 transition-colors">Research</a>
                 <a href="index.html#experience" class="hover:text-ink-900 dark:hover:text-ink-100 transition-colors">Experience</a>
                 <a href="index.html#activities" class="hover:text-ink-900 dark:hover:text-ink-100 transition-colors">Activities</a>
                 <a href="index.html#skills" class="hover:text-ink-900 dark:hover:text-ink-100 transition-colors">Skills</a>
-                <a href="cv.html" class="text-accent dark:text-accent-dark font-semibold transition-colors">CV</a>
+                <a href="cv.html" class="hover:text-ink-900 dark:hover:text-ink-100 transition-colors">CV</a>
                 <a href="index.html#contact" class="hover:text-ink-900 dark:hover:text-ink-100 transition-colors">Contact</a>
             </nav>
 
@@ -160,16 +138,16 @@
         <!-- Mobile Drawer -->
         <div id="mobileMenu" class="hidden md:hidden px-6 pt-2 pb-6 border-b border-ink-200 dark:border-ink-800 bg-warmbg dark:bg-darkbg text-sm space-y-3 font-serif">
             <a href="index.html#about" class="mobile-link block py-1 text-ink-700 dark:text-ink-300">About</a>
-            <a href="research.html" class="mobile-link block py-1 text-ink-700 dark:text-ink-300">Research &amp; Projects</a>
+            <a href="index.html#projects" class="mobile-link block py-1 text-ink-700 dark:text-ink-300">Research &amp; Projects</a>
             <a href="index.html#experience" class="mobile-link block py-1 text-ink-700 dark:text-ink-300">Experience</a>
             <a href="index.html#activities" class="mobile-link block py-1 text-ink-700 dark:text-ink-300">Publications &amp; Activities</a>
             <a href="index.html#skills" class="mobile-link block py-1 text-ink-700 dark:text-ink-300">Technical Skills</a>
-            <a href="cv.html" class="mobile-link block py-1 text-accent dark:text-accent-dark font-medium">Curriculum Vitae</a>
+            <a href="cv.html" class="mobile-link block py-1 text-ink-700 dark:text-ink-300">Curriculum Vitae</a>
             <a href="index.html#contact" class="mobile-link block py-1 text-ink-700 dark:text-ink-300">Contact</a>
         </div>
     </header>
 
-    <main id="mainContent" class="tab-animate max-w-3xl mx-auto px-6 py-12 sm:py-16 space-y-10 font-serif">
+    <main class="max-w-3xl mx-auto px-6 py-12 sm:py-16 space-y-10 font-serif">
         <!-- Top Print Action Bar -->
         <div class="no-print flex flex-wrap items-center justify-between gap-4 border-b border-ink-200 dark:border-ink-800 pb-4 font-sans">
             <a href="index.html" class="text-xs font-mono text-ink-500 hover:text-ink-900 dark:hover:text-ink-100">&larr; Back to Portfolio</a>
@@ -179,7 +157,7 @@
             </button>
         </div>
 
-        <!-- CV Header -->
+        <!-- CV Header (Email & Links only, phone omitted for web privacy) -->
         <div class="text-center space-y-2 border-b border-ink-200 dark:border-ink-800 pb-6">
             <h1 class="text-2xl sm:text-3xl font-serif uppercase tracking-wider font-semibold text-ink-900 dark:text-white">
                 Mahmoud Faheem Mohamed Faheem
@@ -199,7 +177,8 @@
                 <a href="https://twitter.com/faheemmfm" target="_blank" rel="noopener noreferrer" class="editorial-link">X (@faheemmfm)</a>
             </div>
             <p class="text-xs font-serif italic text-ink-700 dark:text-ink-300 pt-2 max-w-xl mx-auto">
-                Graduate student with training in bioinformatics, microbial genomics, metagenomics, and antimicrobial resistance analysis.
+                Graduate student with  training in bioinformatics, microbial genomics, metagenomics,
+and antimicrobial resistance analysis.
             </p>
         </div>
 
@@ -431,12 +410,11 @@
             </h2>
             <ul class="text-xs font-sans space-y-1 list-disc list-inside text-ink-700 dark:text-ink-300">
                 <li>Member, Applied Microbiology International (AMI)</li>
-            </ul>
         </section>
     </main>
 
     <!-- FOOTER -->
-    <footer class="no-print mt-20 border-t border-ink-200/70 dark:border-ink-800/60 py-8 bg-warmbg dark:bg-darkbg text-xs font-mono text-ink-500">
+    <footer class="no-print mt-20 border-t border-ink-200/60 dark:border-ink-800/60 py-8 bg-warmbg dark:bg-darkbg text-xs font-mono text-ink-500">
         <div class="max-w-4xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
             <div>
                 &copy; <span id="yearSpan"></span> Mahmoud Faheem Mohamed Faheem
@@ -470,6 +448,7 @@
                     document.documentElement.classList.add('dark');
                     localStorage.setItem('theme', 'dark');
                 }
+                if (typeof initParticles === 'function') initParticles();
             });
         }
 
