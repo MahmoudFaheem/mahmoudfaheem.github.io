@@ -950,7 +950,7 @@
         }
 
         function getPortraitSrc(isDark) {
-            return isDark ? "profile.jpg" : "profile-light.jpg";
+            return isDark ? "profile-dark.jpg" : "profile-light.jpg";
         }
 
         function buildParticlesFromData(imgData, dotColor) {
@@ -1006,7 +1006,8 @@
 
                 offCtx.drawImage(img, 0, 0, canvas.width, canvas.height);
                 const imgData = offCtx.getImageData(0, 0, canvas.width, canvas.height).data;
-                pixelCache[img.src.endsWith("profile.jpg") ? "profile.jpg" : targetSrc] = imgData;
+                const cacheKey = img.src.endsWith("/profile.jpg") ? "profile.jpg" : targetSrc;
+                pixelCache[cacheKey] = imgData;
 
                 particles = buildParticlesFromData(imgData, dotColor);
                 animate();
