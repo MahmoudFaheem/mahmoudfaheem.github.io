@@ -867,7 +867,7 @@
         });
     </script>
 
-    <!-- PURE POINTILLIST PARTICLE CANVAS & TAB TRANSITION SCRIPT -->
+    <!-- FIXED POINTILLIST PORTRAIT CANVAS (DARKNESS-MAPPED STIPPLING + LIGHT/DARK IMAGE SWITCHING) -->
     <script>
         const canvas = document.getElementById('particle-canvas');
         const ctx = canvas.getContext('2d');
@@ -900,11 +900,11 @@
 
             scatter() {
                 const angle = Math.random() * Math.PI * 2;
-                const dist = Math.random() * 240 + 80;
+                const dist = Math.random() * 220 + 60;
                 this.x = this.originX + Math.cos(angle) * dist;
                 this.y = this.originY + Math.sin(angle) * dist;
-                this.vx = (Math.random() - 0.5) * 5;
-                this.vy = (Math.random() - 0.5) * 5;
+                this.vx = (Math.random() - 0.5) * 4.5;
+                this.vy = (Math.random() - 0.5) * 4.5;
                 this.ease = Math.random() * 0.038 + 0.032;
                 this.friction = 0.88;
             }
@@ -949,7 +949,7 @@
         function triggerEntranceAnimation(targetElement) {
             if (!targetElement) return;
             targetElement.classList.remove('tab-animate');
-            void targetElement.offsetWidth; // force reflow so animation replays every time
+            void targetElement.offsetWidth;
             targetElement.classList.add('tab-animate');
         }
 
@@ -963,7 +963,7 @@
             particles = [];
 
             const isDark = document.documentElement.classList.contains('dark');
-            const dotColor = isDark ? 'rgba(230, 233, 238, ' : 'rgba(21, 22, 24, ';
+            const dotColor = isDark ? 'rgba(232, 236, 242, ' : 'rgba(21, 22, 24, ';
 
             const img = new Image();
             img.crossOrigin = "anonymous";
@@ -978,23 +978,31 @@
                 offCtx.drawImage(img, 0, 0, canvas.width, canvas.height);
                 const imgData = offCtx.getImageData(0, 0, canvas.width, canvas.height).data;
 
+                // Map stipple density & dot size to DARKNESS (1 - luminance/255) so
+                // hair, eyes, facial contours, and shaded areas render cleanly without blown-out white holes.
                 const step = 2;
                 for (let y = 0; y < canvas.height; y += step) {
                     for (let x = 0; x < canvas.width; x += step) {
                         const idx = (y * canvas.width + x) * 4;
+                        const a = imgData[idx + 3];
+                        if (a < 20) continue;
+
                         const r = imgData[idx];
                         const g = imgData[idx + 1];
                         const b = imgData[idx + 2];
-                        const lum = (r * 0.299 + g * 0.587 + b * 0.114);
+                        const lum = r * 0.299 + g * 0.587 + b * 0.114;
 
-                        if (lum > 24) {
-                            const norm = Math.min(1.0, (lum - 24) / 200);
-                            const prob = Math.pow(norm, 0.6) * 0.82 + 0.15;
+                        // Darkness from 0 (pure white) to 1 (pure black)
+                        const darkness = 1 - (lum / 255);
+
+                        if (darkness > 0.08) {
+                            const weighted = Math.pow(darkness, 0.72);
+                            const prob = Math.min(0.95, weighted * 0.85 + 0.08);
                             if (Math.random() < prob) {
-                                const jx = x + (Math.random() - 0.5) * 1.5;
-                                const jy = y + (Math.random() - 0.5) * 1.5;
-                                const radius = Math.max(0.55, Math.min(1.35, norm * 1.0 + 0.45));
-                                const alpha = Math.min(0.9, norm * 0.7 + 0.35).toFixed(2);
+                                const jx = x + (Math.random() - 0.5) * 1.2;
+                                const jy = y + (Math.random() - 0.5) * 1.2;
+                                const radius = Math.max(0.55, Math.min(1.5, weighted * 1.15 + 0.35));
+                                const alpha = Math.max(0.18, Math.min(0.95, weighted * 0.82 + 0.14)).toFixed(2);
                                 particles.push(new StippleDot(jx, jy, radius, alpha, dotColor));
                             }
                         }
@@ -1007,7 +1015,7 @@
                 if (!img.src.endsWith("profile.jpg")) {
                     img.src = "profile.jpg";
                 } else {
-                    console.warn("profile.jpg not found in root.");
+                    console.warn("Portrait image not found in root.");
                 }
             };
         }
@@ -1024,16 +1032,13 @@
         window.addEventListener('DOMContentLoaded', () => {
             initParticles();
 
-            // Replay the initial transition animation on every click of any navigation tab
             document.querySelectorAll('.nav-tab').forEach(tab => {
                 tab.addEventListener('click', (e) => {
                     const href = tab.getAttribute('href') || '';
                     const hashIndex = href.indexOf('#');
 
-                    // Replay particle scatter-and-assemble transition
                     scatterAllParticles();
 
-                    // Replay section/page fade-in entrance transition
                     const mainEl = document.getElementById('mainContent');
                     triggerEntranceAnimation(mainEl);
 
