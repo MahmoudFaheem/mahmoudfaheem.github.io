@@ -880,13 +880,13 @@
 
     </main>
 
-    <!-- VIEW-ONLY SLIDE VIEWER MODAL (NO DOWNLOAD BUTTON) -->
-    <div id="slideViewerModal" class="no-print hidden fixed inset-0 z-50 bg-ink-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <!-- VIEW-ONLY SLIDE VIEWER MODAL (PROTECTED VIEWING) -->
+    <div id="slideViewerModal" oncontextmenu="return false;" class="no-print hidden fixed inset-0 z-50 bg-ink-900/75 backdrop-blur-sm flex items-center justify-center p-4 select-none">
         <div class="bg-warmcard dark:bg-darkcard border border-ink-200 dark:border-ink-800 rounded-lg w-full max-w-4xl h-[82vh] flex flex-col overflow-hidden shadow-xl">
             <div class="px-5 py-3 border-b border-ink-200 dark:border-ink-800 flex items-center justify-between gap-4">
                 <div class="min-w-0">
                     <span class="text-[10px] font-mono uppercase tracking-wider text-accent dark:text-accent-dark block">
-                        Presentation Viewer (View Only)
+                        Presentation Viewer &bull; Protected View
                     </span>
                     <h3 id="slideViewerTitle" class="text-sm font-serif font-medium text-ink-900 dark:text-ink-50 truncate"></h3>
                 </div>
@@ -895,10 +895,7 @@
                 </button>
             </div>
             <div class="flex-1 bg-warmbg dark:bg-darkbg flex flex-col">
-                <iframe id="slideViewerFrame" title="Slide Presentation Viewer" class="w-full flex-1 border-0" src=""></iframe>
-                <div class="px-5 py-2.5 border-t border-ink-200 dark:border-ink-800 text-[11px] font-mono text-ink-500">
-                    Note: Embedded PPTX viewing requires a publicly hosted file URL (such as your live GitHub Pages URL) for Office Web Viewer to render slides inline without downloading.
-                </div>
+                <iframe id="slideViewerFrame" title="Slide Presentation Viewer" sandbox="allow-scripts allow-same-origin allow-forms" class="w-full flex-1 border-0" src=""></iframe>
             </div>
         </div>
     </div>
@@ -1150,8 +1147,21 @@
                     if (e.target === slideModal) closeSlideModal();
                 });
             }
+            const slidesRail = document.getElementById('slides-rail');
+            if (slidesRail) {
+                slidesRail.addEventListener('contextmenu', (e) => e.preventDefault());
+                slidesRail.addEventListener('dragstart', (e) => e.preventDefault());
+            }
+            if (slideModal) {
+                slideModal.addEventListener('dragstart', (e) => e.preventDefault());
+            }
+
             document.addEventListener('keydown', (e) => {
                 if (e.key === 'Escape') closeSlideModal();
+                const isModalOpen = slideModal && !slideModal.classList.contains('hidden');
+                if (isModalOpen && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+                    e.preventDefault();
+                }
             });
         });
     </script>
