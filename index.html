@@ -283,10 +283,10 @@
         </section>
 
         <!-- MAIN CONTENT + RIGHT-SIDE SLIDE RAIL (wlab.bio/#news style) -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-start">
 
-            <!-- LEFT PRIMARY COLUMN (8 cols) -->
-            <div class="lg:col-span-9 space-y-20 sm:space-y-24">
+            <!-- LEFT PRIMARY COLUMN -->
+            <div class="sm:col-span-8 lg:col-span-9 space-y-16 sm:space-y-20 lg:space-y-24">
 
         <!-- 2. RESEARCH & PROJECTS (CENTERPIECE) -->
         <section id="projects" class="space-y-8 scroll-mt-20">
@@ -831,7 +831,7 @@
             </div>
 
             <!-- RIGHT SIDE RAIL (wlab.bio/#news style: clean chronological/curated list, view-only slides) -->
-            <aside id="slides-rail" aria-label="Selected Presentations" class="order-first lg:order-none lg:col-span-3 lg:pl-4 lg:sticky lg:top-24 space-y-6">
+            <aside id="slides-rail" aria-label="Selected Presentations" class="sm:col-span-4 lg:col-span-3 sm:pl-2 lg:pl-4 sm:sticky sm:top-24 space-y-5">
                 <div class="border-b border-ink-200 dark:border-ink-800 pb-2.5 flex items-baseline justify-between">
                     <h2 class="text-lg font-serif text-ink-900 dark:text-ink-50 font-normal">
                         Selected Slides
@@ -926,10 +926,11 @@
 
         const themeToggleBtn = document.getElementById('themeToggle');
         function initTheme() {
-            if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-                document.documentElement.classList.add('dark');
-            } else {
+            const saved = localStorage.getItem('theme');
+            if (saved === 'light') {
                 document.documentElement.classList.remove('dark');
+            } else {
+                document.documentElement.classList.add('dark');
             }
         }
         initTheme();
