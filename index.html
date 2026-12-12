@@ -880,22 +880,45 @@
 
     </main>
 
-    <!-- VIEW-ONLY SLIDE VIEWER MODAL (PROTECTED VIEWING) -->
-    <div id="slideViewerModal" oncontextmenu="return false;" class="no-print hidden fixed inset-0 z-50 bg-ink-900/75 backdrop-blur-sm flex items-center justify-center p-4 select-none">
-        <div class="bg-warmcard dark:bg-darkcard border border-ink-200 dark:border-ink-800 rounded-lg w-full max-w-4xl h-[82vh] flex flex-col overflow-hidden shadow-xl">
+    <!-- HIGH-RESOLUTION PROTECTED SLIDESHOW MODAL -->
+    <div id="slideViewerModal" oncontextmenu="return false;" ondragstart="return false;" class="no-print hidden fixed inset-0 z-50 bg-ink-900/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 select-none">
+        <div id="slideModalCard" class="bg-warmcard dark:bg-darkcard border border-ink-200 dark:border-ink-800 rounded-lg w-full max-w-5xl h-[86vh] flex flex-col overflow-hidden shadow-2xl">
+            <!-- Top Bar -->
             <div class="px-5 py-3 border-b border-ink-200 dark:border-ink-800 flex items-center justify-between gap-4">
                 <div class="min-w-0">
                     <span class="text-[10px] font-mono uppercase tracking-wider text-accent dark:text-accent-dark block">
-                        Presentation Viewer &bull; Protected View
+                        Presentation Slideshow &bull; View Only
                     </span>
-                    <h3 id="slideViewerTitle" class="text-sm font-serif font-medium text-ink-900 dark:text-ink-50 truncate"></h3>
+                    <h3 id="slideViewerTitle" class="text-sm sm:text-base font-serif font-medium text-ink-900 dark:text-ink-50 truncate"></h3>
                 </div>
-                <button id="closeSlideViewer" type="button" aria-label="Close viewer" class="p-1.5 rounded hover:bg-ink-100 dark:hover:bg-ink-800 text-ink-600 dark:text-ink-400 cursor-pointer">
-                    <i data-lucide="x" class="w-4 h-4"></i>
+                <div class="flex items-center gap-2 shrink-0">
+                    <span id="slideCounterBadge" class="hidden text-xs font-mono text-ink-500 px-2 py-1 rounded bg-ink-100 dark:bg-ink-800"></span>
+                    <button id="toggleFullscreenSlide" type="button" title="Toggle Fullscreen" aria-label="Toggle Fullscreen" class="p-1.5 rounded hover:bg-ink-100 dark:hover:bg-ink-800 text-ink-600 dark:text-ink-400 cursor-pointer">
+                        <i data-lucide="maximize-2" class="w-4 h-4"></i>
+                    </button>
+                    <button id="closeSlideViewer" type="button" title="Close Slideshow" aria-label="Close viewer" class="p-1.5 rounded hover:bg-ink-100 dark:hover:bg-ink-800 text-ink-600 dark:text-ink-400 cursor-pointer">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- High-Resolution Image Slideshow Stage (Used when high-DPI slide PNGs are present) -->
+            <div id="hdImageStage" class="hidden flex-1 bg-ink-900 relative flex items-center justify-center overflow-hidden p-4">
+                <img id="hdSlideImage" src="" alt="Presentation Slide" draggable="false" class="max-w-full max-h-full object-contain rounded shadow-lg pointer-events-none" />
+                <button id="prevSlideBtn" type="button" aria-label="Previous slide" class="absolute left-4 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-ink-900/75 hover:bg-ink-900 text-white border border-white/15 transition cursor-pointer">
+                    <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                </button>
+                <button id="nextSlideBtn" type="button" aria-label="Next slide" class="absolute right-4 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-ink-900/75 hover:bg-ink-900 text-white border border-white/15 transition cursor-pointer">
+                    <i data-lucide="chevron-right" class="w-5 h-5"></i>
                 </button>
             </div>
-            <div class="flex-1 bg-warmbg dark:bg-darkbg flex flex-col">
-                <iframe id="slideViewerFrame" title="Slide Presentation Viewer" sandbox="allow-scripts allow-same-origin allow-forms" class="w-full flex-1 border-0" src=""></iframe>
+
+            <!-- Office Online High-DPI Embed Stage (Fallback for raw .pptx files) -->
+            <div id="officeEmbedStage" class="flex-1 bg-warmbg dark:bg-darkbg relative flex flex-col">
+                <div id="slideLoadingIndicator" class="hidden absolute inset-0 flex items-center justify-center bg-warmbg/90 dark:bg-darkbg/90 z-10 text-xs font-mono text-ink-500">
+                    Loading high-resolution slides&hellip;
+                </div>
+                <iframe id="slideViewerFrame" title="Slide Presentation Viewer" allowfullscreen class="w-full flex-1 border-0" src=""></iframe>
             </div>
         </div>
     </div>
@@ -943,18 +966,26 @@
         });
     </script>
 
-    <!-- PURE POINTILLIST PARTICLE CANVAS & TAB TRANSITION SCRIPT -->
+    <!-- CRISP HiDPI POINTILLIST PORTRAIT & SLIDESHOW SCRIPT -->
     <script>
         const canvas = document.getElementById('particle-canvas');
         const ctx = canvas.getContext('2d');
+        const LOGICAL_W = 440;
+        const LOGICAL_H = 589;
+        const DPR = Math.min(2, window.devicePixelRatio || 1);
+
+        canvas.width = LOGICAL_W * DPR;
+        canvas.height = LOGICAL_H * DPR;
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+
         let particles = [];
         let animationFrameId = null;
         let mouse = { x: -1000, y: -1000, radius: 50 };
 
         canvas.addEventListener('mousemove', (e) => {
             const rect = canvas.getBoundingClientRect();
-            const scaleX = canvas.width / rect.width;
-            const scaleY = canvas.height / rect.height;
+            const scaleX = LOGICAL_W / rect.width;
+            const scaleY = LOGICAL_H / rect.height;
             mouse.x = (e.clientX - rect.left) * scaleX;
             mouse.y = (e.clientY - rect.top) * scaleY;
         });
@@ -976,12 +1007,12 @@
 
             scatter() {
                 const angle = Math.random() * Math.PI * 2;
-                const dist = Math.random() * 240 + 80;
+                const dist = Math.random() * 200 + 60;
                 this.x = this.originX + Math.cos(angle) * dist;
                 this.y = this.originY + Math.sin(angle) * dist;
-                this.vx = (Math.random() - 0.5) * 5;
-                this.vy = (Math.random() - 0.5) * 5;
-                this.ease = Math.random() * 0.038 + 0.032;
+                this.vx = (Math.random() - 0.5) * 4.5;
+                this.vy = (Math.random() - 0.5) * 4.5;
+                this.ease = 0.055;
                 this.friction = 0.88;
             }
 
@@ -1000,8 +1031,8 @@
                 if (distToMouse < mouse.radius) {
                     const force = (mouse.radius - distToMouse) / mouse.radius;
                     const angle = Math.atan2(my, mx);
-                    this.vx += Math.cos(angle) * force * 12;
-                    this.vy += Math.sin(angle) * force * 12;
+                    this.vx += Math.cos(angle) * force * 11;
+                    this.vy += Math.sin(angle) * force * 11;
                 }
 
                 this.x += this.vx;
@@ -1025,7 +1056,7 @@
         function triggerEntranceAnimation(targetElement) {
             if (!targetElement) return;
             targetElement.classList.remove('tab-animate');
-            void targetElement.offsetWidth; // force reflow so animation replays every time
+            void targetElement.offsetWidth;
             targetElement.classList.add('tab-animate');
         }
 
@@ -1034,7 +1065,7 @@
             particles = [];
 
             const isDark = document.documentElement.classList.contains('dark');
-            const dotColor = isDark ? 'rgba(230, 233, 238, ' : 'rgba(21, 22, 24, ';
+            const dotColor = isDark ? 'rgba(232, 236, 242, ' : 'rgba(21, 22, 24, ';
 
             const img = new Image();
             img.crossOrigin = "anonymous";
@@ -1043,29 +1074,37 @@
             img.onload = () => {
                 const offCanvas = document.createElement('canvas');
                 const offCtx = offCanvas.getContext('2d');
-                offCanvas.width = canvas.width;
-                offCanvas.height = canvas.height;
+                offCanvas.width = LOGICAL_W;
+                offCanvas.height = LOGICAL_H;
 
-                offCtx.drawImage(img, 0, 0, canvas.width, canvas.height);
-                const imgData = offCtx.getImageData(0, 0, canvas.width, canvas.height).data;
+                offCtx.drawImage(img, 0, 0, LOGICAL_W, LOGICAL_H);
+                const imgData = offCtx.getImageData(0, 0, LOGICAL_W, LOGICAL_H).data;
 
                 const step = 2;
-                for (let y = 0; y < canvas.height; y += step) {
-                    for (let x = 0; x < canvas.width; x += step) {
-                        const idx = (y * canvas.width + x) * 4;
+                for (let y = 0; y < LOGICAL_H; y += step) {
+                    for (let x = 0; x < LOGICAL_W; x += step) {
+                        const idx = (y * LOGICAL_W + x) * 4;
+                        if (imgData[idx + 3] < 20) continue;
+
                         const r = imgData[idx];
                         const g = imgData[idx + 1];
                         const b = imgData[idx + 2];
-                        const lum = (r * 0.299 + g * 0.587 + b * 0.114);
+                        const lum = r * 0.299 + g * 0.587 + b * 0.114;
 
-                        if (lum > 24) {
-                            const norm = Math.min(1.0, (lum - 24) / 200);
-                            const prob = Math.pow(norm, 0.6) * 0.82 + 0.15;
+                        // Light mode: ink dots represent darkness on off-white paper.
+                        // Dark mode: light dots represent luminance on dark canvas.
+                        const tone = isDark
+                            ? Math.max(0, (lum - 24) / 200)
+                            : Math.max(0, (240 - lum) / 225);
+
+                        if (tone > 0.08) {
+                            const weighted = Math.pow(tone, 0.68);
+                            const prob = Math.min(0.92, weighted * 0.84 + 0.12);
                             if (Math.random() < prob) {
-                                const jx = x + (Math.random() - 0.5) * 1.5;
-                                const jy = y + (Math.random() - 0.5) * 1.5;
-                                const radius = Math.max(0.55, Math.min(1.35, norm * 1.0 + 0.45));
-                                const alpha = Math.min(0.9, norm * 0.7 + 0.35).toFixed(2);
+                                const jx = x + (Math.random() - 0.5) * 1.1;
+                                const jy = y + (Math.random() - 0.5) * 1.1;
+                                const radius = Math.max(0.55, Math.min(1.3, weighted * 0.95 + 0.4));
+                                const alpha = Math.max(0.2, Math.min(0.92, weighted * 0.78 + 0.18)).toFixed(2);
                                 particles.push(new StippleDot(jx, jy, radius, alpha, dotColor));
                             }
                         }
@@ -1080,7 +1119,7 @@
         }
 
         function animate() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.clearRect(0, 0, LOGICAL_W, LOGICAL_H);
             for (let i = 0; i < particles.length; i++) {
                 particles[i].update();
                 particles[i].draw();
@@ -1091,16 +1130,13 @@
         window.addEventListener('DOMContentLoaded', () => {
             initParticles();
 
-            // Replay the initial transition animation on every click of any navigation tab
             document.querySelectorAll('.nav-tab').forEach(tab => {
                 tab.addEventListener('click', (e) => {
                     const href = tab.getAttribute('href') || '';
                     const hashIndex = href.indexOf('#');
 
-                    // Replay particle scatter-and-assemble transition
                     scatterAllParticles();
 
-                    // Replay section/page fade-in entrance transition
                     const mainEl = document.getElementById('mainContent');
                     triggerEntranceAnimation(mainEl);
 
@@ -1117,29 +1153,109 @@
                 });
             });
 
-            // View-only slide modal logic (no download action)
+            // High-Resolution Protected Slideshow Viewer
+            // Optional: if you export high-res PNG slides into `assets/docs/<DeckFolder>/slide-1.png`, etc.,
+            // list them under `HD_SLIDE_DECKS` below for instant, razor-sharp native slideshow navigation.
+            // Otherwise, it opens in Microsoft's full-resolution interactive web slide viewer.
+            const HD_SLIDE_DECKS = {
+                // Example once exported:
+                // "assets/docs/TheResistanceParadox.pptx": ["assets/docs/TheResistanceParadox/slide-1.png", "assets/docs/TheResistanceParadox/slide-2.png"]
+            };
+
             const slideModal = document.getElementById('slideViewerModal');
+            const slideModalCard = document.getElementById('slideModalCard');
             const slideFrame = document.getElementById('slideViewerFrame');
             const slideTitle = document.getElementById('slideViewerTitle');
             const closeSlideBtn = document.getElementById('closeSlideViewer');
+            const fullscreenBtn = document.getElementById('toggleFullscreenSlide');
+            const hdStage = document.getElementById('hdImageStage');
+            const officeStage = document.getElementById('officeEmbedStage');
+            const hdSlideImg = document.getElementById('hdSlideImage');
+            const slideCounterBadge = document.getElementById('slideCounterBadge');
+            const prevSlideBtn = document.getElementById('prevSlideBtn');
+            const nextSlideBtn = document.getElementById('nextSlideBtn');
+            const loadingIndicator = document.getElementById('slideLoadingIndicator');
+
+            let activeSlideList = [];
+            let activeSlideIndex = 0;
+
+            function renderHdSlide() {
+                if (!activeSlideList.length) return;
+                hdSlideImg.src = activeSlideList[activeSlideIndex];
+                if (slideCounterBadge) {
+                    slideCounterBadge.textContent = `Slide ${activeSlideIndex + 1} / ${activeSlideList.length}`;
+                    slideCounterBadge.classList.remove('hidden');
+                }
+            }
 
             function closeSlideModal() {
+                if (document.fullscreenElement) {
+                    document.exitFullscreen().catch(() => {});
+                }
                 if (slideModal) slideModal.classList.add('hidden');
                 if (slideFrame) slideFrame.src = '';
+                if (hdSlideImg) hdSlideImg.src = '';
+                activeSlideList = [];
+            }
+
+            if (slideFrame && loadingIndicator) {
+                slideFrame.addEventListener('load', () => {
+                    loadingIndicator.classList.add('hidden');
+                });
             }
 
             document.querySelectorAll('.view-slide-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
                     const relPath = btn.getAttribute('data-slide-file') || '';
                     const title = btn.getAttribute('data-slide-title') || 'Presentation';
-                    const publicUrl = new URL(relPath, 'https://mahmoudfaheem.github.io/').href;
                     if (slideTitle) slideTitle.textContent = title;
-                    if (slideFrame) {
-                        slideFrame.src = 'https://view.officeapps.live.com/op/embed.aspx?src=' + encodeURIComponent(publicUrl);
+
+                    if (HD_SLIDE_DECKS[relPath] && HD_SLIDE_DECKS[relPath].length > 0) {
+                        activeSlideList = HD_SLIDE_DECKS[relPath];
+                        activeSlideIndex = 0;
+                        officeStage.classList.add('hidden');
+                        hdStage.classList.remove('hidden');
+                        renderHdSlide();
+                    } else {
+                        hdStage.classList.add('hidden');
+                        if (slideCounterBadge) slideCounterBadge.classList.add('hidden');
+                        officeStage.classList.remove('hidden');
+                        if (loadingIndicator) loadingIndicator.classList.remove('hidden');
+
+                        const publicUrl = new URL(relPath, 'https://mahmoudfaheem.github.io/').href;
+                        if (slideFrame) {
+                            slideFrame.src = 'https://view.officeapps.live.com/op/embed.aspx?src=' + encodeURIComponent(publicUrl) + '&wdAr=1.7777777777777777';
+                        }
                     }
+
                     if (slideModal) slideModal.classList.remove('hidden');
                 });
             });
+
+            if (prevSlideBtn) {
+                prevSlideBtn.addEventListener('click', () => {
+                    if (!activeSlideList.length) return;
+                    activeSlideIndex = (activeSlideIndex - 1 + activeSlideList.length) % activeSlideList.length;
+                    renderHdSlide();
+                });
+            }
+            if (nextSlideBtn) {
+                nextSlideBtn.addEventListener('click', () => {
+                    if (!activeSlideList.length) return;
+                    activeSlideIndex = (activeSlideIndex + 1) % activeSlideList.length;
+                    renderHdSlide();
+                });
+            }
+
+            if (fullscreenBtn && slideModalCard) {
+                fullscreenBtn.addEventListener('click', () => {
+                    if (!document.fullscreenElement) {
+                        slideModalCard.requestFullscreen().catch(() => {});
+                    } else {
+                        document.exitFullscreen().catch(() => {});
+                    }
+                });
+            }
 
             if (closeSlideBtn) closeSlideBtn.addEventListener('click', closeSlideModal);
             if (slideModal) {
@@ -1147,19 +1263,28 @@
                     if (e.target === slideModal) closeSlideModal();
                 });
             }
+
             const slidesRail = document.getElementById('slides-rail');
             if (slidesRail) {
                 slidesRail.addEventListener('contextmenu', (e) => e.preventDefault());
                 slidesRail.addEventListener('dragstart', (e) => e.preventDefault());
             }
-            if (slideModal) {
-                slideModal.addEventListener('dragstart', (e) => e.preventDefault());
-            }
 
             document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape') closeSlideModal();
                 const isModalOpen = slideModal && !slideModal.classList.contains('hidden');
-                if (isModalOpen && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+                if (!isModalOpen) return;
+
+                if (e.key === 'Escape') closeSlideModal();
+                if (activeSlideList.length > 0) {
+                    if (e.key === 'ArrowLeft') {
+                        activeSlideIndex = (activeSlideIndex - 1 + activeSlideList.length) % activeSlideList.length;
+                        renderHdSlide();
+                    } else if (e.key === 'ArrowRight') {
+                        activeSlideIndex = (activeSlideIndex + 1) % activeSlideList.length;
+                        renderHdSlide();
+                    }
+                }
+                if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
                     e.preventDefault();
                 }
             });
