@@ -172,7 +172,7 @@
 
     <!-- TOP MINIMALIST NAV BAR -->
     <header class="no-print sticky top-0 z-40 bg-warmbg/90 dark:bg-darkbg/90 backdrop-blur-md border-b border-ink-200/60 dark:border-ink-800/60">
-        <div class="max-w-4xl mx-auto px-6 h-16 flex items-center justify-between">
+        <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
             <a href="index.html#about" class="nav-tab inline-flex items-center gap-2.5 text-base font-serif font-medium tracking-tight text-ink-900 dark:text-ink-50 hover:opacity-80 transition-opacity">
                 <span class="font-mono text-xs px-1.5 py-0.5 rounded border border-accent text-accent dark:border-accent-dark dark:text-accent-dark">MF</span>
                 <span>Mahmoud Faheem</span>
@@ -213,7 +213,7 @@
     </header>
 
     <!-- MAIN EDITORIAL CONTAINER -->
-    <main id="mainContent" class="tab-animate max-w-4xl mx-auto px-6 py-12 sm:py-16 space-y-20 sm:space-y-24">
+    <main id="mainContent" class="tab-animate max-w-5xl mx-auto px-6 py-12 sm:py-16 space-y-20 sm:space-y-24">
 
         <!-- 1. HERO & RESEARCH IDENTITY -->
         <section id="about" class="pt-2 scroll-mt-20">
@@ -281,6 +281,12 @@
                 </div>
             </div>
         </section>
+        <!-- TWO-COLUMN CONTENT + RIGHT-SIDE SLIDES & DOCUMENTS RAIL -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+            <!-- LEFT PRIMARY COLUMN (8 cols) -->
+            <div class="lg:col-span-8 space-y-20 sm:space-y-24">
+
 
         <!-- 2. RESEARCH & PROJECTS (CENTERPIECE) -->
         <section id="projects" class="space-y-8 scroll-mt-20">
@@ -822,7 +828,44 @@
             </div>
         </section>
 
-    </main>
+    
+            </div>
+
+            <!-- RIGHT SIDEBAR: FEATURED PPTs & PDFs (4 cols) -->
+            <aside id="documents" aria-label="Selected Presentations and Documents" class="lg:col-span-4 lg:sticky lg:top-24 space-y-5 scroll-mt-24">
+                <div class="border border-ink-200 dark:border-ink-800 rounded bg-warmcard dark:bg-darkcard p-5 sm:p-6 space-y-4">
+                    <div class="border-b border-ink-200 dark:border-ink-800 pb-3 flex items-baseline justify-between gap-2">
+                        <div>
+                            <span class="text-[10px] font-mono uppercase tracking-widest text-ink-500 block mb-0.5">
+                                Selected Materials
+                            </span>
+                            <h2 class="text-lg font-serif text-ink-900 dark:text-ink-50 font-normal">
+                                Presentations &amp; PDFs
+                            </h2>
+                        </div>
+                        <span id="docCountBadge" class="text-[11px] font-mono text-accent dark:text-accent-dark"></span>
+                    </div>
+
+                    <!-- Filter Pills (All / PPT / PDF) -->
+                    <div class="flex items-center gap-1.5 text-[11px] font-mono">
+                        <button type="button" data-doc-filter="all" class="doc-filter-btn px-2.5 py-1 rounded border border-accent bg-accent text-white dark:border-accent-dark dark:bg-accent-dark dark:text-ink-900 transition">
+                            All
+                        </button>
+                        <button type="button" data-doc-filter="PPT" class="doc-filter-btn px-2.5 py-1 rounded border border-ink-200 dark:border-ink-800 text-ink-600 dark:text-ink-400 hover:border-accent transition">
+                            PPT / Slides
+                        </button>
+                        <button type="button" data-doc-filter="PDF" class="doc-filter-btn px-2.5 py-1 rounded border border-ink-200 dark:border-ink-800 text-ink-600 dark:text-ink-400 hover:border-accent transition">
+                            PDF
+                        </button>
+                    </div>
+
+                    <!-- Rendered List of Selected PPTs & PDFs -->
+                    <div id="featuredDocsList" class="divide-y divide-ink-100 dark:divide-ink-800/80"></div>
+                </div>
+            </aside>
+
+        </div>
+</main>
 
     <script>
         const yearEl = document.getElementById('yearSpan');
@@ -1069,5 +1112,172 @@
             });
         });
     </script>
+
+    <!-- INLINE PDF PREVIEW MODAL -->
+    <div id="pdfPreviewModal" class="no-print hidden fixed inset-0 z-50 bg-ink-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-warmcard dark:bg-darkcard border border-ink-200 dark:border-ink-800 rounded-lg w-full max-w-4xl h-[85vh] flex flex-col overflow-hidden shadow-2xl">
+            <div class="px-5 py-3 border-b border-ink-200 dark:border-ink-800 flex items-center justify-between gap-4">
+                <div class="min-w-0">
+                    <span id="modalDocMeta" class="text-[10px] font-mono uppercase tracking-wider text-accent dark:text-accent-dark block"></span>
+                    <h3 id="modalDocTitle" class="text-sm font-serif font-medium text-ink-900 dark:text-ink-50 truncate"></h3>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                    <a id="modalDocExternal" href="#" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-accent dark:text-accent-dark editorial-link">
+                        Open in New Tab &nearr;
+                    </a>
+                    <button id="closePdfModal" type="button" aria-label="Close preview" class="p-1.5 rounded hover:bg-ink-100 dark:hover:bg-ink-800 text-ink-600 dark:text-ink-400">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+            <iframe id="pdfPreviewFrame" title="Document Preview" class="w-full flex-1 bg-ink-100 dark:bg-ink-900" src=""></iframe>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * SELECTED PRESENTATIONS (PPT/PPTX) & PDFs
+         * Place your files inside `assets/docs/` in your repository and list the selected ones below.
+         * Set `featured: true` to display an item in the right-hand sidebar.
+         */
+        const SELECTED_DOCUMENTS = [
+            {
+                title: "The Resistance Paradox",
+                type: "PPT",
+                formatLabel: "PPTX",
+                venue: "Presentation Deck",
+                year: "2026",
+                file: "assets/docs/TheResistanceParadox.pptx",
+                featured: true
+            },
+            {
+                title: "Restriction Enzymes Digest",
+                type: "PPT",
+                formatLabel: "PPTX",
+                venue: "Molecular Biology Slides",
+                year: "2026",
+                file: "assets/docs/Restriction-Enzymes-Digest.pptx",
+                featured: true
+            }
+        ];
+
+        let activeDocFilter = "all";
+
+        function renderSelectedDocuments() {
+            const container = document.getElementById("featuredDocsList");
+            const countBadge = document.getElementById("docCountBadge");
+            if (!container) return;
+
+            const featuredItems = SELECTED_DOCUMENTS.filter(item => item.featured !== false);
+            const filtered = activeDocFilter === "all"
+                ? featuredItems
+                : featuredItems.filter(item => item.type.toUpperCase() === activeDocFilter);
+
+            if (countBadge) {
+                countBadge.textContent = `${filtered.length} selected`;
+            }
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<p class="py-4 text-xs font-serif italic text-ink-500">No items in this category.</p>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map((doc, idx) => {
+                const isPdf = doc.type.toUpperCase() === "PDF";
+                const badgeStyle = isPdf
+                    ? "border-accent/40 text-accent dark:border-accent-dark/40 dark:text-accent-dark"
+                    : "border-ink-300 dark:border-ink-700 text-ink-700 dark:text-ink-300";
+
+                const previewButton = isPdf
+                    ? `<button type="button" data-preview-idx="${idx}" class="preview-pdf-btn text-accent dark:text-accent-dark font-medium editorial-link cursor-pointer">Preview</button>`
+                    : "";
+
+                return `
+                    <article class="py-3.5 first:pt-1 last:pb-1 space-y-1.5">
+                        <div class="flex items-center justify-between gap-2 text-[11px] font-mono">
+                            <span class="px-1.5 py-0.5 rounded border ${badgeStyle}">${doc.formatLabel || doc.type}</span>
+                            <span class="text-ink-500">${doc.year}</span>
+                        </div>
+                        <h3 class="text-sm font-serif font-medium text-ink-900 dark:text-ink-100 leading-snug">
+                            <a href="${doc.file}" target="_blank" rel="noopener noreferrer" class="hover:text-accent dark:hover:text-accent-dark transition-colors">
+                                ${doc.title}
+                            </a>
+                        </h3>
+                        <p class="text-xs font-sans text-ink-500 dark:text-ink-400">
+                            ${doc.venue}
+                        </p>
+                        <div class="flex items-center gap-3 pt-0.5 text-[11px] font-mono">
+                            ${previewButton}
+                            <a href="${doc.file}" target="_blank" rel="noopener noreferrer" class="text-ink-700 dark:text-ink-300 hover:text-ink-900 dark:hover:text-white editorial-link">
+                                Open &nearr;
+                            </a>
+                            <a href="${doc.file}" download class="text-ink-500 hover:text-ink-900 dark:hover:text-white editorial-link">
+                                Download
+                            </a>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+
+            container.querySelectorAll(".preview-pdf-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const item = filtered[Number(btn.getAttribute("data-preview-idx"))];
+                    if (item) openPdfModal(item);
+                });
+            });
+        }
+
+        function openPdfModal(doc) {
+            const modal = document.getElementById("pdfPreviewModal");
+            const frame = document.getElementById("pdfPreviewFrame");
+            const titleEl = document.getElementById("modalDocTitle");
+            const metaEl = document.getElementById("modalDocMeta");
+            const extLink = document.getElementById("modalDocExternal");
+            if (!modal || !frame) return;
+
+            titleEl.textContent = doc.title;
+            metaEl.textContent = `${doc.formatLabel || doc.type} • ${doc.venue} (${doc.year})`;
+            extLink.href = doc.file;
+            frame.src = doc.file;
+            modal.classList.remove("hidden");
+        }
+
+        function closePdfModal() {
+            const modal = document.getElementById("pdfPreviewModal");
+            const frame = document.getElementById("pdfPreviewFrame");
+            if (modal) modal.classList.add("hidden");
+            if (frame) frame.src = "";
+        }
+
+        window.addEventListener("DOMContentLoaded", () => {
+            renderSelectedDocuments();
+
+            document.querySelectorAll(".doc-filter-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    activeDocFilter = btn.getAttribute("data-doc-filter") || "all";
+                    document.querySelectorAll(".doc-filter-btn").forEach(b => {
+                        const isSelected = b === btn;
+                        b.className = isSelected
+                            ? "doc-filter-btn px-2.5 py-1 rounded border border-accent bg-accent text-white dark:border-accent-dark dark:bg-accent-dark dark:text-ink-900 transition"
+                            : "doc-filter-btn px-2.5 py-1 rounded border border-ink-200 dark:border-ink-800 text-ink-600 dark:text-ink-400 hover:border-accent transition";
+                    });
+                    renderSelectedDocuments();
+                });
+            });
+
+            const closeBtn = document.getElementById("closePdfModal");
+            const modal = document.getElementById("pdfPreviewModal");
+            if (closeBtn) closeBtn.addEventListener("click", closePdfModal);
+            if (modal) {
+                modal.addEventListener("click", (e) => {
+                    if (e.target === modal) closePdfModal();
+                });
+            }
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape") closePdfModal();
+            });
+        });
+    </script>
+
 </body>
 </html>
