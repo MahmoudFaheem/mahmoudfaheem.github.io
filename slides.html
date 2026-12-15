@@ -394,6 +394,8 @@
             }
 
             function closeDeckStage() {
+                isViewportMaximized = false;
+                setFullScreenClasses(false);
                 if (document.fullscreenElement) {
                     document.exitFullscreen().catch(() => {});
                 }
@@ -439,13 +441,44 @@
                 renderSlide();
             });
 
+            function setFullScreenClasses(isFull) {
+                if (!stageCard || !stageSection) return;
+                if (isFull) {
+                    stageSection.classList.remove('p-2', 'sm:p-5');
+                    stageSection.classList.add('p-0');
+                    stageCard.classList.remove('max-w-6xl', 'h-[92vh]', 'rounded-lg', 'border', 'border-white/10');
+                    stageCard.classList.add('w-screen', 'h-screen', 'max-w-none', 'rounded-none', 'border-0');
+                } else {
+                    stageSection.classList.remove('p-0');
+                    stageSection.classList.add('p-2', 'sm:p-5');
+                    stageCard.classList.remove('w-screen', 'h-screen', 'max-w-none', 'rounded-none', 'border-0');
+                    stageCard.classList.add('max-w-6xl', 'h-[92vh]', 'rounded-lg', 'border', 'border-white/10');
+                }
+            }
+
+            let isViewportMaximized = false;
+
             document.getElementById('stageFullscreenBtn')?.addEventListener('click', () => {
                 if (!stageCard) return;
-                if (!document.fullscreenElement) {
-                    stageCard.requestFullscreen().catch(() => {});
+                if (!document.fullscreenElement && !isViewportMaximized) {
+                    isViewportMaximized = true;
+                    setFullScreenClasses(true);
+                    if (stageCard.requestFullscreen) {
+                        stageCard.requestFullscreen().catch(() => {});
+                    }
                 } else {
-                    document.exitFullscreen().catch(() => {});
+                    isViewportMaximized = false;
+                    setFullScreenClasses(false);
+                    if (document.fullscreenElement) {
+                        document.exitFullscreen().catch(() => {});
+                    }
                 }
+            });
+
+            document.addEventListener('fullscreenchange', () => {
+                const fsActive = Boolean(document.fullscreenElement);
+                isViewportMaximized = fsActive;
+                setFullScreenClasses(fsActive);
             });
 
             document.addEventListener('keydown', (e) => {
