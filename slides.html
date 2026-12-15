@@ -202,7 +202,7 @@
         </section>
 
         <!-- Active View-Only Slideshow Stage -->
-        <section id="slideshowStageSection" aria-label="Slideshow Stage" class="border border-ink-200 dark:border-ink-800 rounded-lg overflow-hidden bg-warmcard dark:bg-darkcard shadow-xl">
+        <section id="slideshowStageSection" aria-label="Slideshow Stage" class="hidden border border-ink-200 dark:border-ink-800 rounded-lg overflow-hidden bg-warmcard dark:bg-darkcard shadow-xl">
             <div id="stageCard" class="flex flex-col">
                 <div class="px-5 py-3.5 border-b border-ink-200 dark:border-ink-800 flex flex-wrap items-center justify-between gap-3">
                     <div class="min-w-0">
@@ -225,7 +225,7 @@
                 </div>
 
                 <div class="relative bg-ink-900 aspect-video max-h-[72vh] w-full flex items-center justify-center overflow-hidden p-3 sm:p-6">
-                    <img id="stageSlideImg" src="" alt="Presentation Slide" draggable="false" class="tab-animate max-w-full max-h-full object-contain rounded shadow-lg pointer-events-none" />
+                    <img id="stageSlideImg" src="" alt="Presentation Slide" draggable="false" class="max-w-full max-h-full object-contain rounded shadow-lg pointer-events-none" />
 
                     <button id="stagePrevBtn" type="button" aria-label="Previous slide" class="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-ink-900/75 hover:bg-ink-900 text-white border border-white/15 transition cursor-pointer">
                         <i data-lucide="chevron-left" class="w-5 h-5"></i>
@@ -360,15 +360,17 @@
             if (window.lucide) lucide.createIcons();
 
             const params = new URLSearchParams(window.location.search);
-            const initialKey = DECKS[params.get('deck')] ? params.get('deck') : 'resistance';
+            const requestedDeck = params.get('deck');
+            const hasExplicitDeck = Boolean(requestedDeck && DECKS[requestedDeck]);
 
-            let currentKey = initialKey;
+            let currentKey = hasExplicitDeck ? requestedDeck : 'resistance';
             let currentIndex = 0;
 
             const titleEl = document.getElementById('activeDeckTitle');
             const counterEl = document.getElementById('stageSlideCounter');
             const imgEl = document.getElementById('stageSlideImg');
             const stageCard = document.getElementById('stageCard');
+            const stageSection = document.getElementById('slideshowStageSection');
             const mainEl = document.getElementById('slidesMain');
 
             function replayAnim(el) {
@@ -385,7 +387,6 @@
                 if (counterEl) counterEl.textContent = `Slide ${currentIndex + 1} / ${total}`;
                 if (imgEl) {
                     imgEl.src = deck.slides[currentIndex];
-                    replayAnim(imgEl);
                 }
             }
 
@@ -393,15 +394,17 @@
                 if (!DECKS[key]) return;
                 currentKey = key;
                 currentIndex = 0;
+                if (stageSection) stageSection.classList.remove('hidden');
                 replayAnim(mainEl);
                 renderSlide();
-                if (shouldScroll) {
-                    const sec = document.getElementById('slideshowStageSection');
-                    if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                if (shouldScroll && stageSection) {
+                    stageSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 }
             }
 
-            renderSlide();
+            if (hasExplicitDeck) {
+                selectDeck(requestedDeck, false);
+            }
 
             document.querySelectorAll('.select-deck-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
