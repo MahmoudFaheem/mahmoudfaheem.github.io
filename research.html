@@ -430,95 +430,95 @@
     </div>
 
     <script>
-        const themeToggleBtn = document.getElementById('themeToggle');
-        function initTheme() {
-            if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-                document.documentElement.classList.add('dark');
-            } else {
-                document.documentElement.classList.remove('dark');
-            }
-        }
-        initTheme();
+ const themeToggleBtn = document.getElementById('themeToggle');
+ function initTheme() {
+ if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+ document.documentElement.classList.add('dark');
+ } else {
+ document.documentElement.classList.remove('dark');
+ }
+ }
+ initTheme();
 
-        if (themeToggleBtn) {
-            themeToggleBtn.addEventListener('click', () => {
-                if (document.documentElement.classList.contains('dark')) {
-                    document.documentElement.classList.remove('dark');
-                    localStorage.setItem('theme', 'light');
-                } else {
-                    document.documentElement.classList.add('dark');
-                    localStorage.setItem('theme', 'dark');
-                }
-            });
-        }
+ if (themeToggleBtn) {
+ themeToggleBtn.addEventListener('click', () => {
+ if (document.documentElement.classList.contains('dark')) {
+ document.documentElement.classList.remove('dark');
+ localStorage.setItem('theme', 'light');
+ } else {
+ document.documentElement.classList.add('dark');
+ localStorage.setItem('theme', 'dark');
+ }
+ });
+ }
 
-        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-        const mobileMenu = document.getElementById('mobileMenu');
-        if (mobileMenuBtn && mobileMenu) {
-            mobileMenuBtn.addEventListener('click', () => {
-                mobileMenu.classList.toggle('hidden');
-            });
-            document.querySelectorAll('.mobile-link').forEach(link => {
-                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
-            });
-        }
+ const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+ const mobileMenu = document.getElementById('mobileMenu');
+ if (mobileMenuBtn && mobileMenu) {
+ mobileMenuBtn.addEventListener('click', () => {
+ mobileMenu.classList.toggle('hidden');
+ });
+ document.querySelectorAll('.mobile-link').forEach(link => {
+ link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+ });
+ }
 
-        const filterButtons = document.querySelectorAll('.filter-btn');
-        const projectCards = document.querySelectorAll('.project-card');
-        filterButtons.forEach(btn => {
-            btn.addEventListener('click', () => {
-                const filter = btn.getAttribute('data-filter');
-                filterButtons.forEach(b => {
-                    b.classList.remove('active', 'border-accent', 'bg-accent', 'text-white', 'dark:border-accent-dark', 'dark:bg-accent-dark', 'dark:text-darkbg');
-                    b.classList.add('border-ink-200', 'dark:border-ink-800', 'bg-warmcard', 'dark:bg-darkcard', 'text-ink-700', 'dark:text-ink-300');
-                });
-                btn.classList.add('active', 'border-accent', 'bg-accent', 'text-white', 'dark:border-accent-dark', 'dark:bg-accent-dark', 'dark:text-darkbg');
-                btn.classList.remove('border-ink-200', 'dark:border-ink-800', 'bg-warmcard', 'dark:bg-darkcard', 'text-ink-700', 'dark:text-ink-300');
+ const filterButtons = document.querySelectorAll('.filter-btn');
+ const projectCards = document.querySelectorAll('.project-card');
+ filterButtons.forEach(btn => {
+ btn.addEventListener('click', () => {
+ const filter = btn.getAttribute('data-filter');
+ filterButtons.forEach(b => {
+ b.classList.remove('active', 'border-accent', 'bg-accent', 'text-white', 'dark:border-accent-dark', 'dark:bg-accent-dark', 'dark:text-darkbg');
+ b.classList.add('border-ink-200', 'dark:border-ink-800', 'bg-warmcard', 'dark:bg-darkcard', 'text-ink-700', 'dark:text-ink-300');
+ });
+ btn.classList.add('active', 'border-accent', 'bg-accent', 'text-white', 'dark:border-accent-dark', 'dark:bg-accent-dark', 'dark:text-darkbg');
+ btn.classList.remove('border-ink-200', 'dark:border-ink-800', 'bg-warmcard', 'dark:bg-darkcard', 'text-ink-700', 'dark:text-ink-300');
 
-                projectCards.forEach(card => {
-                    const cats = (card.getAttribute('data-category') || '').split(/\s+/);
-                    card.classList.toggle('hidden', filter !== 'all' && !cats.includes(filter));
-                });
-            });
-        });
+ projectCards.forEach(card => {
+ const cats = (card.getAttribute('data-category') || '').split(/\s+/);
+ card.classList.toggle('hidden', filter !== 'all' && !cats.includes(filter));
+ });
+ });
+ });
 
-        const tocLinks = document.querySelectorAll('.toc-link');
-        const themeSections = document.querySelectorAll('.theme-section');
+ const tocLinks = document.querySelectorAll('.toc-link');
+ const themeSections = document.querySelectorAll('.theme-section');
 
-        tocLinks.forEach(link => {
-            link.addEventListener('click', (e) => {
-                const href = link.getAttribute('href') || '';
-                if (href.startsWith('#')) {
-                    const target = document.getElementById(href.slice(1));
-                    if (target) {
-                        e.preventDefault();
-                        tocLinks.forEach(l => l.classList.remove('active'));
-                        link.classList.add('active');
-                        target.classList.remove('tab-animate');
-                        void target.offsetWidth;
-                        target.classList.add('tab-animate');
-                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                        history.replaceState(null, '', href);
-                    }
-                }
-            });
-        });
+ tocLinks.forEach(link => {
+ link.addEventListener('click', (e) => {
+ const href = link.getAttribute('href') || '';
+ if (href.startsWith('#')) {
+ const target = document.getElementById(href.slice(1));
+ if (target) {
+ e.preventDefault();
+ tocLinks.forEach(l => l.classList.remove('active'));
+ link.classList.add('active');
+ target.classList.remove('tab-animate');
+ void target.offsetWidth;
+ target.classList.add('tab-animate');
+ target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+ history.replaceState(null, '', href);
+ }
+ }
+ });
+ });
 
-        window.addEventListener('scroll', () => {
-            let currentId = '';
-            themeSections.forEach(sec => {
+ window.addEventListener('scroll', () => {
+ let currentId = '';
+ themeSections.forEach(sec => {
                 if (sec.getBoundingClientRect().top <= 140) {
-                    currentId = sec.id;
-                }
-            });
-            if (currentId) {
-                tocLinks.forEach(link => {
-                    link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
-                });
-            }
-        }, { passive: true });
+ currentId = sec.id;
+ }
+ });
+ if (currentId) {
+ tocLinks.forEach(link => {
+ link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
+ });
+ }
+ }, { passive: true });
 
-        window.addEventListener('DOMContentLoaded', () => {
+ window.addEventListener('DOMContentLoaded', () => {
             if (window.lucide) lucide.createIcons();
         });
     </script>
