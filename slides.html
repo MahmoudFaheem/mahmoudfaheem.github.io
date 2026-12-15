@@ -229,6 +229,10 @@
                 </div>
 
                 <div id="stageViewport" class="relative flex-1 bg-[#0d0f12] w-full flex items-center justify-center overflow-hidden p-3 sm:p-6">
+                    <button id="stageStageMaximizeBtn" type="button" title="Maximize" aria-label="Maximize" class="absolute top-3 right-3 sm:top-4 sm:right-4 z-10 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/70 hover:bg-black/95 text-white border border-white/20 text-xs font-mono transition cursor-pointer">
+                        <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                        <span id="stageOverlayFsLabel">Maximize</span>
+                    </button>
                     <img id="stageSlideImg" src="" alt="Presentation Slide" draggable="false" class="max-w-full max-h-full object-contain shadow-2xl pointer-events-none" />
 
                     <button id="stagePrevBtn" type="button" aria-label="Previous slide" class="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/65 hover:bg-black/90 text-white border border-white/15 flex items-center justify-center transition cursor-pointer">
@@ -444,9 +448,12 @@
 
             const stageViewport = document.getElementById('stageViewport');
             const stageFsLabel = document.getElementById('stageFullscreenLabel');
+            const stageOverlayFsLabel = document.getElementById('stageOverlayFsLabel');
             function setFullScreenClasses(isFull) {
                 if (!stageCard || !stageSection) return;
-                if (stageFsLabel) stageFsLabel.textContent = isFull ? 'Exit Full Screen' : 'Maximize';
+                const labelText = isFull ? 'Exit Full Screen' : 'Maximize';
+                if (stageFsLabel) stageFsLabel.textContent = labelText;
+                if (stageOverlayFsLabel) stageOverlayFsLabel.textContent = labelText;
                 if (isFull) {
                     stageSection.classList.remove('p-2', 'sm:p-5');
                     stageSection.classList.add('p-0');
@@ -470,7 +477,7 @@
 
             let isViewportMaximized = false;
 
-            document.getElementById('stageFullscreenBtn')?.addEventListener('click', () => {
+            function toggleStageMaximize() {
                 if (!stageCard) return;
                 if (!document.fullscreenElement && !isViewportMaximized) {
                     isViewportMaximized = true;
@@ -485,7 +492,10 @@
                         document.exitFullscreen().catch(() => {});
                     }
                 }
-            });
+            }
+
+            document.getElementById('stageFullscreenBtn')?.addEventListener('click', toggleStageMaximize);
+            document.getElementById('stageStageMaximizeBtn')?.addEventListener('click', toggleStageMaximize);
 
             document.addEventListener('fullscreenchange', () => {
                 const fsActive = Boolean(document.fullscreenElement);
