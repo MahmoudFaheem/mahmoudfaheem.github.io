@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <title>Selected Slides | Mahmoud Faheem</title>
+    <meta name="description" content="View-only presentation decks by Mahmoud Faheem covering antimicrobial resistance, restriction enzymes, and CRISPR-Cas9.">
+    <meta name="author" content="Mahmoud Faheem Mohamed Faheem">
+    <link rel="canonical" href="https://mahmoudfaheem.github.io/slides.html">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        warmbg: '#faf9f6',
+                        warmcard: '#ffffff',
+                        darkbg: '#0f1115',
+                        darkcard: '#16181d',
+                        ink: {
+                            900: '#151618',
+                            800: '#26282c',
+                            700: '#3e4147',
+                            600: '#5c6068',
+                            500: '#7c818c',
+                            400: '#9fa4b0',
+                            300: '#c5c9d3',
+                            200: '#e2e5eb',
+                            100: '#f0f2f6',
+                            50: '#f8f9fa',
+                        },
+                        accent: {
+                            DEFAULT: '#2a5b64',
+                            hover: '#1e4249',
+                            light: '#eaf2f4',
+                            dark: '#6aa8b4'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Newsreader"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Inter"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', '"Fira Code"', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        ::selection {
+            background-color: #2a5b64;
+            color: #ffffff;
+        }
+        .editorial-link {
+            text-decoration: underline;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 3px;
+            text-decoration-color: #9fa4b0;
+            transition: all 0.2s ease;
+        }
+        .editorial-link:hover {
+            text-decoration-color: #151618;
+            color: #151618;
+        }
+        .dark .editorial-link {
+            text-decoration-color: #5c6068;
+        }
+        .dark .editorial-link:hover {
+            text-decoration-color: #f0f2f6;
+            color: #f0f2f6;
+        }
+
+        @keyframes editorialFadeSlide {
+            0% {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .tab-animate {
+            animation: editorialFadeSlide 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+    </style>
+</head>
+<body class="bg-warmbg text-ink-800 dark:bg-darkbg dark:text-ink-200 font-sans antialiased transition-colors duration-300">
+
+    <!-- TOP MINIMALIST NAV BAR -->
+    <header class="no-print sticky top-0 z-40 bg-warmbg/90 dark:bg-darkbg/90 backdrop-blur-md border-b border-ink-200/60 dark:border-ink-800/60 transition-colors">
+        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="index.html#about" class="nav-tab inline-flex items-center gap-2.5 text-base font-serif font-medium tracking-tight text-ink-900 dark:text-ink-50 hover:opacity-80 transition-opacity">
+                <span class="font-mono text-xs px-1.5 py-0.5 rounded border border-accent text-accent dark:border-accent-dark dark:text-accent-dark">MF</span>
+                <span>Mahmoud Faheem</span>
+            </a>
+
+            <nav aria-label="Primary Navigation" class="hidden md:flex items-center space-x-6 text-xs uppercase tracking-widest text-ink-600 dark:text-ink-400 font-medium">
+                <a href="index.html#about" class="nav-tab hover:text-ink-900 dark:hover:text-ink-100 transition-colors">About</a>
+                <a href="research.html" class="nav-tab hover:text-ink-900 dark:hover:text-ink-100 transition-colors">Research</a>
+                <a href="slides.html" class="nav-tab text-ink-900 dark:text-ink-100 font-semibold transition-colors">Slides</a>
+                <a href="index.html#experience" class="nav-tab hover:text-ink-900 dark:hover:text-ink-100 transition-colors">Experience</a>
+                <a href="index.html#activities" class="nav-tab hover:text-ink-900 dark:hover:text-ink-100 transition-colors">Activities</a>
+                <a href="index.html#skills" class="nav-tab hover:text-ink-900 dark:hover:text-ink-100 transition-colors">Skills</a>
+                <a href="cv.html" class="nav-tab hover:text-ink-900 dark:hover:text-ink-100 transition-colors">CV</a>
+                <a href="index.html#contact" class="nav-tab hover:text-ink-900 dark:hover:text-ink-100 transition-colors">Contact</a>
+            </nav>
+
+            <div class="flex items-center space-x-3">
+                <button id="themeToggle" aria-label="Toggle theme" class="p-2 text-ink-600 hover:text-ink-900 dark:text-ink-400 dark:hover:text-ink-100 rounded-full hover:bg-ink-100 dark:hover:bg-ink-800 transition">
+                    <i data-lucide="moon" class="w-4 h-4 hidden dark:block"></i>
+                    <i data-lucide="sun" class="w-4 h-4 block dark:hidden"></i>
+                </button>
+                <button id="mobileMenuBtn" aria-label="Open mobile menu" class="md:hidden p-2 text-ink-800 dark:text-ink-200">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobileMenu" class="hidden md:hidden px-6 pt-2 pb-6 border-b border-ink-200 dark:border-ink-800 bg-warmbg dark:bg-darkbg text-sm space-y-3 font-serif">
+            <a href="index.html#about" class="mobile-link nav-tab block py-1 text-ink-700 dark:text-ink-300">About</a>
+            <a href="research.html" class="mobile-link nav-tab block py-1 text-ink-700 dark:text-ink-300">Research &amp; Projects</a>
+            <a href="slides.html" class="mobile-link nav-tab block py-1 text-ink-900 dark:text-ink-100 font-medium">Selected Slides</a>
+            <a href="index.html#experience" class="mobile-link nav-tab block py-1 text-ink-700 dark:text-ink-300">Experience</a>
+            <a href="index.html#activities" class="mobile-link nav-tab block py-1 text-ink-700 dark:text-ink-300">Publications &amp; Activities</a>
+            <a href="index.html#skills" class="mobile-link nav-tab block py-1 text-ink-700 dark:text-ink-300">Technical Skills</a>
+            <a href="cv.html" class="mobile-link nav-tab block py-1 text-ink-700 dark:text-ink-300">Curriculum Vitae</a>
+            <a href="index.html#contact" class="mobile-link nav-tab block py-1 text-ink-700 dark:text-ink-300">Contact</a>
+        </div>
+    </header>
+
+    <!-- MAIN SLIDES PAGE -->
+    <main id="slidesMain" oncontextmenu="return false;" ondragstart="return false;" class="tab-animate max-w-6xl mx-auto px-6 py-12 sm:py-16 space-y-12 select-none">
+
+        <div class="border-b border-ink-200 dark:border-ink-800 pb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div class="space-y-1.5">
+                <span class="text-[11px] font-mono uppercase tracking-widest text-accent dark:text-accent-dark block">Presentation Archive &bull; View Only</span>
+                <h1 class="text-3xl sm:text-4xl font-serif font-normal text-ink-900 dark:text-ink-50 tracking-tight">
+                    Selected Slides
+                </h1>
+            </div>
+            <a href="index.html#about" class="nav-tab text-xs font-mono text-ink-600 dark:text-ink-400 hover:text-ink-900 dark:hover:text-white editorial-link">
+                &larr; Back to Overview
+            </a>
+        </div>
+
+        <!-- Deck Selector Cards (Research-style cards) -->
+        <section aria-label="Available Slide Decks" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <article class="border border-ink-200 dark:border-ink-800 p-6 rounded bg-warmcard dark:bg-darkcard flex flex-col justify-between space-y-4">
+                <div class="space-y-2">
+                    <span class="text-[11px] font-mono uppercase tracking-wider text-accent dark:text-accent-dark block">23 Slides &bull; View Only</span>
+                    <h2 class="text-xl font-serif text-ink-900 dark:text-white">The Resistance Paradox</h2>
+                    <p class="text-sm font-serif text-ink-700 dark:text-ink-300 leading-relaxed">
+                        Bacterial cooperation, horizontal gene transfer, antibiotic resistance dynamics, and resistome surveillance.
+                    </p>
+                </div>
+                <div>
+                    <button type="button" data-deck-key="resistance" class="select-deck-btn text-xs font-mono text-accent dark:text-accent-dark editorial-link cursor-pointer">
+                        Open deck &rarr;
+                    </button>
+                </div>
+            </article>
+
+            <article class="border border-ink-200 dark:border-ink-800 p-6 rounded bg-warmcard dark:bg-darkcard flex flex-col justify-between space-y-4">
+                <div class="space-y-2">
+                    <span class="text-[11px] font-mono uppercase tracking-wider text-accent dark:text-accent-dark block">7 Slides &bull; Educational Material</span>
+                    <h2 class="text-xl font-serif text-ink-900 dark:text-white">Restriction Enzymes (educational material)</h2>
+                    <p class="text-sm font-serif text-ink-700 dark:text-ink-300 leading-relaxed">
+                        Recognition sequences, palindromes, sticky versus blunt ends, DNA cloning principles, and digestion workflow.
+                    </p>
+                </div>
+                <div>
+                    <button type="button" data-deck-key="restriction" class="select-deck-btn text-xs font-mono text-accent dark:text-accent-dark editorial-link cursor-pointer">
+                        Open deck &rarr;
+                    </button>
+                </div>
+            </article>
+
+            <article class="border border-ink-200 dark:border-ink-800 p-6 rounded bg-warmcard dark:bg-darkcard flex flex-col justify-between space-y-4">
+                <div class="space-y-2">
+                    <span class="text-[11px] font-mono uppercase tracking-wider text-accent dark:text-accent-dark block">36 Slides &bull; Educational Material</span>
+                    <h2 class="text-xl font-serif text-ink-900 dark:text-white">CRISPR-Cas9 (educational material)</h2>
+                    <p class="text-sm font-serif text-ink-700 dark:text-ink-300 leading-relaxed">
+                        Adaptive prokaryotic immunity, guide RNA targeting, PAM recognition, and Cas9 genome-editing mechanisms.
+                    </p>
+                </div>
+                <div>
+                    <button type="button" data-deck-key="crispr" class="select-deck-btn text-xs font-mono text-accent dark:text-accent-dark editorial-link cursor-pointer">
+                        Open deck &rarr;
+                    </button>
+                </div>
+            </article>
+        </section>
+
+        <!-- Active View-Only Slideshow Stage -->
+        <section id="slideshowStageSection" aria-label="Slideshow Stage" class="border border-ink-200 dark:border-ink-800 rounded-lg overflow-hidden bg-warmcard dark:bg-darkcard shadow-xl">
+            <div id="stageCard" class="flex flex-col">
+                <div class="px-5 py-3.5 border-b border-ink-200 dark:border-ink-800 flex flex-wrap items-center justify-between gap-3">
+                    <div class="min-w-0">
+                        <span class="text-[10px] font-mono uppercase tracking-wider text-accent dark:text-accent-dark block">
+                            View Only &bull; Use &larr; / &rarr; Keys or Controls
+                        </span>
+                        <h2 id="activeDeckTitle" class="text-base sm:text-lg font-serif font-medium text-ink-900 dark:text-ink-50 truncate">
+                            The Resistance Paradox
+                        </h2>
+                    </div>
+
+                    <div class="flex items-center gap-2 shrink-0">
+                        <span id="stageSlideCounter" class="text-xs font-mono text-ink-600 dark:text-ink-300 px-2.5 py-1 rounded bg-ink-100 dark:bg-ink-800">
+                            Slide 1 / 23
+                        </span>
+                        <button id="stageFullscreenBtn" type="button" title="Toggle Fullscreen" aria-label="Toggle Fullscreen" class="p-1.5 rounded hover:bg-ink-100 dark:hover:bg-ink-800 text-ink-600 dark:text-ink-400 cursor-pointer">
+                            <i data-lucide="maximize-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="relative bg-ink-900 aspect-video max-h-[72vh] w-full flex items-center justify-center overflow-hidden p-3 sm:p-6">
+                    <img id="stageSlideImg" src="" alt="Presentation Slide" draggable="false" class="tab-animate max-w-full max-h-full object-contain rounded shadow-lg pointer-events-none" />
+
+                    <button id="stagePrevBtn" type="button" aria-label="Previous slide" class="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-ink-900/75 hover:bg-ink-900 text-white border border-white/15 transition cursor-pointer">
+                        <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                    </button>
+                    <button id="stageNextBtn" type="button" aria-label="Next slide" class="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-ink-900/75 hover:bg-ink-900 text-white border border-white/15 transition cursor-pointer">
+                        <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        const themeToggleBtn = document.getElementById('themeToggle');
+        function initTheme() {
+            const saved = localStorage.getItem('theme');
+            if (saved === 'light') {
+                document.documentElement.classList.remove('dark');
+            } else {
+                document.documentElement.classList.add('dark');
+            }
+        }
+        initTheme();
+
+        if (themeToggleBtn) {
+            themeToggleBtn.addEventListener('click', () => {
+                if (document.documentElement.classList.contains('dark')) {
+                    document.documentElement.classList.remove('dark');
+                    localStorage.setItem('theme', 'light');
+                } else {
+                    document.documentElement.classList.add('dark');
+                    localStorage.setItem('theme', 'dark');
+                }
+            });
+        }
+
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+        }
+
+        const DECKS = {
+            resistance: {
+                title: "The Resistance Paradox",
+                slides: [
+                    "assets/docs/TheResistanceParadox/Slide1.PNG",
+                    "assets/docs/TheResistanceParadox/Slide2.PNG",
+                    "assets/docs/TheResistanceParadox/Slide3.PNG",
+                    "assets/docs/TheResistanceParadox/Slide4.PNG",
+                    "assets/docs/TheResistanceParadox/Slide5.PNG",
+                    "assets/docs/TheResistanceParadox/Slide6.PNG",
+                    "assets/docs/TheResistanceParadox/Slide7.PNG",
+                    "assets/docs/TheResistanceParadox/Slide8.PNG",
+                    "assets/docs/TheResistanceParadox/Slide9.PNG",
+                    "assets/docs/TheResistanceParadox/Slide10.PNG",
+                    "assets/docs/TheResistanceParadox/Slide11.PNG",
+                    "assets/docs/TheResistanceParadox/Slide12.PNG",
+                    "assets/docs/TheResistanceParadox/Slide13.PNG",
+                    "assets/docs/TheResistanceParadox/Slide14.PNG",
+                    "assets/docs/TheResistanceParadox/Slide15.PNG",
+                    "assets/docs/TheResistanceParadox/Slide16.PNG",
+                    "assets/docs/TheResistanceParadox/Slide17.PNG",
+                    "assets/docs/TheResistanceParadox/Slide18.PNG",
+                    "assets/docs/TheResistanceParadox/Slide19.PNG",
+                    "assets/docs/TheResistanceParadox/Slide20.PNG",
+                    "assets/docs/TheResistanceParadox/Slide21.PNG",
+                    "assets/docs/TheResistanceParadox/Slide22.PNG",
+                    "assets/docs/TheResistanceParadox/Slide23.PNG"
+                ]
+            },
+            restriction: {
+                title: "Restriction Enzymes (educational material)",
+                slides: [
+                    "assets/docs/Restriction-Enzymes-Digest/Slide1.PNG",
+                    "assets/docs/Restriction-Enzymes-Digest/Slide2.PNG",
+                    "assets/docs/Restriction-Enzymes-Digest/Slide3.PNG",
+                    "assets/docs/Restriction-Enzymes-Digest/Slide4.PNG",
+                    "assets/docs/Restriction-Enzymes-Digest/Slide5.PNG",
+                    "assets/docs/Restriction-Enzymes-Digest/Slide6.PNG",
+                    "assets/docs/Restriction-Enzymes-Digest/Slide7.PNG"
+                ]
+            },
+            crispr: {
+                title: "CRISPR-Cas9 (educational material)",
+                slides: [
+                    "assets/docs/CRISPR-Cas9/Slide1.PNG",
+                    "assets/docs/CRISPR-Cas9/Slide2.PNG",
+                    "assets/docs/CRISPR-Cas9/Slide3.PNG",
+                    "assets/docs/CRISPR-Cas9/Slide4.PNG",
+                    "assets/docs/CRISPR-Cas9/Slide5.PNG",
+                    "assets/docs/CRISPR-Cas9/Slide6.PNG",
+                    "assets/docs/CRISPR-Cas9/Slide7.PNG",
+                    "assets/docs/CRISPR-Cas9/Slide8.PNG",
+                    "assets/docs/CRISPR-Cas9/Slide9.PNG",
+                    "assets/docs/CRISPR-Cas9/Slide10.PNG",
+                    "assets/docs/CRISPR-Cas9/Slide11.PNG",
+                    "assets/docs/CRISPR-Cas9/Slide12.PNG",
+                    "assets/docs/CRISPR-Cas9/Slide13.PNG",
+                    "assets/docs/CRISPR-Cas9/Slide14.PNG",
+                    "assets/docs/CRISPR-Cas9/Slide15.PNG",
+                    "assets/docs/CRISPR-Cas9/Slide16.PNG",
+                    "assets/docs/CRISPR-Cas9/Slide17.PNG",
+                    "assets/docs/CRISPR-Cas9/Slide18.PNG",
+                    "assets/docs/CRISPR-Cas9/Slide19.PNG",
+                    "assets/docs/CRISPR-Cas9/Slide20.PNG",
+                    "assets/docs/CRISPR-Cas9/Slide21.PNG",
+                    "assets/docs/CRISPR-Cas9/Slide22.PNG",
+                    "assets/docs/CRISPR-Cas9/Slide23.PNG",
+                    "assets/docs/CRISPR-Cas9/Slide24.PNG",
+                    "assets/docs/CRISPR-Cas9/Slide25.PNG",
+                    "assets/docs/CRISPR-Cas9/Slide26.PNG",
+                    "assets/docs/CRISPR-Cas9/Slide27.PNG",
+                    "assets/docs/CRISPR-Cas9/Slide28.PNG",
+                    "assets/docs/CRISPR-Cas9/Slide29.PNG",
+                    "assets/docs/CRISPR-Cas9/Slide30.PNG",
+                    "assets/docs/CRISPR-Cas9/Slide31.PNG",
+                    "assets/docs/CRISPR-Cas9/Slide32.PNG",
+                    "assets/docs/CRISPR-Cas9/Slide33.PNG",
+                    "assets/docs/CRISPR-Cas9/Slide34.PNG",
+                    "assets/docs/CRISPR-Cas9/Slide35.PNG",
+                    "assets/docs/CRISPR-Cas9/Slide36.PNG"
+                ]
+            }
+        };
+
+        window.addEventListener('DOMContentLoaded', () => {
+            if (window.lucide) lucide.createIcons();
+
+            const params = new URLSearchParams(window.location.search);
+            const initialKey = DECKS[params.get('deck')] ? params.get('deck') : 'resistance';
+
+            let currentKey = initialKey;
+            let currentIndex = 0;
+
+            const titleEl = document.getElementById('activeDeckTitle');
+            const counterEl = document.getElementById('stageSlideCounter');
+            const imgEl = document.getElementById('stageSlideImg');
+            const stageCard = document.getElementById('stageCard');
+            const mainEl = document.getElementById('slidesMain');
+
+            function replayAnim(el) {
+                if (!el) return;
+                el.classList.remove('tab-animate');
+                void el.offsetWidth;
+                el.classList.add('tab-animate');
+            }
+
+            function renderSlide() {
+                const deck = DECKS[currentKey] || DECKS.resistance;
+                const total = deck.slides.length;
+                if (titleEl) titleEl.textContent = deck.title;
+                if (counterEl) counterEl.textContent = `Slide ${currentIndex + 1} / ${total}`;
+                if (imgEl) {
+                    imgEl.src = deck.slides[currentIndex];
+                    replayAnim(imgEl);
+                }
+            }
+
+            function selectDeck(key, shouldScroll = false) {
+                if (!DECKS[key]) return;
+                currentKey = key;
+                currentIndex = 0;
+                replayAnim(mainEl);
+                renderSlide();
+                if (shouldScroll) {
+                    const sec = document.getElementById('slideshowStageSection');
+                    if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }
+
+            renderSlide();
+
+            document.querySelectorAll('.select-deck-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    selectDeck(btn.getAttribute('data-deck-key'), true);
+                });
+            });
+
+            document.getElementById('stagePrevBtn')?.addEventListener('click', () => {
+                const total = DECKS[currentKey].slides.length;
+                currentIndex = (currentIndex - 1 + total) % total;
+                renderSlide();
+            });
+
+            document.getElementById('stageNextBtn')?.addEventListener('click', () => {
+                const total = DECKS[currentKey].slides.length;
+                currentIndex = (currentIndex + 1) % total;
+                renderSlide();
+            });
+
+            document.getElementById('stageFullscreenBtn')?.addEventListener('click', () => {
+                if (!stageCard) return;
+                if (!document.fullscreenElement) {
+                    stageCard.requestFullscreen().catch(() => {});
+                } else {
+                    document.exitFullscreen().catch(() => {});
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+                    e.preventDefault();
+                    return;
+                }
+                const total = DECKS[currentKey].slides.length;
+                if (e.key === 'ArrowLeft') {
+                    currentIndex = (currentIndex - 1 + total) % total;
+                    renderSlide();
+                } else if (e.key === 'ArrowRight') {
+                    currentIndex = (currentIndex + 1) % total;
+                    renderSlide();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
