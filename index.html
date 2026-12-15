@@ -902,8 +902,9 @@
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                     <span id="slideCounterBadge" class="hidden text-xs font-mono text-ink-500 px-2 py-1 rounded bg-ink-100 dark:bg-ink-800"></span>
-                    <button id="toggleFullscreenSlide" type="button" title="Toggle Fullscreen" aria-label="Toggle Fullscreen" class="p-1.5 rounded hover:bg-ink-100 dark:hover:bg-ink-800 text-ink-600 dark:text-ink-400 cursor-pointer">
-                        <i data-lucide="maximize-2" class="w-4 h-4"></i>
+                    <button id="toggleFullscreenSlide" type="button" title="Maximize" aria-label="Maximize" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded border border-ink-200 dark:border-ink-700 hover:bg-ink-100 dark:hover:bg-ink-800 text-xs font-mono text-ink-700 dark:text-ink-200 transition cursor-pointer">
+                        <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                        <span class="hidden sm:inline">Maximize</span>
                     </button>
                     <button id="closeSlideViewer" type="button" title="Close Slideshow" aria-label="Close viewer" class="p-1.5 rounded hover:bg-ink-100 dark:hover:bg-ink-800 text-ink-600 dark:text-ink-400 cursor-pointer">
                         <i data-lucide="x" class="w-4 h-4"></i>
@@ -1266,6 +1267,8 @@
             }
 
             function closeSlideModal() {
+                isIdxMaximized = false;
+                setIdxFullScreenClasses(false);
                 if (document.fullscreenElement) {
                     document.exitFullscreen().catch(() => {});
                 }
@@ -1313,15 +1316,48 @@
                 });
             }
 
+            let isIdxMaximized = false;
+
+            function setIdxFullScreenClasses(isFull) {
+                if (!slideModal || !slideModalCard) return;
+                if (isFull) {
+                    slideModal.classList.remove('p-3', 'sm:p-6');
+                    slideModal.classList.add('p-0');
+                    slideModalCard.classList.remove('max-w-5xl', 'h-[86vh]', 'rounded-lg', 'border', 'border-ink-200', 'dark:border-ink-800');
+                    slideModalCard.classList.add('w-screen', 'h-screen', 'max-w-none', 'rounded-none', 'border-0');
+                } else {
+                    slideModal.classList.remove('p-0');
+                    slideModal.classList.add('p-3', 'sm:p-6');
+                    slideModalCard.classList.remove('w-screen', 'h-screen', 'max-w-none', 'rounded-none', 'border-0');
+                    slideModalCard.classList.add('max-w-5xl', 'h-[86vh]', 'rounded-lg', 'border', 'border-ink-200', 'dark:border-ink-800');
+                }
+            }
+
             if (fullscreenBtn && slideModalCard) {
                 fullscreenBtn.addEventListener('click', () => {
-                    if (!document.fullscreenElement) {
-                        slideModalCard.requestFullscreen().catch(() => {});
+                    if (!document.fullscreenElement && !isIdxMaximized) {
+                        isIdxMaximized = true;
+                        setIdxFullScreenClasses(true);
+                        if (slideModalCard.requestFullscreen) {
+                            slideModalCard.requestFullscreen().catch(() => {});
+                        }
                     } else {
-                        document.exitFullscreen().catch(() => {});
+                        isIdxMaximized = false;
+                        setIdxFullScreenClasses(false);
+                        if (document.fullscreenElement) {
+                            document.exitFullscreen().catch(() => {});
+                        }
                     }
                 });
             }
+
+            document.addEventListener('fullscreenchange', () => {
+                if (slideModal && !slideModal.classList.contains('hidden')) {
+                    const fsActive = Boolean(document.fullscreenElement);
+                    isIdxMaximized = fsActive;
+                    setIdxFullScreenClasses(fsActive);
+                }
+            });
 
             if (closeSlideBtn) closeSlideBtn.addEventListener('click', closeSlideModal);
             if (slideModal) {
