@@ -201,41 +201,44 @@
             </article>
         </section>
 
-        <!-- Active View-Only Slideshow Stage -->
-        <section id="slideshowStageSection" aria-label="Slideshow Stage" class="hidden border border-ink-200 dark:border-ink-800 rounded-lg overflow-hidden bg-warmcard dark:bg-darkcard shadow-xl">
-            <div id="stageCard" class="flex flex-col">
-                <div class="px-5 py-3.5 border-b border-ink-200 dark:border-ink-800 flex flex-wrap items-center justify-between gap-3">
+        <!-- Full-Screen View-Only Slideshow Modal (Opens Only When a Deck Is Opened) -->
+        <div id="slideshowStageSection" role="dialog" aria-modal="true" aria-label="Slideshow Stage" class="hidden fixed inset-0 z-50 bg-ink-900/95 backdrop-blur-sm flex items-center justify-center p-2 sm:p-5 select-none">
+            <div id="stageCard" class="tab-animate bg-[#14161a] border border-white/10 rounded-lg w-full max-w-6xl h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+                <div class="px-5 py-3 border-b border-white/10 flex items-center justify-between gap-4 bg-[#14161a]">
                     <div class="min-w-0">
-                        <span class="text-[10px] font-mono uppercase tracking-wider text-accent dark:text-accent-dark block">
-                            View Only &bull; Use &larr; / &rarr; Keys or Controls
+                        <span class="text-[10px] font-mono uppercase tracking-widest text-ink-400 block">
+                            Slideshow &bull; View Only
                         </span>
-                        <h2 id="activeDeckTitle" class="text-base sm:text-lg font-serif font-medium text-ink-900 dark:text-ink-50 truncate">
+                        <h2 id="activeDeckTitle" class="text-sm sm:text-base font-serif font-medium text-white truncate">
                             The Resistance Paradox
                         </h2>
                     </div>
 
-                    <div class="flex items-center gap-2 shrink-0">
-                        <span id="stageSlideCounter" class="text-xs font-mono text-ink-600 dark:text-ink-300 px-2.5 py-1 rounded bg-ink-100 dark:bg-ink-800">
+                    <div class="flex items-center gap-2.5 shrink-0">
+                        <span id="stageSlideCounter" class="text-xs font-mono text-ink-300 px-2.5 py-1 rounded bg-white/10">
                             Slide 1 / 23
                         </span>
-                        <button id="stageFullscreenBtn" type="button" title="Toggle Fullscreen" aria-label="Toggle Fullscreen" class="p-1.5 rounded hover:bg-ink-100 dark:hover:bg-ink-800 text-ink-600 dark:text-ink-400 cursor-pointer">
+                        <button id="stageFullscreenBtn" type="button" title="Maximize / Fullscreen" aria-label="Toggle Fullscreen" class="p-1.5 rounded hover:bg-white/10 text-ink-300 hover:text-white transition cursor-pointer">
                             <i data-lucide="maximize-2" class="w-4 h-4"></i>
+                        </button>
+                        <button id="stageCloseBtn" type="button" title="Close Slideshow" aria-label="Close Slideshow" class="p-1.5 rounded hover:bg-white/10 text-ink-300 hover:text-white transition cursor-pointer">
+                            <i data-lucide="x" class="w-4 h-4"></i>
                         </button>
                     </div>
                 </div>
 
-                <div class="relative bg-ink-900 aspect-video max-h-[72vh] w-full flex items-center justify-center overflow-hidden p-3 sm:p-6">
-                    <img id="stageSlideImg" src="" alt="Presentation Slide" draggable="false" class="max-w-full max-h-full object-contain rounded shadow-lg pointer-events-none" />
+                <div class="relative flex-1 bg-[#0d0f12] w-full flex items-center justify-center overflow-hidden p-3 sm:p-6">
+                    <img id="stageSlideImg" src="" alt="Presentation Slide" draggable="false" class="max-w-full max-h-full object-contain shadow-2xl pointer-events-none" />
 
-                    <button id="stagePrevBtn" type="button" aria-label="Previous slide" class="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-ink-900/75 hover:bg-ink-900 text-white border border-white/15 transition cursor-pointer">
+                    <button id="stagePrevBtn" type="button" aria-label="Previous slide" class="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/65 hover:bg-black/90 text-white border border-white/15 flex items-center justify-center transition cursor-pointer">
                         <i data-lucide="chevron-left" class="w-5 h-5"></i>
                     </button>
-                    <button id="stageNextBtn" type="button" aria-label="Next slide" class="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-ink-900/75 hover:bg-ink-900 text-white border border-white/15 transition cursor-pointer">
+                    <button id="stageNextBtn" type="button" aria-label="Next slide" class="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/65 hover:bg-black/90 text-white border border-white/15 flex items-center justify-center transition cursor-pointer">
                         <i data-lucide="chevron-right" class="w-5 h-5"></i>
                     </button>
                 </div>
             </div>
-        </section>
+        </div>
 
     </main>
 
@@ -390,26 +393,38 @@
                 }
             }
 
-            function selectDeck(key, shouldScroll = false) {
+            function closeDeckStage() {
+                if (document.fullscreenElement) {
+                    document.exitFullscreen().catch(() => {});
+                }
+                if (stageSection) stageSection.classList.add('hidden');
+                if (imgEl) imgEl.src = '';
+            }
+
+            function selectDeck(key) {
                 if (!DECKS[key]) return;
                 currentKey = key;
                 currentIndex = 0;
-                if (stageSection) stageSection.classList.remove('hidden');
-                replayAnim(mainEl);
                 renderSlide();
-                if (shouldScroll && stageSection) {
-                    stageSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                if (stageSection) {
+                    stageSection.classList.remove('hidden');
+                    replayAnim(stageCard);
                 }
             }
 
             if (hasExplicitDeck) {
-                selectDeck(requestedDeck, false);
+                selectDeck(requestedDeck);
             }
 
             document.querySelectorAll('.select-deck-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
-                    selectDeck(btn.getAttribute('data-deck-key'), true);
+                    selectDeck(btn.getAttribute('data-deck-key'));
                 });
+            });
+
+            document.getElementById('stageCloseBtn')?.addEventListener('click', closeDeckStage);
+            stageSection?.addEventListener('click', (e) => {
+                if (e.target === stageSection) closeDeckStage();
             });
 
             document.getElementById('stagePrevBtn')?.addEventListener('click', () => {
@@ -436,6 +451,13 @@
             document.addEventListener('keydown', (e) => {
                 if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
                     e.preventDefault();
+                    return;
+                }
+                const isOpen = stageSection && !stageSection.classList.contains('hidden');
+                if (!isOpen) return;
+
+                if (e.key === 'Escape') {
+                    closeDeckStage();
                     return;
                 }
                 const total = DECKS[currentKey].slides.length;
