@@ -202,7 +202,7 @@
         </section>
 
         <!-- Full-Screen View-Only Slideshow Modal (Opens Only When a Deck Is Opened) -->
-        <div id="slideshowStageSection" role="dialog" aria-modal="true" aria-label="Slideshow Stage" class="hidden fixed inset-0 z-50 bg-ink-900/95 backdrop-blur-sm flex items-center justify-center p-2 sm:p-5 select-none">
+        <div id="slideshowStageSection" role="dialog" aria-modal="true" aria-label="Slideshow Stage" class="hidden fixed inset-0 z-[100] bg-ink-900/95 backdrop-blur-sm flex items-center justify-center p-2 sm:p-5 select-none">
             <div id="stageCard" class="tab-animate bg-[#14161a] border border-white/10 rounded-lg w-full max-w-6xl h-[92vh] flex flex-col overflow-hidden shadow-2xl">
                 <div class="px-5 py-3 border-b border-white/10 flex items-center justify-between gap-4 bg-[#14161a]">
                     <div class="min-w-0">
@@ -220,7 +220,7 @@
                         </span>
                         <button id="stageFullscreenBtn" type="button" title="Maximize" aria-label="Maximize" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded border border-white/15 hover:bg-white/10 text-xs font-mono text-ink-200 hover:text-white transition cursor-pointer">
                             <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
-                            <span class="hidden sm:inline">Maximize</span>
+                            <span id="stageFullscreenLabel">Maximize</span>
                         </button>
                         <button id="stageCloseBtn" type="button" title="Close Slideshow" aria-label="Close Slideshow" class="p-1.5 rounded hover:bg-white/10 text-ink-300 hover:text-white transition cursor-pointer">
                             <i data-lucide="x" class="w-4 h-4"></i>
@@ -443,8 +443,10 @@
             });
 
             const stageViewport = document.getElementById('stageViewport');
+            const stageFsLabel = document.getElementById('stageFullscreenLabel');
             function setFullScreenClasses(isFull) {
                 if (!stageCard || !stageSection) return;
+                if (stageFsLabel) stageFsLabel.textContent = isFull ? 'Exit Full Screen' : 'Maximize';
                 if (isFull) {
                     stageSection.classList.remove('p-2', 'sm:p-5');
                     stageSection.classList.add('p-0');
