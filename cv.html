@@ -7,7 +7,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
 
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -20,16 +19,9 @@
                         darkbg: '#0f1115',
                         darkcard: '#16181d',
                         ink: {
-                            900: '#151618',
-                            800: '#26282c',
-                            700: '#3e4147',
-                            600: '#5c6068',
-                            500: '#7c818c',
-                            400: '#9fa4b0',
-                            300: '#c5c9d3',
-                            200: '#e4e1da',
-                            100: '#efede7',
-                            50: '#f9f8f5',
+                            900: '#151618', 800: '#26282c', 700: '#3e4147',
+                            600: '#5c6068', 500: '#7c818c', 400: '#9fa4b0',
+                            300: '#c5c9d3', 200: '#e4e1da', 100: '#efede7', 50: '#f9f8f5'
                         },
                         accent: {
                             DEFAULT: '#2a5b64',
@@ -48,25 +40,15 @@
         }
     </script>
 
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-
-    <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
 
     <style>
-        html, body {
-            background-color: #f6f4ef;
-        }
-        html.dark, html.dark body {
-            background-color: #0f1115;
-        }
-        ::selection {
-            background-color: #2a5b64;
-            color: #ffffff;
-        }
+        html, body { background-color: #f6f4ef; }
+        html.dark, html.dark body { background-color: #0f1115; }
+        ::selection { background-color: #2a5b64; color: #ffffff; }
         .editorial-link {
             text-decoration: underline;
             text-decoration-thickness: 1px;
@@ -74,77 +56,52 @@
             text-decoration-color: #9fa4b0;
             transition: all 0.2s ease;
         }
-        .editorial-link:hover {
-            text-decoration-color: #151618;
-            color: #151618;
-        }
-        .dark .editorial-link {
-            text-decoration-color: #5c6068;
-        }
-        .dark .editorial-link:hover {
-            text-decoration-color: #f0f2f6;
-            color: #f0f2f6;
-        }
-        #particle-canvas {
-            display: block;
-            width: 100%;
-            height: auto;
-            max-height: 480px;
-            background: #f6f4ef;
-        }
+        .editorial-link:hover { text-decoration-color: #151618; color: #151618; }
+        .dark .editorial-link { text-decoration-color: #5c6068; }
+        .dark .editorial-link:hover { text-decoration-color: #f0f2f6; color: #f0f2f6; }
 
-        /* Smooth repeatable entrance & tab-click transition animation */
         @keyframes editorialFadeSlide {
-            0% {
-                opacity: 0;
-                transform: translate3d(0, 12px, 0);
-            }
-            100% {
-                opacity: 1;
-                transform: translate3d(0, 0, 0);
-            }
+            0% { opacity: 0; transform: translate3d(0, 12px, 0); }
+            100% { opacity: 1; transform: translate3d(0, 0, 0); }
         }
-        .tab-animate {
-            animation: editorialFadeSlide 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
-        }
+        .tab-animate { animation: editorialFadeSlide 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
+        .scroll-progress-bar {
+            position: fixed;
+            top: 0; left: 0; height: 2px; width: 0%; z-index: 60;
+            background: linear-gradient(90deg, #2a5b64, #6aa8b4);
+            transition: width 0.12s ease-out;
+            pointer-events: none;
+        }
         @media print {
-            body {
-                background: white !important;
-                color: #000 !important;
-                font-size: 10pt;
-                line-height: 1.4;
-            }
-            .no-print {
-                display: none !important;
-            }
-            a {
-                text-decoration: none !important;
-                color: black !important;
-            }
+            body { background: white !important; color: #000 !important; font-size: 10pt; line-height: 1.4; }
+            .no-print { display: none !important; }
+            .cv-section { display: block !important; }
+            a { text-decoration: none !important; color: black !important; }
         }
     </style>
 </head>
 <body class="bg-warmbg text-ink-800 dark:bg-darkbg dark:text-ink-200 font-sans antialiased transition-colors duration-300">
 
+    <div id="scrollProgress" class="scroll-progress-bar no-print" aria-hidden="true"></div>
+
     <!-- TOP MINIMALIST NAV BAR -->
     <header class="no-print sticky top-0 z-40 bg-warmbg/90 dark:bg-darkbg/90 backdrop-blur-md border-b border-ink-200/70 dark:border-ink-800/60 transition-colors">
-        <div class="max-w-4xl mx-auto px-6 h-16 flex items-center justify-between">
-            <a href="index.html" class="inline-flex items-center gap-2.5 text-base font-serif font-medium tracking-tight text-ink-900 dark:text-ink-50 hover:opacity-80 transition-opacity">
+        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="index.html#about" class="nav-tab inline-flex items-center gap-2.5 text-base font-serif font-medium tracking-tight text-ink-900 dark:text-ink-50 hover:opacity-80 transition-opacity">
                 <span class="font-mono text-xs px-1.5 py-0.5 rounded border border-accent text-accent dark:border-accent-dark dark:text-accent-dark">MF</span>
                 <span>Mahmoud Faheem</span>
             </a>
 
-            <!-- Desktop Links -->
             <nav aria-label="Primary Navigation" class="hidden md:flex items-center space-x-6 text-xs uppercase tracking-widest text-ink-600 dark:text-ink-400 font-medium">
-                <a href="index.html#about" class="hover:text-ink-900 dark:hover:text-ink-100 transition-colors">About</a>
-                <a href="research.html" class="hover:text-ink-900 dark:hover:text-ink-100 transition-colors">Research</a>
+                <a href="index.html#about" class="nav-tab hover:text-ink-900 dark:hover:text-ink-100 transition-colors">About</a>
+                <a href="research.html" class="nav-tab hover:text-ink-900 dark:hover:text-ink-100 transition-colors">Research</a>
                 <a href="slides.html" class="nav-tab hover:text-ink-900 dark:hover:text-ink-100 transition-colors">Slides</a>
-                <a href="index.html#experience" class="hover:text-ink-900 dark:hover:text-ink-100 transition-colors">Experience</a>
-                <a href="index.html#activities" class="hover:text-ink-900 dark:hover:text-ink-100 transition-colors">Activities</a>
-                <a href="index.html#skills" class="hover:text-ink-900 dark:hover:text-ink-100 transition-colors">Skills</a>
-                <a href="cv.html" class="text-accent dark:text-accent-dark font-semibold transition-colors">CV</a>
-                <a href="index.html#contact" class="hover:text-ink-900 dark:hover:text-ink-100 transition-colors">Contact</a>
+                <a href="index.html#experience" class="nav-tab hover:text-ink-900 dark:hover:text-ink-100 transition-colors">Experience</a>
+                <a href="index.html#activities" class="nav-tab hover:text-ink-900 dark:hover:text-ink-100 transition-colors">Activities</a>
+                <a href="index.html#skills" class="nav-tab hover:text-ink-900 dark:hover:text-ink-100 transition-colors">Skills</a>
+                <a href="cv.html" class="nav-tab text-accent dark:text-accent-dark font-semibold transition-colors">CV</a>
+                <a href="index.html#contact" class="nav-tab hover:text-ink-900 dark:hover:text-ink-100 transition-colors">Contact</a>
             </nav>
 
             <div class="flex items-center space-x-3">
@@ -158,11 +115,10 @@
             </div>
         </div>
 
-        <!-- Mobile Drawer -->
         <div id="mobileMenu" class="hidden md:hidden px-6 pt-2 pb-6 border-b border-ink-200 dark:border-ink-800 bg-warmbg dark:bg-darkbg text-sm space-y-3 font-serif">
             <a href="index.html#about" class="mobile-link block py-1 text-ink-700 dark:text-ink-300">About</a>
             <a href="research.html" class="mobile-link block py-1 text-ink-700 dark:text-ink-300">Research &amp; Projects</a>
-            <a href="slides.html" class="mobile-link nav-tab block py-1 text-ink-700 dark:text-ink-300">Selected Slides</a>
+            <a href="slides.html" class="mobile-link block py-1 text-ink-700 dark:text-ink-300">Selected Slides</a>
             <a href="index.html#experience" class="mobile-link block py-1 text-ink-700 dark:text-ink-300">Experience</a>
             <a href="index.html#activities" class="mobile-link block py-1 text-ink-700 dark:text-ink-300">Publications &amp; Activities</a>
             <a href="index.html#skills" class="mobile-link block py-1 text-ink-700 dark:text-ink-300">Technical Skills</a>
@@ -172,7 +128,6 @@
     </header>
 
     <main id="mainContent" class="tab-animate max-w-3xl mx-auto px-6 py-12 sm:py-16 space-y-10 font-serif">
-        <!-- Top Print Action Bar -->
         <div class="no-print flex flex-wrap items-center justify-between gap-4 border-b border-ink-200 dark:border-ink-800 pb-4 font-sans">
             <a href="index.html" class="text-xs font-mono text-ink-500 hover:text-ink-900 dark:hover:text-ink-100">&larr; Back to Portfolio</a>
             <button onclick="window.print()" class="px-4 py-2 rounded bg-ink-900 hover:bg-black dark:bg-ink-100 dark:hover:bg-white text-white dark:text-ink-900 text-xs font-medium inline-flex items-center gap-2 shadow cursor-pointer">
@@ -181,7 +136,6 @@
             </button>
         </div>
 
-        <!-- CV Header -->
         <div class="text-center space-y-2 border-b border-ink-200 dark:border-ink-800 pb-6">
             <h1 class="text-2xl sm:text-3xl font-serif uppercase tracking-wider font-semibold text-ink-900 dark:text-white">
                 Mahmoud Faheem Mohamed Faheem
@@ -203,131 +157,84 @@
             <p class="text-xs font-serif italic text-ink-700 dark:text-ink-300 pt-2 max-w-xl mx-auto">
                 Graduate student with training in bioinformatics, microbial genomics, metagenomics, and antimicrobial resistance analysis.
             </p>
+
+            <div class="no-print pt-4 flex flex-wrap items-center justify-center gap-2 font-sans" role="group" aria-label="Filter CV sections">
+                <span class="text-[11px] font-mono uppercase tracking-wider text-ink-500 mr-1">Filter:</span>
+                <button type="button" data-filter="all" class="filter-btn active px-2.5 py-1 rounded text-xs font-mono border border-accent bg-accent text-white dark:border-accent-dark dark:bg-accent-dark dark:text-darkbg transition cursor-pointer">All (8)</button>
+                <button type="button" data-filter="education" class="filter-btn px-2.5 py-1 rounded text-xs font-mono border border-ink-200 dark:border-ink-800 bg-warmcard dark:bg-darkcard text-ink-700 dark:text-ink-300 hover:border-accent dark:hover:border-accent-dark transition cursor-pointer">Education</button>
+                <button type="button" data-filter="experience" class="filter-btn px-2.5 py-1 rounded text-xs font-mono border border-ink-200 dark:border-ink-800 bg-warmcard dark:bg-darkcard text-ink-700 dark:text-ink-300 hover:border-accent dark:hover:border-accent-dark transition cursor-pointer">Experience</button>
+                <button type="button" data-filter="skills" class="filter-btn px-2.5 py-1 rounded text-xs font-mono border border-ink-200 dark:border-ink-800 bg-warmcard dark:bg-darkcard text-ink-700 dark:text-ink-300 hover:border-accent dark:hover:border-accent-dark transition cursor-pointer">Technical Skills</button>
+                <button type="button" data-filter="presentations" class="filter-btn px-2.5 py-1 rounded text-xs font-mono border border-ink-200 dark:border-ink-800 bg-warmcard dark:bg-darkcard text-ink-700 dark:text-ink-300 hover:border-accent dark:hover:border-accent-dark transition cursor-pointer">Posters &amp; Presentations</button>
+                <button type="button" data-filter="training" class="filter-btn px-2.5 py-1 rounded text-xs font-mono border border-ink-200 dark:border-ink-800 bg-warmcard dark:bg-darkcard text-ink-700 dark:text-ink-300 hover:border-accent dark:hover:border-accent-dark transition cursor-pointer">Courses &amp; Workshops</button>
+                <button type="button" data-filter="conferences" class="filter-btn px-2.5 py-1 rounded text-xs font-mono border border-ink-200 dark:border-ink-800 bg-warmcard dark:bg-darkcard text-ink-700 dark:text-ink-300 hover:border-accent dark:hover:border-accent-dark transition cursor-pointer">Conferences</button>
+                <button type="button" data-filter="credentials" class="filter-btn px-2.5 py-1 rounded text-xs font-mono border border-ink-200 dark:border-ink-800 bg-warmcard dark:bg-darkcard text-ink-700 dark:text-ink-300 hover:border-accent dark:hover:border-accent-dark transition cursor-pointer">Certifications &amp; Affiliation</button>
+            </div>
         </div>
 
-        <!-- Education -->
-        <section class="space-y-3">
-            <h2 class="text-xs font-sans uppercase font-bold tracking-wider border-b border-ink-300 dark:border-ink-700 pb-1 text-ink-900 dark:text-ink-100">
-                Education
-            </h2>
+        <section data-category="education" class="cv-section space-y-3">
+            <h2 class="text-xs font-sans uppercase font-bold tracking-wider border-b border-ink-300 dark:border-ink-700 pb-1 text-ink-900 dark:text-ink-100">Education</h2>
             <div class="space-y-3 text-xs font-sans">
                 <div>
-                    <div class="flex justify-between font-semibold text-ink-900 dark:text-ink-100">
-                        <span>MSc in Pharmaceutical Sciences (Microbiology &amp; Immunology) | Ain Shams University</span>
-                        <span class="font-mono">2021 &mdash; Present</span>
-                    </div>
-                    <p class="font-serif text-sm text-ink-700 dark:text-ink-300">
-                        Faculty of Pharmacy. Core coursework completed; currently working on master's project focused on microbial genomics and resistome profiling.
-                    </p>
+                    <div class="flex justify-between font-semibold text-ink-900 dark:text-ink-100"><span>MSc in Pharmaceutical Sciences (Microbiology &amp; Immunology) | Ain Shams University</span><span class="font-mono">2021 &mdash; Present</span></div>
+                    <p class="font-serif text-sm text-ink-700 dark:text-ink-300">Faculty of Pharmacy. Core coursework completed; currently working on master's project focused on microbial genomics and resistome profiling.</p>
                 </div>
                 <div>
-                    <div class="flex justify-between font-semibold text-ink-900 dark:text-ink-100">
-                        <span>Postgraduate Diploma in Genomics &amp; Bioinformatics | FOPCU</span>
-                        <span class="font-mono">2020 &mdash; 2021</span>
-                    </div>
-                    <p class="font-serif text-sm text-ink-700 dark:text-ink-300">
-                        Faculty of Pharmacy, Cairo University. Advanced training in genomics, multi-omics, high-throughput sequencing data analysis, R, Python, and Linux.
-                    </p>
+                    <div class="flex justify-between font-semibold text-ink-900 dark:text-ink-100"><span>Postgraduate Diploma in Genomics &amp; Bioinformatics | FOPCU</span><span class="font-mono">2020 &mdash; 2021</span></div>
+                    <p class="font-serif text-sm text-ink-700 dark:text-ink-300">Faculty of Pharmacy, Cairo University. Advanced training in genomics, multi-omics, high-throughput sequencing data analysis, R, Python, and Linux.</p>
                 </div>
                 <div>
-                    <div class="flex justify-between font-semibold text-ink-900 dark:text-ink-100">
-                        <span>Bachelor of Pharmacy (Clinical Pharmacy) | FOPCU</span>
-                        <span class="font-mono">2013 &mdash; 2018</span>
-                    </div>
-                    <p class="font-serif text-sm text-ink-700 dark:text-ink-300">
-                        Faculty of Pharmacy, Cairo University. Five-year professional degree covering pharmaceutical sciences, pharmacotherapy, pharmaceutical microbiology, and infectious diseases.
-                    </p>
+                    <div class="flex justify-between font-semibold text-ink-900 dark:text-ink-100"><span>Bachelor of Pharmacy (Clinical Pharmacy) | FOPCU</span><span class="font-mono">2013 &mdash; 2018</span></div>
+                    <p class="font-serif text-sm text-ink-700 dark:text-ink-300">Faculty of Pharmacy, Cairo University. Five-year professional degree covering pharmaceutical sciences, pharmacotherapy, pharmaceutical microbiology, and infectious diseases.</p>
                 </div>
             </div>
         </section>
 
-        <!-- Research & Professional Experience -->
-        <section class="space-y-3">
-            <h2 class="text-xs font-sans uppercase font-bold tracking-wider border-b border-ink-300 dark:border-ink-700 pb-1 text-ink-900 dark:text-ink-100">
-                Research &amp; Professional Experience
-            </h2>
+        <section data-category="experience" class="cv-section space-y-3">
+            <h2 class="text-xs font-sans uppercase font-bold tracking-wider border-b border-ink-300 dark:border-ink-700 pb-1 text-ink-900 dark:text-ink-100">Research &amp; Professional Experience</h2>
             <div class="space-y-4 text-xs font-sans">
                 <div>
-                    <div class="flex justify-between font-semibold text-ink-900 dark:text-ink-100">
-                        <span>Teaching Assistant | Modern University for Technology &amp; Information (MTI)</span>
-                        <span class="font-mono">2023 &mdash; Present</span>
-                    </div>
-                    <p class="font-serif text-sm mt-0.5 text-ink-700 dark:text-ink-300">
-                        Teaching undergraduate laboratory tutorials and delivering technical mentorship in fundamental microbiology and immunology within the Faculty of Pharmacy.
-                    </p>
+                    <div class="flex justify-between font-semibold text-ink-900 dark:text-ink-100"><span>Teaching Assistant | Modern University for Technology &amp; Information (MTI)</span><span class="font-mono">2023 &mdash; Present</span></div>
+                    <p class="font-serif text-sm mt-0.5 text-ink-700 dark:text-ink-300">Teaching undergraduate laboratory tutorials and delivering technical mentorship in fundamental microbiology and immunology within the Faculty of Pharmacy.</p>
                 </div>
-
                 <div>
-                    <div class="flex justify-between font-semibold text-ink-900 dark:text-ink-100">
-                        <span>Research Intern (Volunteer) | Children's Cancer Hospital Egypt 57357 (CCHE)</span>
-                        <span class="font-mono">2023 &mdash; 2024</span>
-                    </div>
-                    <p class="font-serif text-sm mt-0.5 text-ink-700 dark:text-ink-300">
-                        Volunteer research intern at the Microbiology and Immunology Research Program.
-                    </p>
+                    <div class="flex justify-between font-semibold text-ink-900 dark:text-ink-100"><span>Research Intern (Volunteer) | Children's Cancer Hospital Egypt 57357 (CCHE)</span><span class="font-mono">2023 &mdash; 2024</span></div>
+                    <p class="font-serif text-sm mt-0.5 text-ink-700 dark:text-ink-300">Volunteer research intern at the Microbiology and Immunology Research Program.</p>
                 </div>
-
                 <div>
-                    <div class="flex justify-between font-semibold text-ink-900 dark:text-ink-100">
-                        <span>Teaching Assistant &amp; Research Assistant | October 6 University</span>
-                        <span class="font-mono">2020 &mdash; 2022</span>
-                    </div>
+                    <div class="flex justify-between font-semibold text-ink-900 dark:text-ink-100"><span>Teaching Assistant &amp; Research Assistant | October 6 University</span><span class="font-mono">2020 &mdash; 2022</span></div>
                     <ul class="list-disc list-inside font-serif text-sm mt-0.5 space-y-0.5 text-ink-700 dark:text-ink-300">
                         <li>Supervised undergraduate laboratory cohorts across microbiology and immunology curricula.</li>
                         <li>Designed and delivered 10 interactive workshops focused on eukaryotic DNA isolation strategies and downstream agarose gel electrophoresis analysis (Biotechnology Unit).</li>
                         <li>Participated in a cytotoxicity study evaluating MCF-7 breast cancer cell line kinetics; performed cell viability assays using hemocytometer, Trypan blue exclusion, and MTT colorimetric assays (Cell Culture Unit).</li>
                     </ul>
                 </div>
-
                 <div>
-                    <div class="flex justify-between font-semibold text-ink-900 dark:text-ink-100">
-                        <span>Lead | Resistome-Lab (github.com/Resistome-lab)</span>
-                        <span class="font-mono">Active</span>
-                    </div>
-                    <p class="font-serif text-sm mt-0.5 text-ink-700 dark:text-ink-300">
-                        Developing open-source bioinformatics workflows, sequence analysis scripts, and statistical tools for microbial genomics, metagenomic resistome profiling, and mobile genetic element (MGE) surveillance.
-                    </p>
+                    <div class="flex justify-between font-semibold text-ink-900 dark:text-ink-100"><span>Lead | Resistome-Lab (github.com/Resistome-lab)</span><span class="font-mono">Active</span></div>
+                    <p class="font-serif text-sm mt-0.5 text-ink-700 dark:text-ink-300">Developing open-source bioinformatics workflows, sequence analysis scripts, and statistical tools for microbial genomics, metagenomic resistome profiling, and mobile genetic element (MGE) surveillance.</p>
                 </div>
-
                 <div>
-                    <div class="flex justify-between font-semibold text-ink-900 dark:text-ink-100">
-                        <span>Database Developer &amp; Lead Curation | COCTAIL Hub Project</span>
-                        <span class="font-mono">2020 &mdash; Present</span>
-                    </div>
+                    <div class="flex justify-between font-semibold text-ink-900 dark:text-ink-100"><span>Database Developer &amp; Lead Curation | COCTAIL Hub Project</span><span class="font-mono">2020 &mdash; Present</span></div>
                     <ul class="list-disc list-inside font-serif text-sm mt-0.5 space-y-0.5 text-ink-700 dark:text-ink-300">
                         <li>Developed and actively maintained an evidence-based literature repository mapping over 1,900 PubMed-indexed COVID-19 clinical and epidemiological trials (host-pathogen.net/covid/coctail.html).</li>
                         <li>Hosted on the Faculty of Pharmacy, Cairo University website as an official institutional resource on the COVID-19 pandemic.</li>
                     </ul>
                 </div>
-
                 <div>
-                    <div class="flex justify-between font-semibold text-ink-900 dark:text-ink-100">
-                        <span>Project Lead | Antimicrobial Resistance Genes Database (FOPCU)</span>
-                        <span class="font-mono">2017 &mdash; Present</span>
-                    </div>
+                    <div class="flex justify-between font-semibold text-ink-900 dark:text-ink-100"><span>Project Lead | Antimicrobial Resistance Genes Database (FOPCU)</span><span class="font-mono">2017 &mdash; Present</span></div>
                     <ul class="list-disc list-inside font-serif text-sm mt-0.5 space-y-0.5 text-ink-700 dark:text-ink-300">
                         <li>Led a student research team to curate a comprehensive antimicrobial resistance gene database, cataloging 1,690+ resistance variants with associated amino acid substitutions and 3,380+ nucleic acid and protein sequences.</li>
                         <li>Architected and deployed the system as a relational database with an interactive web interface linked to bioinformatics resources and tools, including NCBI, BLAST, and UniProt.</li>
                     </ul>
                 </div>
-
                 <div>
-                    <div class="flex justify-between font-semibold text-ink-900 dark:text-ink-100">
-                        <span>Research Intern | Faculty of Pharmacy, Cairo University (FOPCU)</span>
-                        <span class="font-mono">Summer 2017</span>
-                    </div>
-                    <p class="font-serif text-sm mt-0.5 text-ink-700 dark:text-ink-300">
-                        Summer internship at the Department of Microbiology and Immunology involving in silico and wet-lab experiments on <em>Acinetobacter baumannii</em> strains as part of a research project evaluating a six-month treatment regimen.
-                    </p>
+                    <div class="flex justify-between font-semibold text-ink-900 dark:text-ink-100"><span>Research Intern | Faculty of Pharmacy, Cairo University (FOPCU)</span><span class="font-mono">Summer 2017</span></div>
+                    <p class="font-serif text-sm mt-0.5 text-ink-700 dark:text-ink-300">Summer internship at the Department of Microbiology and Immunology involving in silico and wet-lab experiments on <em>Acinetobacter baumannii</em> strains as part of a research project evaluating a six-month treatment regimen.</p>
                 </div>
             </div>
         </section>
 
-        <!-- Technical Skills -->
-        <section class="space-y-3">
-            <h2 class="text-xs font-sans uppercase font-bold tracking-wider border-b border-ink-300 dark:border-ink-700 pb-1 text-ink-900 dark:text-ink-100">
-                Technical Skills
-            </h2>
+        <section data-category="skills" class="cv-section space-y-3">
+            <h2 class="text-xs font-sans uppercase font-bold tracking-wider border-b border-ink-300 dark:border-ink-700 pb-1 text-ink-900 dark:text-ink-100">Technical Skills</h2>
             <ul class="text-xs font-sans space-y-1.5 list-disc list-inside text-ink-700 dark:text-ink-300">
                 <li><strong>Bioinformatics &amp; Genomics:</strong> Metagenomic and genomic sequence analysis (FASTQ/FASTA), sequence alignment, resistome profiling, and database searches (NCBI, PubMed, BLAST, CARD, BV-BRC, Ensembl).</li>
                 <li><strong>Programming &amp; Scripting:</strong> R (RStudio), Python, Bash scripting (Linux/Unix), AWK; introductory SQL and PHP.</li>
@@ -336,11 +243,8 @@
             </ul>
         </section>
 
-        <!-- Posters & Presentations -->
-        <section class="space-y-3">
-            <h2 class="text-xs font-sans uppercase font-bold tracking-wider border-b border-ink-300 dark:border-ink-700 pb-1 text-ink-900 dark:text-ink-100">
-                Posters &amp; Presentations
-            </h2>
+        <section data-category="presentations" class="cv-section space-y-3">
+            <h2 class="text-xs font-sans uppercase font-bold tracking-wider border-b border-ink-300 dark:border-ink-700 pb-1 text-ink-900 dark:text-ink-100">Posters &amp; Presentations</h2>
             <div class="space-y-2 text-xs font-sans text-ink-700 dark:text-ink-300">
                 <p class="font-serif text-sm">
                     <strong>Text Mining &ndash; COCTAIL: The COVID-19 Clinical Trial and Intervention Literature Hub</strong><br>
@@ -355,11 +259,8 @@
             </div>
         </section>
 
-        <!-- Additional Training & Special Courses -->
-        <section class="space-y-3">
-            <h2 class="text-xs font-sans uppercase font-bold tracking-wider border-b border-ink-300 dark:border-ink-700 pb-1 text-ink-900 dark:text-ink-100">
-                Additional Training &amp; Special Courses
-            </h2>
+        <section data-category="training" class="cv-section space-y-3">
+            <h2 class="text-xs font-sans uppercase font-bold tracking-wider border-b border-ink-300 dark:border-ink-700 pb-1 text-ink-900 dark:text-ink-100">Additional Training &amp; Special Courses</h2>
             <ul class="text-xs font-sans space-y-1 list-disc list-inside text-ink-700 dark:text-ink-300">
                 <li>Machine Learning in Biomedical Research, Arab Biobank Collaborative Network Conference (ABCO), Jul 2025</li>
                 <li>Discovering Disease Pathways from Multi-omics Data, ABCO, Jul 2025</li>
@@ -372,28 +273,25 @@
             </ul>
         </section>
 
-        <!-- Conferences & Webinars (Sorted Newest First) -->
-        <section id="conferences" class="space-y-3 scroll-mt-20">
-            <h2 class="text-xs font-sans uppercase font-bold tracking-wider border-b border-ink-300 dark:border-ink-700 pb-1 text-ink-900 dark:text-ink-100">
-                Conferences &amp; Webinars (Chronological, Newest First)
-            </h2>
+        <section id="conferences" data-category="conferences" class="cv-section space-y-3 scroll-mt-20">
+            <h2 class="text-xs font-sans uppercase font-bold tracking-wider border-b border-ink-300 dark:border-ink-700 pb-1 text-ink-900 dark:text-ink-100">Conferences &amp; Webinars (Chronological, Newest First)</h2>
             <ul class="text-xs font-sans space-y-1 list-disc list-inside text-ink-700 dark:text-ink-300">
                 <li>The Complex Genetics of Aging and Alzheimer's Disease, MARC Webinar, Mar 2026</li>
                 <li>Life in a Phage World, Ahram Canadian University (ACU), Jan 2026</li>
                 <li>The Human Microbiome in Health and Disease, FUE, Egypt, Nov 2025</li>
                 <li>Bioactive Molecules from the Human Microbiome, MARC Webinar, Nov 2025</li>
                 <li>Arab Biobank Collaborative Network Conference (ABCO), Cairo, Egypt, Jul 2025</li>
-                <li>MARC webinar series: The remedy within&ndash;Gut Reactions: The Gut Microbiome in Disease Onset &amp; Treatment, Apr 2025</li>
+                <li>MARC webinar series: The remedy within &ndash; Gut Reactions: The Gut Microbiome in Disease Onset &amp; Treatment, Apr 2025</li>
                 <li>Egyptian Bioinformatics Workshop &ndash; 6th edition, Nile University, Egypt, Dec 2024</li>
                 <li>German-Egyptian Microbiome Research Capacity Building Initiative Symposium, German University in Cairo (GUC), Egypt, Nov&ndash;Dec 2024</li>
                 <li>5th Egyptian International Conference on Microbiota &amp; Microbiome in Health and Disease &ndash; EICMMHD, National Research Center, Cairo, Egypt, Nov 2024</li>
-                <li>MARC webinar series: The remedy within&ndash;Original Antigenic Sin: lessons learned from the COVID-19 pandemic, Nov 2024</li>
+                <li>MARC webinar series: The remedy within &ndash; Original Antigenic Sin: lessons learned from the COVID-19 pandemic, Nov 2024</li>
                 <li>Scientific Arab Forum (SAF) 3rd Life Science Conference, Nov 2024</li>
-                <li>MARC webinar series: The remedy within&ndash;Precision Microbiome Medicine: Can a 'Smart Toilet' Monitor and Improve Our Health?, Oct 2024</li>
-                <li>MARC webinar series: The remedy within&ndash;A successful story for translational research, Sep 2024</li>
+                <li>MARC webinar series: The remedy within &ndash; Precision Microbiome Medicine: Can a 'Smart Toilet' Monitor and Improve Our Health?, Oct 2024</li>
+                <li>MARC webinar series: The remedy within &ndash; A successful story for translational research, Sep 2024</li>
                 <li>Healing Hands with Global Plans, Children's Cancer Hospital Egypt 57357, Cairo, Egypt, Sep 2024</li>
                 <li>Artificial Intelligence and Scholarly Publications: Expectations, Equity, and Ethics, Sep 2024</li>
-                <li>MARC webinar series: The remedy within&ndash;Monkeypox and Emerging Health Threats: Are we Better Prepared?, Aug 2024</li>
+                <li>MARC webinar series: The remedy within &ndash; Monkeypox and Emerging Health Threats: Are we Better Prepared?, Aug 2024</li>
                 <li>6th Harvard Chan Microbiome Center Symposium: The Microbiome and Cancer, May 2024</li>
                 <li>Translational Research Program, Children's Cancer Hospital Egypt 57357, Cairo, Egypt, Jan 2024</li>
                 <li>Egyptian Bioinformatics Workshop &ndash; 5th edition, Nile University, Egypt, Dec 2023</li>
@@ -415,37 +313,26 @@
             </ul>
         </section>
 
-        <!-- Licenses & Certifications -->
-        <section class="space-y-3">
-            <h2 class="text-xs font-sans uppercase font-bold tracking-wider border-b border-ink-300 dark:border-ink-700 pb-1 text-ink-900 dark:text-ink-100">
-                Licenses &amp; Certifications
-            </h2>
+        <section data-category="credentials" class="cv-section space-y-3">
+            <h2 class="text-xs font-sans uppercase font-bold tracking-wider border-b border-ink-300 dark:border-ink-700 pb-1 text-ink-900 dark:text-ink-100">Licenses &amp; Certifications</h2>
             <ul class="text-xs font-sans space-y-1 list-disc list-inside text-ink-700 dark:text-ink-300">
                 <li>GRE General Test (GRE credential)</li>
                 <li>TOEFL iBT</li>
             </ul>
         </section>
 
-        <!-- Professional Affiliation -->
-        <section class="space-y-3">
-            <h2 class="text-xs font-sans uppercase font-bold tracking-wider border-b border-ink-300 dark:border-ink-700 pb-1 text-ink-900 dark:text-ink-100">
-                Professional Affiliation
-            </h2>
+        <section data-category="credentials" class="cv-section space-y-3">
+            <h2 class="text-xs font-sans uppercase font-bold tracking-wider border-b border-ink-300 dark:border-ink-700 pb-1 text-ink-900 dark:text-ink-100">Professional Affiliation</h2>
             <ul class="text-xs font-sans space-y-1 list-disc list-inside text-ink-700 dark:text-ink-300">
                 <li>Member, Applied Microbiology International (AMI)</li>
             </ul>
         </section>
     </main>
 
-    <!-- FOOTER -->
     <footer class="no-print mt-20 border-t border-ink-200/70 dark:border-ink-800/60 py-8 bg-warmbg dark:bg-darkbg text-xs font-mono text-ink-500">
-        <div class="max-w-4xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
-            <div>
-                &copy; <span id="yearSpan"></span> Mahmoud Faheem Mohamed Faheem
-            </div>
-            <div class="text-[11px] text-ink-400">
-                Microbial Genomics &bull; Antimicrobial Resistance &bull; Computational Biology
-            </div>
+        <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+            <div>&copy; <span id="yearSpan"></span> Mahmoud Faheem Mohamed Faheem</div>
+            <div class="text-[11px] text-ink-400">Microbial Genomics &bull; Antimicrobial Resistance &bull; Computational Biology</div>
         </div>
     </footer>
 
@@ -453,42 +340,64 @@
         const yearEl = document.getElementById('yearSpan');
         if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-        const themeToggleBtn = document.getElementById('themeToggle');
         function initTheme() {
-            if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-                document.documentElement.classList.add('dark');
-            } else {
+            if (localStorage.getItem('theme') === 'light') {
                 document.documentElement.classList.remove('dark');
+            } else {
+                document.documentElement.classList.add('dark');
             }
         }
         initTheme();
 
-        if (themeToggleBtn) {
-            themeToggleBtn.addEventListener('click', () => {
-                if (document.documentElement.classList.contains('dark')) {
-                    document.documentElement.classList.remove('dark');
-                    localStorage.setItem('theme', 'light');
-                } else {
-                    document.documentElement.classList.add('dark');
-                    localStorage.setItem('theme', 'dark');
-                }
-            });
-        }
-
-        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-        const mobileMenu = document.getElementById('mobileMenu');
-        if (mobileMenuBtn && mobileMenu) {
-            mobileMenuBtn.addEventListener('click', () => {
-                mobileMenu.classList.toggle('hidden');
-            });
-            document.querySelectorAll('.mobile-link').forEach(link => {
-                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
-            });
-        }
-
-        window.addEventListener('DOMContentLoaded', () => {
-            if (window.lucide) lucide.createIcons();
+        document.getElementById('themeToggle')?.addEventListener('click', () => {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            }
         });
+
+        const mobileMenu = document.getElementById('mobileMenu');
+        document.getElementById('mobileMenuBtn')?.addEventListener('click', () => mobileMenu?.classList.toggle('hidden'));
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu?.classList.add('hidden'));
+        });
+
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const cvSections = document.querySelectorAll('.cv-section');
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const filter = btn.getAttribute('data-filter');
+                filterButtons.forEach(b => {
+                    b.classList.remove('active', 'border-accent', 'bg-accent', 'text-white', 'dark:border-accent-dark', 'dark:bg-accent-dark', 'dark:text-darkbg');
+                    b.classList.add('border-ink-200', 'dark:border-ink-800', 'bg-warmcard', 'dark:bg-darkcard', 'text-ink-700', 'dark:text-ink-300');
+                });
+                btn.classList.add('active', 'border-accent', 'bg-accent', 'text-white', 'dark:border-accent-dark', 'dark:bg-accent-dark', 'dark:text-darkbg');
+                btn.classList.remove('border-ink-200', 'dark:border-ink-800', 'bg-warmcard', 'dark:bg-darkcard', 'text-ink-700', 'dark:text-ink-300');
+                cvSections.forEach(sec => {
+                    const cats = (sec.getAttribute('data-category') || '').split(/\s+/);
+                    const shouldShow = filter === 'all' || cats.includes(filter);
+                    sec.classList.toggle('hidden', !shouldShow);
+                    if (shouldShow) {
+                        sec.classList.remove('tab-animate');
+                        void sec.offsetWidth;
+                        sec.classList.add('tab-animate');
+                    }
+                });
+            });
+        });
+
+        window.addEventListener('scroll', () => {
+            const bar = document.getElementById('scrollProgress');
+            if (!bar) return;
+            const doc = document.documentElement;
+            const max = doc.scrollHeight - doc.clientHeight;
+            bar.style.width = (max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0).toFixed(1) + '%';
+        }, { passive: true });
+
+        window.addEventListener('DOMContentLoaded', () => { if (window.lucide) lucide.createIcons(); });
     </script>
 </body>
 </html>

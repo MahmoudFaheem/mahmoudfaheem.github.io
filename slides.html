@@ -21,16 +21,9 @@
                         darkbg: '#0f1115',
                         darkcard: '#16181d',
                         ink: {
-                            900: '#151618',
-                            800: '#26282c',
-                            700: '#3e4147',
-                            600: '#5c6068',
-                            500: '#7c818c',
-                            400: '#9fa4b0',
-                            300: '#c5c9d3',
-                            200: '#e2e5eb',
-                            100: '#f0f2f6',
-                            50: '#f8f9fa',
+                            900: '#151618', 800: '#26282c', 700: '#3e4147',
+                            600: '#5c6068', 500: '#7c818c', 400: '#9fa4b0',
+                            300: '#c5c9d3', 200: '#e2e5eb', 100: '#f0f2f6', 50: '#f8f9fa'
                         },
                         accent: {
                             DEFAULT: '#2a5b64',
@@ -55,10 +48,7 @@
     <script src="https://unpkg.com/lucide@latest"></script>
 
     <style>
-        ::selection {
-            background-color: #2a5b64;
-            color: #ffffff;
-        }
+        ::selection { background-color: #2a5b64; color: #ffffff; }
         .editorial-link {
             text-decoration: underline;
             text-decoration-thickness: 1px;
@@ -66,34 +56,38 @@
             text-decoration-color: #9fa4b0;
             transition: all 0.2s ease;
         }
-        .editorial-link:hover {
-            text-decoration-color: #151618;
-            color: #151618;
-        }
-        .dark .editorial-link {
-            text-decoration-color: #5c6068;
-        }
-        .dark .editorial-link:hover {
-            text-decoration-color: #f0f2f6;
-            color: #f0f2f6;
-        }
+        .editorial-link:hover { text-decoration-color: #151618; color: #151618; }
+        .dark .editorial-link { text-decoration-color: #5c6068; }
+        .dark .editorial-link:hover { text-decoration-color: #f0f2f6; color: #f0f2f6; }
 
         @keyframes editorialFadeSlide {
-            0% {
-                opacity: 0;
-                transform: translateY(14px);
-            }
-            100% {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            0% { opacity: 0; transform: translateY(14px); }
+            100% { opacity: 1; transform: translateY(0); }
         }
-        .tab-animate {
-            animation: editorialFadeSlide 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+        .tab-animate { animation: editorialFadeSlide 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+        .scroll-progress-bar {
+            position: fixed;
+            top: 0; left: 0; height: 2px; width: 0%; z-index: 60;
+            background: linear-gradient(90deg, #2a5b64, #6aa8b4);
+            transition: width 0.12s ease-out;
+            pointer-events: none;
+        }
+        .visual-card {
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+        }
+        .visual-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 32px -18px rgba(42, 91, 100, 0.35);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .visual-card:hover { transform: none; }
         }
     </style>
 </head>
 <body class="bg-warmbg text-ink-800 dark:bg-darkbg dark:text-ink-200 font-sans antialiased transition-colors duration-300">
+
+    <div id="scrollProgress" class="scroll-progress-bar no-print" aria-hidden="true"></div>
 
     <!-- TOP MINIMALIST NAV BAR -->
     <header class="no-print sticky top-0 z-40 bg-warmbg/90 dark:bg-darkbg/90 backdrop-blur-md border-b border-ink-200/60 dark:border-ink-800/60 transition-colors">
@@ -106,7 +100,7 @@
             <nav aria-label="Primary Navigation" class="hidden md:flex items-center space-x-6 text-xs uppercase tracking-widest text-ink-600 dark:text-ink-400 font-medium">
                 <a href="index.html#about" class="nav-tab hover:text-ink-900 dark:hover:text-ink-100 transition-colors">About</a>
                 <a href="research.html" class="nav-tab hover:text-ink-900 dark:hover:text-ink-100 transition-colors">Research</a>
-                <a href="slides.html" class="nav-tab text-ink-900 dark:text-ink-100 font-semibold transition-colors">Slides</a>
+                <a href="slides.html" class="nav-tab text-accent dark:text-accent-dark font-semibold transition-colors">Slides</a>
                 <a href="index.html#experience" class="nav-tab hover:text-ink-900 dark:hover:text-ink-100 transition-colors">Experience</a>
                 <a href="index.html#activities" class="nav-tab hover:text-ink-900 dark:hover:text-ink-100 transition-colors">Activities</a>
                 <a href="index.html#skills" class="nav-tab hover:text-ink-900 dark:hover:text-ink-100 transition-colors">Skills</a>
@@ -125,11 +119,10 @@
             </div>
         </div>
 
-        <!-- Mobile Drawer -->
         <div id="mobileMenu" class="hidden md:hidden px-6 pt-2 pb-6 border-b border-ink-200 dark:border-ink-800 bg-warmbg dark:bg-darkbg text-sm space-y-3 font-serif">
             <a href="index.html#about" class="mobile-link nav-tab block py-1 text-ink-700 dark:text-ink-300">About</a>
             <a href="research.html" class="mobile-link nav-tab block py-1 text-ink-700 dark:text-ink-300">Research &amp; Projects</a>
-            <a href="slides.html" class="mobile-link nav-tab block py-1 text-ink-900 dark:text-ink-100 font-medium">Selected Slides</a>
+            <a href="slides.html" class="mobile-link nav-tab block py-1 text-accent dark:text-accent-dark font-medium">Selected Slides</a>
             <a href="index.html#experience" class="mobile-link nav-tab block py-1 text-ink-700 dark:text-ink-300">Experience</a>
             <a href="index.html#activities" class="mobile-link nav-tab block py-1 text-ink-700 dark:text-ink-300">Publications &amp; Activities</a>
             <a href="index.html#skills" class="mobile-link nav-tab block py-1 text-ink-700 dark:text-ink-300">Technical Skills</a>
@@ -153,9 +146,8 @@
             </a>
         </div>
 
-        <!-- Deck Selector Cards (Research-style cards) -->
         <section aria-label="Available Slide Decks" class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <article class="border border-ink-200 dark:border-ink-800 p-6 rounded bg-warmcard dark:bg-darkcard flex flex-col justify-between space-y-4">
+            <article class="visual-card border border-ink-200 dark:border-ink-800 p-6 rounded-lg bg-warmcard dark:bg-darkcard flex flex-col justify-between space-y-4 hover:border-accent/60 dark:hover:border-accent-dark/60">
                 <div class="space-y-2">
                     <span class="text-[11px] font-mono uppercase tracking-wider text-accent dark:text-accent-dark block">23 Slides &bull; View Only</span>
                     <h2 class="text-xl font-serif text-ink-900 dark:text-white">The Resistance Paradox</h2>
@@ -170,7 +162,7 @@
                 </div>
             </article>
 
-            <article class="border border-ink-200 dark:border-ink-800 p-6 rounded bg-warmcard dark:bg-darkcard flex flex-col justify-between space-y-4">
+            <article class="visual-card border border-ink-200 dark:border-ink-800 p-6 rounded-lg bg-warmcard dark:bg-darkcard flex flex-col justify-between space-y-4 hover:border-accent/60 dark:hover:border-accent-dark/60">
                 <div class="space-y-2">
                     <span class="text-[11px] font-mono uppercase tracking-wider text-accent dark:text-accent-dark block">7 Slides &bull; Educational Material</span>
                     <h2 class="text-xl font-serif text-ink-900 dark:text-white">Restriction Enzymes (educational material)</h2>
@@ -185,7 +177,7 @@
                 </div>
             </article>
 
-            <article class="border border-ink-200 dark:border-ink-800 p-6 rounded bg-warmcard dark:bg-darkcard flex flex-col justify-between space-y-4">
+            <article class="visual-card border border-ink-200 dark:border-ink-800 p-6 rounded-lg bg-warmcard dark:bg-darkcard flex flex-col justify-between space-y-4 hover:border-accent/60 dark:hover:border-accent-dark/60">
                 <div class="space-y-2">
                     <span class="text-[11px] font-mono uppercase tracking-wider text-accent dark:text-accent-dark block">36 Slides &bull; Educational Material</span>
                     <h2 class="text-xl font-serif text-ink-900 dark:text-white">CRISPR-Cas9 (educational material)</h2>
@@ -201,23 +193,17 @@
             </article>
         </section>
 
-        <!-- Full-Screen View-Only Slideshow Modal (Opens Only When a Deck Is Opened) -->
+        <!-- Full-Screen View-Only Slideshow Modal -->
         <div id="slideshowStageSection" role="dialog" aria-modal="true" aria-label="Slideshow Stage" class="hidden fixed inset-0 z-[100] bg-ink-900/95 backdrop-blur-sm flex items-center justify-center p-2 sm:p-5 select-none">
             <div id="stageCard" class="tab-animate bg-[#14161a] border border-white/10 rounded-lg w-full max-w-6xl h-[92vh] flex flex-col overflow-hidden shadow-2xl">
                 <div class="px-5 py-3 border-b border-white/10 flex items-center justify-between gap-4 bg-[#14161a]">
                     <div class="min-w-0">
-                        <span class="text-[10px] font-mono uppercase tracking-widest text-ink-400 block">
-                            Slideshow &bull; View Only
-                        </span>
-                        <h2 id="activeDeckTitle" class="text-sm sm:text-base font-serif font-medium text-white truncate">
-                            The Resistance Paradox
-                        </h2>
+                        <span class="text-[10px] font-mono uppercase tracking-widest text-ink-400 block">Slideshow &bull; View Only</span>
+                        <h2 id="activeDeckTitle" class="text-sm sm:text-base font-serif font-medium text-white truncate">The Resistance Paradox</h2>
                     </div>
 
                     <div class="flex items-center gap-2.5 shrink-0">
-                        <span id="stageSlideCounter" class="text-xs font-mono text-ink-300 px-2.5 py-1 rounded bg-white/10">
-                            Slide 1 / 23
-                        </span>
+                        <span id="stageSlideCounter" class="text-xs font-mono text-ink-300 px-2.5 py-1 rounded bg-white/10">Slide 1 / 23</span>
                         <button id="stageFullscreenBtn" type="button" title="Maximize" aria-label="Maximize" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded border border-white/15 hover:bg-white/10 text-xs font-mono text-ink-200 hover:text-white transition cursor-pointer">
                             <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
                             <span id="stageFullscreenLabel">Maximize</span>
@@ -244,14 +230,11 @@
                 </div>
             </div>
         </div>
-
     </main>
 
     <script>
-        const themeToggleBtn = document.getElementById('themeToggle');
         function initTheme() {
-            const saved = localStorage.getItem('theme');
-            if (saved === 'light') {
+            if (localStorage.getItem('theme') === 'light') {
                 document.documentElement.classList.remove('dark');
             } else {
                 document.documentElement.classList.add('dark');
@@ -259,109 +242,27 @@
         }
         initTheme();
 
-        if (themeToggleBtn) {
-            themeToggleBtn.addEventListener('click', () => {
-                if (document.documentElement.classList.contains('dark')) {
-                    document.documentElement.classList.remove('dark');
-                    localStorage.setItem('theme', 'light');
-                } else {
-                    document.documentElement.classList.add('dark');
-                    localStorage.setItem('theme', 'dark');
-                }
-            });
-        }
-
-        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-        const mobileMenu = document.getElementById('mobileMenu');
-        if (mobileMenuBtn && mobileMenu) {
-            mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
-            document.querySelectorAll('.mobile-link').forEach(link => {
-                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
-            });
-        }
-
-        const DECKS = {
-            resistance: {
-                title: "The Resistance Paradox",
-                slides: [
-                    "assets/docs/TheResistanceParadox/Slide1.PNG",
-                    "assets/docs/TheResistanceParadox/Slide2.PNG",
-                    "assets/docs/TheResistanceParadox/Slide3.PNG",
-                    "assets/docs/TheResistanceParadox/Slide4.PNG",
-                    "assets/docs/TheResistanceParadox/Slide5.PNG",
-                    "assets/docs/TheResistanceParadox/Slide6.PNG",
-                    "assets/docs/TheResistanceParadox/Slide7.PNG",
-                    "assets/docs/TheResistanceParadox/Slide8.PNG",
-                    "assets/docs/TheResistanceParadox/Slide9.PNG",
-                    "assets/docs/TheResistanceParadox/Slide10.PNG",
-                    "assets/docs/TheResistanceParadox/Slide11.PNG",
-                    "assets/docs/TheResistanceParadox/Slide12.PNG",
-                    "assets/docs/TheResistanceParadox/Slide13.PNG",
-                    "assets/docs/TheResistanceParadox/Slide14.PNG",
-                    "assets/docs/TheResistanceParadox/Slide15.PNG",
-                    "assets/docs/TheResistanceParadox/Slide16.PNG",
-                    "assets/docs/TheResistanceParadox/Slide17.PNG",
-                    "assets/docs/TheResistanceParadox/Slide18.PNG",
-                    "assets/docs/TheResistanceParadox/Slide19.PNG",
-                    "assets/docs/TheResistanceParadox/Slide20.PNG",
-                    "assets/docs/TheResistanceParadox/Slide21.PNG",
-                    "assets/docs/TheResistanceParadox/Slide22.PNG",
-                    "assets/docs/TheResistanceParadox/Slide23.PNG"
-                ]
-            },
-            restriction: {
-                title: "Restriction Enzymes (educational material)",
-                slides: [
-                    "assets/docs/Restriction-Enzymes-Digest/Slide1.PNG",
-                    "assets/docs/Restriction-Enzymes-Digest/Slide2.PNG",
-                    "assets/docs/Restriction-Enzymes-Digest/Slide3.PNG",
-                    "assets/docs/Restriction-Enzymes-Digest/Slide4.PNG",
-                    "assets/docs/Restriction-Enzymes-Digest/Slide5.PNG",
-                    "assets/docs/Restriction-Enzymes-Digest/Slide6.PNG",
-                    "assets/docs/Restriction-Enzymes-Digest/Slide7.PNG"
-                ]
-            },
-            crispr: {
-                title: "CRISPR-Cas9 (educational material)",
-                slides: [
-                    "assets/docs/CRISPR-Cas9/Slide1.PNG",
-                    "assets/docs/CRISPR-Cas9/Slide2.PNG",
-                    "assets/docs/CRISPR-Cas9/Slide3.PNG",
-                    "assets/docs/CRISPR-Cas9/Slide4.PNG",
-                    "assets/docs/CRISPR-Cas9/Slide5.PNG",
-                    "assets/docs/CRISPR-Cas9/Slide6.PNG",
-                    "assets/docs/CRISPR-Cas9/Slide7.PNG",
-                    "assets/docs/CRISPR-Cas9/Slide8.PNG",
-                    "assets/docs/CRISPR-Cas9/Slide9.PNG",
-                    "assets/docs/CRISPR-Cas9/Slide10.PNG",
-                    "assets/docs/CRISPR-Cas9/Slide11.PNG",
-                    "assets/docs/CRISPR-Cas9/Slide12.PNG",
-                    "assets/docs/CRISPR-Cas9/Slide13.PNG",
-                    "assets/docs/CRISPR-Cas9/Slide14.PNG",
-                    "assets/docs/CRISPR-Cas9/Slide15.PNG",
-                    "assets/docs/CRISPR-Cas9/Slide16.PNG",
-                    "assets/docs/CRISPR-Cas9/Slide17.PNG",
-                    "assets/docs/CRISPR-Cas9/Slide18.PNG",
-                    "assets/docs/CRISPR-Cas9/Slide19.PNG",
-                    "assets/docs/CRISPR-Cas9/Slide20.PNG",
-                    "assets/docs/CRISPR-Cas9/Slide21.PNG",
-                    "assets/docs/CRISPR-Cas9/Slide22.PNG",
-                    "assets/docs/CRISPR-Cas9/Slide23.PNG",
-                    "assets/docs/CRISPR-Cas9/Slide24.PNG",
-                    "assets/docs/CRISPR-Cas9/Slide25.PNG",
-                    "assets/docs/CRISPR-Cas9/Slide26.PNG",
-                    "assets/docs/CRISPR-Cas9/Slide27.PNG",
-                    "assets/docs/CRISPR-Cas9/Slide28.PNG",
-                    "assets/docs/CRISPR-Cas9/Slide29.PNG",
-                    "assets/docs/CRISPR-Cas9/Slide30.PNG",
-                    "assets/docs/CRISPR-Cas9/Slide31.PNG",
-                    "assets/docs/CRISPR-Cas9/Slide32.PNG",
-                    "assets/docs/CRISPR-Cas9/Slide33.PNG",
-                    "assets/docs/CRISPR-Cas9/Slide34.PNG",
-                    "assets/docs/CRISPR-Cas9/Slide35.PNG",
-                    "assets/docs/CRISPR-Cas9/Slide36.PNG"
-                ]
+        document.getElementById('themeToggle')?.addEventListener('click', () => {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
             }
+        });
+
+        const mobileMenu = document.getElementById('mobileMenu');
+        document.getElementById('mobileMenuBtn')?.addEventListener('click', () => mobileMenu?.classList.toggle('hidden'));
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu?.classList.add('hidden'));
+        });
+
+        const makeSlides = (folder, count) => Array.from({ length: count }, (_, i) => `assets/docs/${folder}/Slide${i + 1}.PNG`);
+        const DECKS = {
+            resistance: { title: "The Resistance Paradox", slides: makeSlides("TheResistanceParadox", 23) },
+            restriction: { title: "Restriction Enzymes (educational material)", slides: makeSlides("Restriction-Enzymes-Digest", 7) },
+            crispr: { title: "CRISPR-Cas9 (educational material)", slides: makeSlides("CRISPR-Cas9", 36) }
         };
 
         window.addEventListener('DOMContentLoaded', () => {
@@ -369,9 +270,7 @@
 
             const params = new URLSearchParams(window.location.search);
             const requestedDeck = params.get('deck');
-            const hasExplicitDeck = Boolean(requestedDeck && DECKS[requestedDeck]);
-
-            let currentKey = hasExplicitDeck ? requestedDeck : 'resistance';
+            let currentKey = requestedDeck && DECKS[requestedDeck] ? requestedDeck : 'resistance';
             let currentIndex = 0;
 
             const titleEl = document.getElementById('activeDeckTitle');
@@ -379,76 +278,12 @@
             const imgEl = document.getElementById('stageSlideImg');
             const stageCard = document.getElementById('stageCard');
             const stageSection = document.getElementById('slideshowStageSection');
-            const mainEl = document.getElementById('slidesMain');
-
-            function replayAnim(el) {
-                if (!el) return;
-                el.classList.remove('tab-animate');
-                void el.offsetWidth;
-                el.classList.add('tab-animate');
-            }
-
-            function renderSlide() {
-                const deck = DECKS[currentKey] || DECKS.resistance;
-                const total = deck.slides.length;
-                if (titleEl) titleEl.textContent = deck.title;
-                if (counterEl) counterEl.textContent = `Slide ${currentIndex + 1} / ${total}`;
-                if (imgEl) {
-                    imgEl.src = deck.slides[currentIndex];
-                }
-            }
-
-            function closeDeckStage() {
-                isViewportMaximized = false;
-                setFullScreenClasses(false);
-                if (document.fullscreenElement) {
-                    document.exitFullscreen().catch(() => {});
-                }
-                if (stageSection) stageSection.classList.add('hidden');
-                if (imgEl) imgEl.src = '';
-            }
-
-            function selectDeck(key) {
-                if (!DECKS[key]) return;
-                currentKey = key;
-                currentIndex = 0;
-                renderSlide();
-                if (stageSection) {
-                    stageSection.classList.remove('hidden');
-                    replayAnim(stageCard);
-                }
-            }
-
-            if (hasExplicitDeck) {
-                selectDeck(requestedDeck);
-            }
-
-            document.querySelectorAll('.select-deck-btn').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    selectDeck(btn.getAttribute('data-deck-key'));
-                });
-            });
-
-            document.getElementById('stageCloseBtn')?.addEventListener('click', closeDeckStage);
-            stageSection?.addEventListener('click', (e) => {
-                if (e.target === stageSection) closeDeckStage();
-            });
-
-            document.getElementById('stagePrevBtn')?.addEventListener('click', () => {
-                const total = DECKS[currentKey].slides.length;
-                currentIndex = (currentIndex - 1 + total) % total;
-                renderSlide();
-            });
-
-            document.getElementById('stageNextBtn')?.addEventListener('click', () => {
-                const total = DECKS[currentKey].slides.length;
-                currentIndex = (currentIndex + 1) % total;
-                renderSlide();
-            });
-
             const stageViewport = document.getElementById('stageViewport');
             const stageFsLabel = document.getElementById('stageFullscreenLabel');
             const stageOverlayFsLabel = document.getElementById('stageOverlayFsLabel');
+
+            let isViewportMaximized = false;
+
             function setFullScreenClasses(isFull) {
                 if (!stageCard || !stageSection) return;
                 const labelText = isFull ? 'Exit Full Screen' : 'Maximize';
@@ -459,70 +294,90 @@
                     stageSection.classList.add('p-0');
                     stageCard.classList.remove('max-w-6xl', 'h-[92vh]', 'rounded-lg', 'border', 'border-white/10');
                     stageCard.classList.add('w-screen', 'h-screen', 'max-w-none', 'rounded-none', 'border-0');
-                    if (stageViewport) {
-                        stageViewport.classList.remove('p-3', 'sm:p-6');
-                        stageViewport.classList.add('p-0');
-                    }
+                    stageViewport?.classList.remove('p-3', 'sm:p-6');
+                    stageViewport?.classList.add('p-0');
                 } else {
                     stageSection.classList.remove('p-0');
                     stageSection.classList.add('p-2', 'sm:p-5');
                     stageCard.classList.remove('w-screen', 'h-screen', 'max-w-none', 'rounded-none', 'border-0');
                     stageCard.classList.add('max-w-6xl', 'h-[92vh]', 'rounded-lg', 'border', 'border-white/10');
-                    if (stageViewport) {
-                        stageViewport.classList.remove('p-0');
-                        stageViewport.classList.add('p-3', 'sm:p-6');
-                    }
+                    stageViewport?.classList.remove('p-0');
+                    stageViewport?.classList.add('p-3', 'sm:p-6');
                 }
             }
 
-            let isViewportMaximized = false;
+            function renderSlide() {
+                const deck = DECKS[currentKey] || DECKS.resistance;
+                if (titleEl) titleEl.textContent = deck.title;
+                if (counterEl) counterEl.textContent = `Slide ${currentIndex + 1} / ${deck.slides.length}`;
+                if (imgEl) imgEl.src = deck.slides[currentIndex];
+            }
+
+            function closeDeckStage() {
+                isViewportMaximized = false;
+                setFullScreenClasses(false);
+                if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+                stageSection?.classList.add('hidden');
+                if (imgEl) imgEl.src = '';
+            }
+
+            function selectDeck(key) {
+                if (!DECKS[key]) return;
+                currentKey = key;
+                currentIndex = 0;
+                renderSlide();
+                if (stageSection) {
+                    stageSection.classList.remove('hidden');
+                    stageCard.classList.remove('tab-animate');
+                    void stageCard.offsetWidth;
+                    stageCard.classList.add('tab-animate');
+                }
+            }
 
             function toggleStageMaximize() {
                 if (!stageCard) return;
                 if (!document.fullscreenElement && !isViewportMaximized) {
                     isViewportMaximized = true;
                     setFullScreenClasses(true);
-                    if (stageCard.requestFullscreen) {
-                        stageCard.requestFullscreen().catch(() => {});
-                    }
+                    if (stageCard.requestFullscreen) stageCard.requestFullscreen().catch(() => {});
                 } else {
                     isViewportMaximized = false;
                     setFullScreenClasses(false);
-                    if (document.fullscreenElement) {
-                        document.exitFullscreen().catch(() => {});
-                    }
+                    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
                 }
             }
 
+            if (requestedDeck && DECKS[requestedDeck]) selectDeck(requestedDeck);
+
+            document.querySelectorAll('.select-deck-btn').forEach(btn => {
+                btn.addEventListener('click', () => selectDeck(btn.getAttribute('data-deck-key')));
+            });
+            document.getElementById('stageCloseBtn')?.addEventListener('click', closeDeckStage);
+            stageSection?.addEventListener('click', (e) => { if (e.target === stageSection) closeDeckStage(); });
+            document.getElementById('stagePrevBtn')?.addEventListener('click', () => {
+                const total = DECKS[currentKey].slides.length;
+                currentIndex = (currentIndex - 1 + total) % total;
+                renderSlide();
+            });
+            document.getElementById('stageNextBtn')?.addEventListener('click', () => {
+                const total = DECKS[currentKey].slides.length;
+                currentIndex = (currentIndex + 1) % total;
+                renderSlide();
+            });
             document.getElementById('stageFullscreenBtn')?.addEventListener('click', toggleStageMaximize);
             document.getElementById('stageStageMaximizeBtn')?.addEventListener('click', toggleStageMaximize);
-
             document.addEventListener('fullscreenchange', () => {
                 const fsActive = Boolean(document.fullscreenElement);
                 isViewportMaximized = fsActive;
                 setFullScreenClasses(fsActive);
             });
-
             document.addEventListener('keydown', (e) => {
-                if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
-                    e.preventDefault();
-                    return;
-                }
-                const isOpen = stageSection && !stageSection.classList.contains('hidden');
-                if (!isOpen) return;
-
-                if (e.key === 'Escape') {
-                    closeDeckStage();
-                    return;
-                }
+                if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); return; }
+                if (!stageSection || stageSection.classList.contains('hidden')) return;
+                if (e.key === 'Escape') { closeDeckStage(); return; }
                 const total = DECKS[currentKey].slides.length;
-                if (e.key === 'ArrowLeft') {
-                    currentIndex = (currentIndex - 1 + total) % total;
-                    renderSlide();
-                } else if (e.key === 'ArrowRight') {
-                    currentIndex = (currentIndex + 1) % total;
-                    renderSlide();
-                }
+                if (e.key === 'ArrowLeft') { currentIndex = (currentIndex - 1 + total) % total; renderSlide(); }
+                else if (e.key === 'ArrowRight') { currentIndex = (currentIndex + 1) % total; renderSlide(); }
             });
         });
     </script>
