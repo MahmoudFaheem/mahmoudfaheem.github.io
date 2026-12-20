@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <title>Research &ndash; Mahmoud Faheem | Microbiologist &amp; Bioinformatician</title>
+    <meta name="description" content="Research themes, scientific databases, and open-source bioinformatics software by Mahmoud Faheem &mdash; microbial genomics, antimicrobial resistance, metagenomics, and computational biology.">
+    <meta name="author" content="Mahmoud Faheem Mohamed Faheem">
+    <link rel="canonical" href="https://mahmoudfaheem.github.io/research.html">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Research &ndash; Mahmoud Faheem">
+    <meta property="og:description" content="Research themes, scientific databases, and open-source software in microbial genomics, antimicrobial resistance, and metagenomics.">
+    <meta property="og:url" content="https://mahmoudfaheem.github.io/research.html">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        warmbg: '#faf9f6',
+                        warmcard: '#ffffff',
+                        darkbg: '#0f1115',
+                        darkcard: '#16181d',
+                        ink: {
+                            900: '#151618', 800: '#26282c', 700: '#3e4147',
+                            600: '#5c6068', 500: '#7c818c', 400: '#9fa4b0',
+                            300: '#c5c9d3', 200: '#e2e5eb', 100: '#f0f2f6', 50: '#f8f9fa'
+                        },
+                        accent: {
+                            DEFAULT: '#2a5b64',
+                            hover: '#1e4249',
+                            light: '#eaf2f4',
+                            dark: '#6aa8b4'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Newsreader"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Inter"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', '"Fira Code"', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        ::selection { background-color: #2a5b64; color: #ffffff; }
+        .editorial-link {
+            text-decoration: underline;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 3px;
+            text-decoration-color: #9fa4b0;
+            transition: all 0.2s ease;
+        }
+        .editorial-link:hover { text-decoration-color: #151618; color: #151618; }
+        .dark .editorial-link { text-decoration-color: #5c6068; }
+        .dark .editorial-link:hover { text-decoration-color: #f0f2f6; color: #f0f2f6; }
+
+        @keyframes editorialFadeSlide {
+            0% { opacity: 0; transform: translateY(14px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        .tab-animate { animation: editorialFadeSlide 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+        .toc-link.active { color: #2a5b64; border-left-color: #2a5b64; font-weight: 500; }
+        .dark .toc-link.active { color: #6aa8b4; border-left-color: #6aa8b4; }
+
+        .scroll-progress-bar {
+            position: fixed;
+            top: 0; left: 0; height: 2px; width: 0%; z-index: 60;
+            background: linear-gradient(90deg, #2a5b64, #6aa8b4);
+            transition: width 0.12s ease-out;
+            pointer-events: none;
+        }
+        .visual-card {
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+        }
+        .visual-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 32px -18px rgba(42, 91, 100, 0.35);
+        }
+        .reveal-item {
+            opacity: 0; transform: translateY(16px);
+            transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal-item.is-visible { opacity: 1; transform: translateY(0); }
+        @media (prefers-reduced-motion: reduce) {
+            .reveal-item { opacity: 1; transform: none; transition: none; }
+            .visual-card:hover { transform: none; }
+        }
+    </style>
+</head>
+<body class="bg-warmbg text-ink-800 dark:bg-darkbg dark:text-ink-200 font-sans antialiased transition-colors duration-300">
+
+    <div id="scrollProgress" class="scroll-progress-bar no-print" aria-hidden="true"></div>
+
+    <!-- TOP MINIMALIST NAV BAR -->
+    <header class="no-print sticky top-0 z-40 bg-warmbg/90 dark:bg-darkbg/90 backdrop-blur-md border-b border-ink-200/60 dark:border-ink-800/60 transition-colors">
+        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="index.html#about" class="nav-tab inline-flex items-center gap-2.5 text-base font-serif font-medium tracking-tight text-ink-900 dark:text-ink-50 hover:opacity-80 transition-opacity">
+                <span class="font-mono text-xs px-1.5 py-0.5 rounded border border-accent text-accent dark:border-accent-dark dark:text-accent-dark">MF</span>
+                <span>Mahmoud Faheem</span>
+            </a>
+
+            <nav aria-label="Primary Navigation" class="hidden md:flex items-center space-x-6 text-xs uppercase tracking-widest text-ink-600 dark:text-ink-400 font-medium">
+                <a href="index.html#about" class="nav-tab hover:text-ink-900 dark:hover:text-ink-100 transition-colors">About</a>
+                <a href="research.html" class="nav-tab text-accent dark:text-accent-dark font-semibold transition-colors">Research</a>
+                <a href="slides.html" class="nav-tab hover:text-ink-900 dark:hover:text-ink-100 transition-colors">Slides</a>
+                <a href="index.html#experience" class="nav-tab hover:text-ink-900 dark:hover:text-ink-100 transition-colors">Experience</a>
+                <a href="index.html#activities" class="nav-tab hover:text-ink-900 dark:hover:text-ink-100 transition-colors">Activities</a>
+                <a href="index.html#skills" class="nav-tab hover:text-ink-900 dark:hover:text-ink-100 transition-colors">Skills</a>
+                <a href="cv.html" class="nav-tab hover:text-ink-900 dark:hover:text-ink-100 transition-colors">CV</a>
+                <a href="index.html#contact" class="nav-tab hover:text-ink-900 dark:hover:text-ink-100 transition-colors">Contact</a>
+            </nav>
+
+            <div class="flex items-center space-x-3">
+                <button id="themeToggle" aria-label="Toggle theme" class="p-2 text-ink-600 hover:text-ink-900 dark:text-ink-400 dark:hover:text-ink-100 rounded-full hover:bg-ink-100 dark:hover:bg-ink-800 transition">
+                    <i data-lucide="moon" class="w-4 h-4 hidden dark:block"></i>
+                    <i data-lucide="sun" class="w-4 h-4 block dark:hidden"></i>
+                </button>
+                <button id="mobileMenuBtn" aria-label="Open mobile menu" class="md:hidden p-2 text-ink-800 dark:text-ink-200">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobileMenu" class="hidden md:hidden px-6 pt-2 pb-6 border-b border-ink-200 dark:border-ink-800 bg-warmbg dark:bg-darkbg text-sm space-y-3 font-serif">
+            <a href="index.html#about" class="mobile-link nav-tab block py-1 text-ink-700 dark:text-ink-300">About</a>
+            <a href="research.html" class="mobile-link nav-tab block py-1 text-accent dark:text-accent-dark font-medium">Research &amp; Projects</a>
+            <a href="slides.html" class="mobile-link nav-tab block py-1 text-ink-700 dark:text-ink-300">Selected Slides</a>
+            <a href="index.html#experience" class="mobile-link nav-tab block py-1 text-ink-700 dark:text-ink-300">Experience</a>
+            <a href="index.html#activities" class="mobile-link nav-tab block py-1 text-ink-700 dark:text-ink-300">Publications &amp; Activities</a>
+            <a href="index.html#skills" class="mobile-link nav-tab block py-1 text-ink-700 dark:text-ink-300">Technical Skills</a>
+            <a href="cv.html" class="mobile-link nav-tab block py-1 text-ink-700 dark:text-ink-300">Curriculum Vitae</a>
+            <a href="index.html#contact" class="mobile-link nav-tab block py-1 text-ink-700 dark:text-ink-300">Contact</a>
+        </div>
+    </header>
+
+    <!-- MAIN TWO-COLUMN ACADEMIC RESEARCH CONTAINER -->
+    <div id="mainContent" class="tab-animate max-w-6xl mx-auto px-6 py-12 sm:py-16">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-start">
+
+            <aside class="md:col-span-3 md:sticky md:top-24 border-b md:border-b-0 pb-6 md:pb-0 border-ink-200 dark:border-ink-800" aria-label="On this page">
+                <span class="text-[11px] font-mono uppercase tracking-widest text-ink-500 block mb-3">On this page</span>
+                <ul class="flex flex-wrap md:flex-col gap-3 md:gap-0 md:border-l md:border-ink-200 md:dark:border-ink-800 text-xs font-sans">
+                    <li><a href="#project-amr" class="toc-link active block md:pl-3.5 md:py-1.5 md:-ml-px md:border-l-2 md:border-transparent text-ink-600 dark:text-ink-400 hover:text-ink-900 dark:hover:text-ink-100 transition-colors">AMR Genes Database</a></li>
+                    <li><a href="#project-coctail" class="toc-link block md:pl-3.5 md:py-1.5 md:-ml-px md:border-l-2 md:border-transparent text-ink-600 dark:text-ink-400 hover:text-ink-900 dark:hover:text-ink-100 transition-colors">COCTAIL Hub</a></li>
+                    <li><a href="#project-resistome" class="toc-link block md:pl-3.5 md:py-1.5 md:-ml-px md:border-l-2 md:border-transparent text-ink-600 dark:text-ink-400 hover:text-ink-900 dark:hover:text-ink-100 transition-colors">Resistome-Lab</a></li>
+                </ul>
+            </aside>
+
+            <main class="md:col-span-9 space-y-14">
+                <div class="space-y-3 border-b border-ink-200 dark:border-ink-800 pb-8">
+                    <span class="text-xs uppercase tracking-[0.2em] font-mono text-ink-500 dark:text-ink-400 block">Research Portfolio</span>
+                    <h1 class="text-3xl sm:text-4xl font-serif font-normal text-ink-900 dark:text-ink-50 tracking-tight leading-[1.15]">Research</h1>
+                    <p class="text-base sm:text-lg font-serif italic text-accent dark:text-accent-dark">Research themes, scientific databases, and open-source bioinformatics tools</p>
+                    <p class="text-base font-serif text-ink-700 dark:text-ink-300 leading-relaxed pt-2">
+                        My research interests focus on microbial genomics, antimicrobial resistance, and the application of bioinformatics to understanding microbial adaptation and resistance mechanisms. My work spans molecular microbiology, sequence analysis, resistome profiling, and scientific database development.
+                    </p>
+
+                    <div class="pt-3 flex flex-wrap items-center gap-2" role="group" aria-label="Filter projects">
+                        <span class="text-[11px] font-mono uppercase tracking-wider text-ink-500 mr-1">Filter:</span>
+                        <button type="button" data-filter="all" class="filter-btn active px-2.5 py-1 rounded text-xs font-mono border border-accent bg-accent text-white dark:border-accent-dark dark:bg-accent-dark dark:text-darkbg transition cursor-pointer">All (3)</button>
+                        <button type="button" data-filter="database" class="filter-btn px-2.5 py-1 rounded text-xs font-mono border border-ink-200 dark:border-ink-800 bg-warmcard dark:bg-darkcard text-ink-700 dark:text-ink-300 hover:border-accent dark:hover:border-accent-dark transition cursor-pointer">Databases</button>
+                        <button type="button" data-filter="literature" class="filter-btn px-2.5 py-1 rounded text-xs font-mono border border-ink-200 dark:border-ink-800 bg-warmcard dark:bg-darkcard text-ink-700 dark:text-ink-300 hover:border-accent dark:hover:border-accent-dark transition cursor-pointer">Literature Mining</button>
+                        <button type="button" data-filter="software" class="filter-btn px-2.5 py-1 rounded text-xs font-mono border border-ink-200 dark:border-ink-800 bg-warmcard dark:bg-darkcard text-ink-700 dark:text-ink-300 hover:border-accent dark:hover:border-accent-dark transition cursor-pointer">Open-Source Software</button>
+                    </div>
+                </div>
+
+                <section id="selected-projects" class="space-y-6 scroll-mt-24">
+                    <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+                        <h2 class="text-2xl font-serif text-ink-900 dark:text-ink-50 font-normal">Research &amp; Projects</h2>
+                        <span class="text-xs font-mono text-ink-500">Click any project for methodology &amp; architecture</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 gap-6">
+                        <!-- Project 1 -->
+                        <article id="project-amr" data-category="database" class="project-card visual-card scroll-mt-24 border border-ink-200 dark:border-ink-800 p-6 rounded-lg bg-warmcard dark:bg-darkcard space-y-4 hover:border-accent/60 dark:hover:border-accent-dark/60">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="text-xs font-mono uppercase tracking-wider text-accent dark:text-accent-dark font-medium">Scientific Database &bull; 2017 &mdash; Present</span>
+                                <a href="https://mahmoudfaheem.github.io/amr-portal/" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-ink-900 dark:text-ink-100 font-medium editorial-link">B-LAC Database &rarr;</a>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-serif text-ink-900 dark:text-white">
+                                    <a href="projects/amr-database.html" class="hover:text-accent dark:hover:text-accent-dark transition-colors">Antimicrobial Resistance Genes Database</a>
+                                </h3>
+                                <p class="text-sm sm:text-base font-serif text-ink-700 dark:text-ink-300 leading-relaxed mt-2">
+                                    A structured relational resource cataloging <strong>1,690+ resistance gene variants</strong>, associated amino acid substitutions, and <strong>3,380+ paired nucleic acid and protein sequences</strong>. Designed to support variant annotation and sequence alignment.
+                                </p>
+                            </div>
+                            <figure class="p-4 sm:p-5 rounded border border-ink-200 dark:border-ink-800 bg-warmbg/70 dark:bg-darkbg/60 space-y-2.5">
+                                <svg viewBox="0 0 640 112" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto text-ink-800 dark:text-ink-200" role="img" aria-label="Antimicrobial Resistance Genes Database curation and annotation workflow">
+                                    <rect x="4" y="18" width="142" height="72" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.3" stroke-width="1.2"/>
+                                    <text x="75" y="48" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="currentColor">Variant Curation</text>
+                                    <text x="75" y="66" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="currentColor" fill-opacity="0.65">1,690+ Variants</text>
+                                    <line x1="146" y1="54" x2="170" y2="54" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.2"/>
+                                    <polygon points="170,50 178,54 170,58" fill="currentColor" fill-opacity="0.5"/>
+                                    <rect x="178" y="18" width="144" height="72" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.3" stroke-width="1.2"/>
+                                    <text x="250" y="48" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="currentColor">Substitution Mapping</text>
+                                    <text x="250" y="66" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="currentColor" fill-opacity="0.65">AA &amp; Sequence Align</text>
+                                    <line x1="322" y1="54" x2="346" y2="54" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.2"/>
+                                    <polygon points="346,50 354,54 346,58" fill="currentColor" fill-opacity="0.5"/>
+                                    <rect x="354" y="18" width="136" height="72" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.3" stroke-width="1.2"/>
+                                    <text x="422" y="48" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="currentColor">Sequence Archive</text>
+                                    <text x="422" y="66" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="currentColor" fill-opacity="0.65">3,380+ NT/AA Seqs</text>
+                                    <line x1="490" y1="54" x2="514" y2="54" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.2"/>
+                                    <polygon points="514,50 522,54 514,58" fill="currentColor" fill-opacity="0.5"/>
+                                    <rect x="520" y="18" width="116" height="72" rx="6" fill="none" stroke="#2a5b64" stroke-width="1.5"/>
+                                    <text x="578" y="48" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="currentColor">B-LAC Portal</text>
+                                    <text x="578" y="66" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="currentColor" fill-opacity="0.65">Relational Search</text>
+                                </svg>
+                                <figcaption class="text-xs font-serif text-ink-500 dark:text-ink-400 leading-relaxed">
+                                    Relational curation architecture of the <em>Antimicrobial Resistance Genes Database</em> linking amino acid substitutions and paired nucleotide/protein sequences.
+                                </figcaption>
+                            </figure>
+                            <div class="pt-1 flex flex-wrap gap-4 border-t border-ink-100 dark:border-ink-800/80 text-xs font-sans">
+                                <a href="projects/amr-database.html" class="text-accent dark:text-accent-dark font-medium editorial-link">Project Details &rarr;</a>
+                            </div>
+                        </article>
+
+                        <!-- Project 2 -->
+                        <article id="project-coctail" data-category="literature database" class="project-card visual-card scroll-mt-24 border border-ink-200 dark:border-ink-800 p-6 rounded-lg bg-warmcard dark:bg-darkcard space-y-4 hover:border-accent/60 dark:hover:border-accent-dark/60">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="text-xs font-mono uppercase tracking-wider text-accent dark:text-accent-dark font-medium">Literature Mining &amp; Database &bull; 2020 &mdash; Present</span>
+                                <div class="flex flex-col sm:flex-row sm:gap-4 gap-1">
+                                    <a href="https://host-pathogen.net/covid/coctail.html" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-ink-900 dark:text-ink-100 font-medium editorial-link">Host-Pathogen Network &rarr;</a>
+                                    <a href="https://mahmoudfaheem.github.io/coctail/" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-ink-900 dark:text-ink-100 font-medium editorial-link">COCTAIL Database &rarr;</a>
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-serif text-ink-900 dark:text-white">
+                                    <a href="projects/coctail.html" class="hover:text-accent dark:hover:text-accent-dark transition-colors">COCTAIL &ndash; COVID-19 Clinical Trial and Intervention Literature Hub</a>
+                                </h3>
+                                <p class="text-sm sm:text-base font-serif text-ink-700 dark:text-ink-300 leading-relaxed mt-2">
+                                    An evidence-based literature repository mapping over <strong>1,900 PubMed-indexed COVID-19 clinical and epidemiological trials</strong> through systematic text mining and manual curation. Adopted and hosted on the Faculty of Pharmacy, Cairo University institutional portal and presented at ISCB 2021.
+                                </p>
+                            </div>
+                            <figure class="p-4 sm:p-5 rounded border border-ink-200 dark:border-ink-800 bg-warmbg/70 dark:bg-darkbg/60 space-y-2.5">
+                                <svg viewBox="0 0 640 112" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto text-ink-800 dark:text-ink-200" role="img" aria-label="COCTAIL Hub text-mining retrieval and clinical trial curation pipeline">
+                                    <rect x="4" y="18" width="142" height="72" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.3" stroke-width="1.2"/>
+                                    <text x="75" y="48" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="currentColor">Text Mining</text>
+                                    <text x="75" y="66" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="currentColor" fill-opacity="0.65">PubMed Retrieval</text>
+                                    <line x1="146" y1="54" x2="170" y2="54" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.2"/>
+                                    <polygon points="170,50 178,54 170,58" fill="currentColor" fill-opacity="0.5"/>
+                                    <rect x="178" y="18" width="144" height="72" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.3" stroke-width="1.2"/>
+                                    <text x="250" y="48" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="currentColor">Manual Curation</text>
+                                    <text x="250" y="66" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="currentColor" fill-opacity="0.65">1,900+ Trials Mapped</text>
+                                    <line x1="322" y1="54" x2="346" y2="54" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.2"/>
+                                    <polygon points="346,50 354,54 346,58" fill="currentColor" fill-opacity="0.5"/>
+                                    <rect x="354" y="18" width="136" height="72" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.3" stroke-width="1.2"/>
+                                    <text x="422" y="48" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="currentColor">Evidence Indexing</text>
+                                    <text x="422" y="66" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="currentColor" fill-opacity="0.65">Clinical &amp; Epi Metadata</text>
+                                    <line x1="490" y1="54" x2="514" y2="54" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.2"/>
+                                    <polygon points="514,50 522,54 514,58" fill="currentColor" fill-opacity="0.5"/>
+                                    <rect x="520" y="18" width="116" height="72" rx="6" fill="none" stroke="#2a5b64" stroke-width="1.5"/>
+                                    <text x="578" y="48" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="currentColor">COCTAIL Hub</text>
+                                    <text x="578" y="66" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="currentColor" fill-opacity="0.65">Searchable Portal</text>
+                                </svg>
+                                <figcaption class="text-xs font-serif text-ink-500 dark:text-ink-400 leading-relaxed">
+                                    Literature mining and manual curation architecture of the <em>COCTAIL Hub</em> mapping PubMed-indexed COVID-19 clinical and epidemiological trials.
+                                </figcaption>
+                            </figure>
+                            <div class="pt-1 flex flex-wrap gap-4 border-t border-ink-100 dark:border-ink-800/80 text-xs font-sans">
+                                <a href="projects/coctail.html" class="text-accent dark:text-accent-dark font-medium editorial-link">Project Details &rarr;</a>
+                                <a href="https://host-pathogen.net/covid/coctail.html" target="_blank" rel="noopener noreferrer" class="text-ink-600 dark:text-ink-400 hover:text-ink-900 dark:hover:text-white editorial-link">Host-Pathogen Network &nearr;</a>
+                                <a href="https://mahmoudfaheem.github.io/coctail/" target="_blank" rel="noopener noreferrer" class="text-ink-600 dark:text-ink-400 hover:text-ink-900 dark:hover:text-white editorial-link">COCTAIL Mirror &nearr;</a>
+                            </div>
+                        </article>
+
+                        <!-- Project 3 -->
+                        <article id="project-resistome" data-category="software" class="project-card visual-card scroll-mt-24 border border-ink-200 dark:border-ink-800 p-6 rounded-lg bg-warmcard dark:bg-darkcard space-y-4 hover:border-accent/60 dark:hover:border-accent-dark/60">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="text-xs font-mono uppercase tracking-wider text-accent dark:text-accent-dark font-medium">Open-Source Software &amp; Workflows &bull; Active</span>
+                                <a href="https://github.com/Resistome-lab" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-ink-900 dark:text-ink-100 font-medium editorial-link">Resistome-Lab &rarr;</a>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-serif text-ink-900 dark:text-white">
+                                    <a href="projects/resistome-lab.html" class="hover:text-accent dark:hover:text-accent-dark transition-colors">Resistome-Lab Computational Resources</a>
+                                </h3>
+                                <p class="text-sm sm:text-base font-serif text-ink-700 dark:text-ink-300 leading-relaxed mt-2">
+                                    An open-source computational initiative developing reproducible command-line pipelines, sequence analysis scripts, and statistical tools for microbial genomics, metagenomic resistome profiling, and mobile genetic element (MGE) surveillance.
+                                </p>
+                            </div>
+                            <figure class="p-4 sm:p-5 rounded border border-ink-200 dark:border-ink-800 bg-warmbg/70 dark:bg-darkbg/60 space-y-2.5">
+                                <svg viewBox="0 0 640 112" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto text-ink-800 dark:text-ink-200" role="img" aria-label="Metagenomic resistome profiling and mobile genetic element surveillance pipeline">
+                                    <rect x="4" y="18" width="142" height="72" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.3" stroke-width="1.2"/>
+                                    <text x="75" y="48" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="currentColor">Sequencing Data</text>
+                                    <text x="75" y="66" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="currentColor" fill-opacity="0.65">FASTQ / FASTA Reads</text>
+                                    <line x1="146" y1="54" x2="170" y2="54" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.2"/>
+                                    <polygon points="170,50 178,54 170,58" fill="currentColor" fill-opacity="0.5"/>
+                                    <rect x="178" y="18" width="144" height="72" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.3" stroke-width="1.2"/>
+                                    <text x="250" y="48" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="currentColor">Read Alignment</text>
+                                    <text x="250" y="66" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="currentColor" fill-opacity="0.65">Bowtie2 &bull; DIAMOND</text>
+                                    <line x1="322" y1="54" x2="346" y2="54" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.2"/>
+                                    <polygon points="346,50 354,54 346,58" fill="currentColor" fill-opacity="0.5"/>
+                                    <rect x="354" y="18" width="136" height="72" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.3" stroke-width="1.2"/>
+                                    <text x="422" y="48" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="currentColor">Resistome &amp; MGEs</text>
+                                    <text x="422" y="66" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="currentColor" fill-opacity="0.65">SAMtools &bull; BEDTools</text>
+                                    <line x1="490" y1="54" x2="514" y2="54" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.2"/>
+                                    <polygon points="514,50 522,54 514,58" fill="currentColor" fill-opacity="0.5"/>
+                                    <rect x="520" y="18" width="116" height="72" rx="6" fill="none" stroke="#2a5b64" stroke-width="1.5"/>
+                                    <text x="578" y="42" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="currentColor">Resistome-Lab</text>
+                                    <text x="578" y="58" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="currentColor" fill-opacity="0.65"><tspan x="578" dy="0">Reproducible</tspan><tspan x="578" dy="11">Pipeline</tspan></text>
+                                </svg>
+                                <figcaption class="text-xs font-serif text-ink-500 dark:text-ink-400 leading-relaxed">
+                                    Metagenomic resistome profiling and mobile genetic element surveillance pipeline in <em>Resistome-Lab</em>.
+                                </figcaption>
+                            </figure>
+                            <div class="pt-1 flex flex-wrap gap-4 border-t border-ink-100 dark:border-ink-800/80 text-xs font-sans">
+                                <a href="projects/resistome-lab.html" class="text-accent dark:text-accent-dark font-medium editorial-link">Explore Workflows &amp; Tools &rarr;</a>
+                                <a href="https://github.com/Resistome-lab" target="_blank" rel="noopener noreferrer" class="text-ink-600 dark:text-ink-400 hover:text-ink-900 dark:hover:text-white editorial-link">github.com/Resistome-lab &nearr;</a>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <div class="pt-8 border-t border-ink-200 dark:border-ink-800 text-xs font-mono text-ink-500">
+                    For appointments and teaching, see <a href="index.html#experience" class="editorial-link">Experience</a>; for conference posters, talks, and workshops, see <a href="index.html#activities" class="editorial-link">Activities</a> or the <a href="cv.html" class="editorial-link">Curriculum Vitae</a>.
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        function initTheme() {
+            if (localStorage.getItem('theme') === 'light') {
+                document.documentElement.classList.remove('dark');
+            } else {
+                document.documentElement.classList.add('dark');
+            }
+        }
+        initTheme();
+
+        document.getElementById('themeToggle')?.addEventListener('click', () => {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        });
+
+        const mobileMenu = document.getElementById('mobileMenu');
+        document.getElementById('mobileMenuBtn')?.addEventListener('click', () => mobileMenu?.classList.toggle('hidden'));
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu?.classList.add('hidden'));
+        });
+
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const filter = btn.getAttribute('data-filter');
+                filterButtons.forEach(b => {
+                    b.classList.remove('active', 'border-accent', 'bg-accent', 'text-white', 'dark:border-accent-dark', 'dark:bg-accent-dark', 'dark:text-darkbg');
+                    b.classList.add('border-ink-200', 'dark:border-ink-800', 'bg-warmcard', 'dark:bg-darkcard', 'text-ink-700', 'dark:text-ink-300');
+                });
+                btn.classList.add('active', 'border-accent', 'bg-accent', 'text-white', 'dark:border-accent-dark', 'dark:bg-accent-dark', 'dark:text-darkbg');
+                btn.classList.remove('border-ink-200', 'dark:border-ink-800', 'bg-warmcard', 'dark:bg-darkcard', 'text-ink-700', 'dark:text-ink-300');
+                projectCards.forEach(card => {
+                    const cats = (card.getAttribute('data-category') || '').split(/\s+/);
+                    card.classList.toggle('hidden', filter !== 'all' && !cats.includes(filter));
+                });
+            });
+        });
+
+        const tocLinks = document.querySelectorAll('.toc-link');
+        tocLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                const href = link.getAttribute('href') || '';
+                if (href.startsWith('#')) {
+                    const target = document.getElementById(href.slice(1));
+                    if (target) {
+                        e.preventDefault();
+                        tocLinks.forEach(l => l.classList.remove('active'));
+                        link.classList.add('active');
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        history.replaceState(null, '', href);
+                    }
+                }
+            });
+        });
+
+        window.addEventListener('scroll', () => {
+            const bar = document.getElementById('scrollProgress');
+            if (bar) {
+                const doc = document.documentElement;
+                const max = doc.scrollHeight - doc.clientHeight;
+                bar.style.width = (max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0).toFixed(1) + '%';
+            }
+            let currentId = '';
+            projectCards.forEach(card => {
+                if (!card.classList.contains('hidden') && card.getBoundingClientRect().top <= 160) currentId = card.id;
+            });
+            if (currentId) {
+                tocLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + currentId));
+            }
+        }, { passive: true });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            if (window.lucide) lucide.createIcons();
+            document.querySelectorAll('.project-card').forEach((el, idx) => {
+                el.classList.add('reveal-item');
+                el.style.transitionDelay = Math.min(idx * 60, 180) + 'ms';
+            });
+            if ('IntersectionObserver' in window) {
+                const obs = new IntersectionObserver(entries => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            obs.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.08 });
+                document.querySelectorAll('.reveal-item').forEach(el => obs.observe(el));
+            } else {
+                document.querySelectorAll('.reveal-item').forEach(el => el.classList.add('is-visible'));
+            }
+        });
+    </script>
+</body>
+</html>
