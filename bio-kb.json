@@ -1,0 +1,61 @@
+﻿{
+  "owner": "Mahmoud Faheem Mohamed Faheem",
+  "entries": [
+    {
+      "id": "identity",
+      "title": "Academic Identity & Roles",
+      "url": "index.html#about",
+      "keywords": ["who", "bio", "about", "mti", "ain shams", "msc", "teaching assistant", "microbiologist", "bioinformatician"],
+      "answer": "Mahmoud Faheem Mohamed Faheem is a microbiologist and bioinformatician, Teaching Assistant in Microbiology & Immunology at MTI, and MSc candidate in Pharmaceutical Sciences at Ain Shams University."
+    },
+    {
+      "id": "education",
+      "title": "Education",
+      "url": "cv.html",
+      "keywords": ["degree", "education", "cairo university", "diploma", "genomics", "bioinformatics", "clinical pharmacy"],
+      "answer": "Education includes a BPharm in Clinical Pharmacy (Cairo University, 2013-2018), a Postgraduate Diploma in Genomics & Bioinformatics (Cairo University, 2020-2021), and an MSc in Pharmaceutical Sciences in progress (Ain Shams University, 2021-present)."
+    },
+    {
+      "id": "amr-portal",
+      "title": "B-LAC / GENE HUNTERS AMR Database",
+      "url": "https://mahmoudfaheem.github.io/amr-portal/",
+      "keywords": ["amr", "b-lac", "gene hunters", "beta-lactamase", "variants", "sequences", "blastp", "portal"],
+      "answer": "The AMR Genes Database (B-LAC / GENE HUNTERS portal) catalogs 1,690+ resistance gene variants and 3,380+ paired nucleic acid and protein sequences, with analytics, complexity filters, pairwise alignments, and NCBI BLASTp launch support."
+    },
+    {
+      "id": "coctail",
+      "title": "COCTAIL Hub",
+      "url": "https://host-pathogen.net/covid/coctail.html",
+      "keywords": ["coctail", "covid", "trials", "pubmed", "iscb", "literature"],
+      "answer": "COCTAIL is a COVID-19 clinical trial and intervention literature hub mapping 1,900+ PubMed-indexed trials, hosted via Host-Pathogen Network (with a GitHub mirror) and presented at ISCB 2021."
+    },
+    {
+      "id": "resistome-lab",
+      "title": "Resistome-Lab",
+      "url": "https://github.com/Resistome-lab",
+      "keywords": ["resistome-lab", "pipelines", "mge", "bowtie2", "diamond", "samtools", "bedtools", "metagenomics"],
+      "answer": "Resistome-Lab is an open-source computational initiative for reproducible microbial genomics, resistome profiling, and mobile genetic element (MGE) workflows."
+    },
+    {
+      "id": "slides",
+      "title": "Slide Decks",
+      "url": "slides.html",
+      "keywords": ["slides", "presentations", "resistance paradox", "restriction enzymes", "crispr"],
+      "answer": "Selected decks on slides.html include The Resistance Paradox (23 slides), Restriction Enzymes (7 slides), and CRISPR-Cas9 (36 slides)."
+    },
+    {
+      "id": "experience",
+      "title": "Experience & Internships",
+      "url": "cv.html",
+      "keywords": ["experience", "cche", "57357", "october 6", "mcf-7", "workshops", "intern"],
+      "answer": "Experience includes Teaching Assistant at MTI (2023-present), volunteer research intern at CCHE 57357 (2023-2024), Teaching & Research Assistant at October 6 University (2020-2022, including DNA/gel workshops and MCF-7 assays), and Cairo University internship (Summer 2017)."
+    },
+    {
+      "id": "contact",
+      "title": "Contact & Profiles",
+      "url": "index.html#contact",
+      "keywords": ["email", "contact", "github", "linkedin", "x", "twitter"],
+      "answer": "Direct email: mahmoudfm.faheem@gmail.com. Profiles include GitHub (MahmoudFaheem and Resistome-lab), LinkedIn (mahmoudfaheem), and X (@faheemmfm)."
+    }
+  ]
+}
