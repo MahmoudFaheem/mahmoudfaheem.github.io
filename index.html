@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <title>Mahmoud Faheem | Microbiologist &amp; Bioinformatician</title>
     <meta name="description" content="Academic portfolio and research profile of Mahmoud Faheem, microbiologist and bioinformatician focusing on microbial genomics, antimicrobial resistance, metagenomics, and scientific databases.">
@@ -91,7 +91,6 @@
 
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
-    <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
 
     <style>
         ::selection { background-color: #2a5b64; color: #ffffff; }
@@ -942,11 +941,17 @@
             };
         }
 
+        let isScrolling = false;
+        let scrollTimer = null;
+        let canvasVisible = true;
+
         function animate() {
-            ctx.clearRect(0, 0, LOGICAL_W, LOGICAL_H);
-            for (let i = 0; i < particles.length; i++) {
-                particles[i].update();
-                particles[i].draw();
+            if (canvasVisible && !isScrolling) {
+                ctx.clearRect(0, 0, LOGICAL_W, LOGICAL_H);
+                for (let i = 0; i < particles.length; i++) {
+                    particles[i].update();
+                    particles[i].draw();
+                }
             }
             animationFrameId = requestAnimationFrame(animate);
         }
@@ -955,19 +960,11 @@
             if (window.lucide) lucide.createIcons();
             initParticles();
 
-            let lenis = null;
-            if (typeof Lenis !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                lenis = new Lenis({
-                    duration: 1.15,
-                    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-                    smoothWheel: true
-                });
-                window.__lenis = lenis;
-                function lenisRaf(time) {
-                    lenis.raf(time);
-                    requestAnimationFrame(lenisRaf);
-                }
-                requestAnimationFrame(lenisRaf);
+            if ('IntersectionObserver' in window && canvas) {
+                const canvasObserver = new IntersectionObserver((entries) => {
+                    canvasVisible = entries[0]?.isIntersecting ?? true;
+                }, { threshold: 0.01 });
+                canvasObserver.observe(canvas);
             }
 
             // Single source of truth for same-page hash & cross-page navigation
@@ -992,31 +989,30 @@
                     if (targetSection) {
                         e.preventDefault();
                         if (mobileMenu) mobileMenu.classList.add('hidden');
-                        if (lenis) {
-                            lenis.scrollTo(targetSection, { offset: -72 });
-                        } else {
-                            targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                        }
+                        targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
                         history.replaceState(null, '', '#' + targetId);
                     }
                 }
             });
 
-            // Scroll Progress & Reveal Observer
+            // Scroll Progress & Reveal Observer (matches research.html native speed)
             const bar = document.getElementById('scrollProgress');
             const updateScroll = () => {
-                if (!bar) return;
-                const doc = document.documentElement;
-                const max = doc.scrollHeight - doc.clientHeight;
-                bar.style.width = (max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0).toFixed(1) + '%';
+                if (bar) {
+                    const doc = document.documentElement;
+                    const max = doc.scrollHeight - doc.clientHeight;
+                    bar.style.width = (max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0).toFixed(1) + '%';
+                }
+                isScrolling = true;
+                clearTimeout(scrollTimer);
+                scrollTimer = setTimeout(() => { isScrolling = false; }, 150);
             };
             window.addEventListener('scroll', updateScroll, { passive: true });
             updateScroll();
 
-            document.querySelectorAll('section, article').forEach((el, idx) => {
-                if (el.id === 'about') return;
+            document.querySelectorAll('section:not(#about)').forEach((el, idx) => {
                 el.classList.add('reveal-item');
-                el.style.transitionDelay = Math.min(idx * 30, 150) + 'ms';
+                el.style.transitionDelay = Math.min(idx * 40, 160) + 'ms';
             });
 
             if ('IntersectionObserver' in window) {
@@ -1034,7 +1030,6 @@
             }
         });
     </script>
-<script src="ask-mahmoud.js" defer></script>
 <script src="ask-mahmoud.js" defer></script>
 </body>
 </html>
