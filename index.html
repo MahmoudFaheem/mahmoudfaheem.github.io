@@ -1,5 +1,5 @@
-﻿<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<!DOCTYPE html>
+<html lang="en">
 <head>
     <title>Mahmoud Faheem | Microbiologist &amp; Bioinformatician</title>
     <meta name="description" content="Academic portfolio and research profile of Mahmoud Faheem, microbiologist and bioinformatician focusing on microbial genomics, antimicrobial resistance, metagenomics, and scientific databases.">
@@ -91,6 +91,7 @@
 
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
 
     <style>
         ::selection { background-color: #2a5b64; color: #ffffff; }
@@ -954,23 +955,51 @@
             if (window.lucide) lucide.createIcons();
             initParticles();
 
-            document.querySelectorAll('.nav-tab').forEach(tab => {
-                tab.addEventListener('click', (e) => {
-                    const href = tab.getAttribute('href') || '';
-                    const hashIndex = href.indexOf('#');
-                    scatterAllParticles();
-                    triggerEntranceAnimation(document.getElementById('mainContent'));
-                    if (hashIndex !== -1 && (href.startsWith('#') || href.startsWith('index.html#'))) {
-                        const targetId = href.slice(hashIndex + 1);
-                        const targetSection = document.getElementById(targetId);
-                        if (targetSection) {
-                            e.preventDefault();
-                            triggerEntranceAnimation(targetSection);
-                            targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                            history.replaceState(null, '', '#' + targetId);
-                        }
-                    }
+            let lenis = null;
+            if (typeof Lenis !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                lenis = new Lenis({
+                    duration: 1.15,
+                    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+                    smoothWheel: true
                 });
+                window.__lenis = lenis;
+                function lenisRaf(time) {
+                    lenis.raf(time);
+                    requestAnimationFrame(lenisRaf);
+                }
+                requestAnimationFrame(lenisRaf);
+            }
+
+            // Single source of truth for same-page hash & cross-page navigation
+            document.addEventListener('click', (e) => {
+                const link = e.target.closest('header a');
+                if (!link) return;
+                const href = link.getAttribute('href') || '';
+                const hashIndex = href.indexOf('#');
+                const isSamePageHash = hashIndex !== -1 && (
+                    href.startsWith('#') ||
+                    href.startsWith('index.html#') ||
+                    href.startsWith('./index.html#')
+                );
+
+                if (link.classList.contains('nav-tab')) {
+                    scatterAllParticles();
+                }
+
+                if (isSamePageHash) {
+                    const targetId = href.slice(hashIndex + 1);
+                    const targetSection = document.getElementById(targetId);
+                    if (targetSection) {
+                        e.preventDefault();
+                        if (mobileMenu) mobileMenu.classList.add('hidden');
+                        if (lenis) {
+                            lenis.scrollTo(targetSection, { offset: -72 });
+                        } else {
+                            targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        }
+                        history.replaceState(null, '', '#' + targetId);
+                    }
+                }
             });
 
             // Scroll Progress & Reveal Observer
@@ -1005,6 +1034,6 @@
             }
         });
     </script>
-    <script src="ask-mahmoud.js" defer></script>
+<script src="ask-mahmoud.js" defer></script>
 </body>
 </html>
