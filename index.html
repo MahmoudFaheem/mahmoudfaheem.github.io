@@ -164,8 +164,143 @@
             a { text-decoration: none !important; color: black !important; }
         }
     </style>
+
+    <!-- Style-Only Academic Override (slate top bar, white surface, flat hairline cards, serif headings) -->
+    <style id="academic-style-override">
+        :root {
+            --acad-nav-bg: #23272c;
+            --acad-nav-border: #191c20;
+            --acad-nav-text: #d6dce2;
+            --acad-nav-hover: #ffffff;
+            --acad-bg: #ffffff;
+            --acad-surface: #f8f9fa;
+            --acad-ink: #1f2328;
+            --acad-muted: #57606a;
+            --acad-border: #d8dee4;
+            --acad-link: #0969da;
+            --acad-link-hover: #054da3;
+        }
+
+        body.academic-skin {
+            background-color: var(--acad-bg) !important;
+            color: var(--acad-ink) !important;
+            font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+        }
+
+        /* Top Dark Slate Navigation Bar */
+        body.academic-skin header.sticky {
+            background-color: var(--acad-nav-bg) !important;
+            border-bottom: 1px solid var(--acad-nav-border) !important;
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+        }
+        body.academic-skin header.sticky a,
+        body.academic-skin header.sticky nav a,
+        body.academic-skin header.sticky button,
+        body.academic-skin header.sticky span {
+            color: var(--acad-nav-text) !important;
+            border-color: rgba(255, 255, 255, 0.25) !important;
+        }
+        body.academic-skin header.sticky a:hover,
+        body.academic-skin header.sticky nav a:hover,
+        body.academic-skin header.sticky button:hover {
+            color: var(--acad-nav-hover) !important;
+        }
+        body.academic-skin #mobileMenu {
+            background-color: var(--acad-nav-bg) !important;
+            border-bottom: 1px solid var(--acad-nav-border) !important;
+        }
+
+        /* Crisp White Main Canvas & Section Dividers */
+        body.academic-skin main {
+            max-width: 1040px !important;
+        }
+        body.academic-skin .editorial-dot-grid {
+            background-image: none !important;
+            background-color: var(--acad-bg) !important;
+        }
+        body.academic-skin section > div.border-b {
+            border-bottom-color: var(--acad-border) !important;
+        }
+
+        /* Serif Headings & Clean Body Ink */
+        body.academic-skin h1,
+        body.academic-skin h2,
+        body.academic-skin h3,
+        body.academic-skin h4 {
+            font-family: "Newsreader", Georgia, serif !important;
+            color: var(--acad-ink) !important;
+        }
+        body.academic-skin h2 {
+            letter-spacing: 0.02em;
+        }
+        body.academic-skin p,
+        body.academic-skin li {
+            color: var(--acad-ink) !important;
+        }
+        body.academic-skin .text-ink-500,
+        body.academic-skin .text-ink-400,
+        body.academic-skin .text-accent {
+            color: var(--acad-muted) !important;
+        }
+
+        /* Flat Academic Cards */
+        body.academic-skin .visual-card,
+        body.academic-skin details.group,
+        body.academic-skin section#about .bg-warmcard,
+        body.academic-skin figure {
+            background-color: var(--acad-surface) !important;
+            border-color: var(--acad-border) !important;
+            border-radius: 4px !important;
+            box-shadow: none !important;
+        }
+        body.academic-skin .visual-card:hover {
+            transform: none !important;
+            box-shadow: none !important;
+            border-color: #b6c0cb !important;
+        }
+
+        /* Academic Blue Links */
+        body.academic-skin .editorial-link,
+        body.academic-skin main a[href^="mailto:"],
+        body.academic-skin main a[href^="http"] {
+            color: var(--acad-link) !important;
+            text-decoration-color: rgba(9, 105, 218, 0.4) !important;
+        }
+        body.academic-skin .editorial-link:hover,
+        body.academic-skin main a[href^="mailto:"]:hover,
+        body.academic-skin main a[href^="http"]:hover {
+            color: var(--acad-link-hover) !important;
+            text-decoration-color: var(--acad-link-hover) !important;
+        }
+
+        /* Timeline Rail & Portrait Frame */
+        body.academic-skin .timeline-rail::before {
+            background: var(--acad-border) !important;
+        }
+        body.academic-skin #particle-canvas {
+            border: 1px solid var(--acad-border);
+            border-radius: 4px;
+            background: var(--acad-surface);
+        }
+
+        /* Scroll Progress Bar */
+        body.academic-skin .scroll-progress-bar {
+            background: var(--acad-link) !important;
+        }
+
+        /* Footer */
+        body.academic-skin footer {
+            background-color: var(--acad-surface) !important;
+            border-top: 1px solid var(--acad-border) !important;
+            color: var(--acad-muted) !important;
+        }
+        body.academic-skin footer div {
+            color: var(--acad-muted) !important;
+        }
+    </style>
 </head>
-<body class="bg-warmbg text-ink-800 dark:bg-darkbg dark:text-ink-200 font-sans antialiased transition-colors duration-300">
+<body class="academic-skin bg-warmbg text-ink-800 dark:bg-darkbg dark:text-ink-200 font-sans antialiased transition-colors duration-300">
 
     <div id="scrollProgress" class="scroll-progress-bar no-print" aria-hidden="true"></div>
 
@@ -304,29 +439,29 @@
                                 Antimicrobial Resistance Genes Database
                             </a>
                         </h3>
-<p class="text-sm sm:text-base font-serif text-ink-700 dark:text-ink-300 leading-relaxed mt-2">
+                        <p class="text-sm sm:text-base font-serif text-ink-700 dark:text-ink-300 leading-relaxed mt-2">
                             A structured relational resource cataloging <strong>1,690+ resistance gene variants</strong>, associated amino acid substitutions, and <strong>3,380+ paired nucleic acid and protein sequences</strong>. Designed to support variant annotation and sequence alignment.
                         </p>
-<svg viewBox="0 0 640 76" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto text-ink-800 dark:text-ink-200 mt-3" role="img" aria-label="B-LAC AMR Database workflow">
-    <rect x="2" y="10" width="138" height="54" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.2"/>
-    <text x="71" y="34" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="currentColor">Variant Curation</text>
-    <text x="71" y="50" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" fill-opacity="0.65">1,690+ Variants</text>
-    <line x1="140" y1="37" x2="164" y2="37" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.2"/>
-    <polygon points="164,33 172,37 164,41" fill="currentColor" fill-opacity="0.5"/>
-    <rect x="172" y="10" width="142" height="54" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.2"/>
-    <text x="243" y="34" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="currentColor">AA Substitutions</text>
-    <text x="243" y="50" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" fill-opacity="0.65">Alignment Map</text>
-    <line x1="314" y1="37" x2="338" y2="37" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.2"/>
-    <polygon points="338,33 346,37 338,41" fill="currentColor" fill-opacity="0.5"/>
-    <rect x="346" y="10" width="136" height="54" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.2"/>
-    <text x="414" y="34" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="currentColor">NT / AA Archive</text>
-    <text x="414" y="50" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" fill-opacity="0.65">3,380+ Seqs</text>
-    <line x1="482" y1="37" x2="506" y2="37" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.2"/>
-    <polygon points="506,33 514,37 506,41" fill="currentColor" fill-opacity="0.5"/>
-    <rect x="514" y="10" width="124" height="54" rx="6" fill="none" stroke="#2a5b64" stroke-width="1.5"/>
-    <text x="576" y="34" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="currentColor">B-LAC Portal</text>
-    <text x="576" y="50" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" fill-opacity="0.65">Relational DB</text>
-</svg>
+                        <svg viewBox="0 0 640 76" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto text-ink-800 dark:text-ink-200 mt-3" role="img" aria-label="B-LAC AMR Database workflow">
+                            <rect x="2" y="10" width="138" height="54" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.2"/>
+                            <text x="71" y="34" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="currentColor">Variant Curation</text>
+                            <text x="71" y="50" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" fill-opacity="0.65">1,690+ Variants</text>
+                            <line x1="140" y1="37" x2="164" y2="37" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.2"/>
+                            <polygon points="164,33 172,37 164,41" fill="currentColor" fill-opacity="0.5"/>
+                            <rect x="172" y="10" width="142" height="54" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.2"/>
+                            <text x="243" y="34" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="currentColor">AA Substitutions</text>
+                            <text x="243" y="50" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" fill-opacity="0.65">Alignment Map</text>
+                            <line x1="314" y1="37" x2="338" y2="37" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.2"/>
+                            <polygon points="338,33 346,37 338,41" fill="currentColor" fill-opacity="0.5"/>
+                            <rect x="346" y="10" width="136" height="54" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.2"/>
+                            <text x="414" y="34" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="currentColor">NT / AA Archive</text>
+                            <text x="414" y="50" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" fill-opacity="0.65">3,380+ Seqs</text>
+                            <line x1="482" y1="37" x2="506" y2="37" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.2"/>
+                            <polygon points="506,33 514,37 506,41" fill="currentColor" fill-opacity="0.5"/>
+                            <rect x="514" y="10" width="124" height="54" rx="6" fill="none" stroke="#2a5b64" stroke-width="1.5"/>
+                            <text x="576" y="34" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="currentColor">B-LAC Portal</text>
+                            <text x="576" y="50" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" fill-opacity="0.65">Relational DB</text>
+                        </svg>
                     </div>
                     <div class="pt-1 flex flex-wrap items-center gap-4 border-t border-ink-100 dark:border-ink-800/80 text-xs font-sans">
                         <a href="projects/amr-database.html" class="text-accent dark:text-accent-dark font-medium editorial-link">Project Details &rarr;</a>
@@ -349,29 +484,29 @@
                                 COCTAIL &ndash; COVID-19 Clinical Trial and Intervention Literature Hub
                             </a>
                         </h3>
-<p class="text-sm sm:text-base font-serif text-ink-700 dark:text-ink-300 leading-relaxed mt-2">
+                        <p class="text-sm sm:text-base font-serif text-ink-700 dark:text-ink-300 leading-relaxed mt-2">
                             An evidence-based literature repository mapping over <strong>1,900 PubMed-indexed COVID-19 clinical and epidemiological trials</strong> through systematic text mining and manual curation. Adopted and hosted on the Faculty of Pharmacy, Cairo University institutional portal and presented at ISCB 2021.
                         </p>
-<svg viewBox="0 0 640 76" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto text-ink-800 dark:text-ink-200 mt-3" role="img" aria-label="COCTAIL Hub pipeline">
-    <rect x="2" y="10" width="138" height="54" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.2"/>
-    <text x="71" y="34" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="currentColor">Text Mining</text>
-    <text x="71" y="50" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" fill-opacity="0.65">PubMed API</text>
-    <line x1="140" y1="37" x2="164" y2="37" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.2"/>
-    <polygon points="164,33 172,37 164,41" fill="currentColor" fill-opacity="0.5"/>
-    <rect x="172" y="10" width="142" height="54" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.2"/>
-    <text x="243" y="34" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="currentColor">Manual Curation</text>
-    <text x="243" y="50" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" fill-opacity="0.65">1,900+ Trials</text>
-    <line x1="314" y1="37" x2="338" y2="37" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.2"/>
-    <polygon points="338,33 346,37 338,41" fill="currentColor" fill-opacity="0.5"/>
-    <rect x="346" y="10" width="136" height="54" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.2"/>
-    <text x="414" y="34" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="currentColor">Evidence Index</text>
-    <text x="414" y="50" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" fill-opacity="0.65">Clinical &amp; Epi</text>
-    <line x1="482" y1="37" x2="506" y2="37" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.2"/>
-    <polygon points="506,33 514,37 506,41" fill="currentColor" fill-opacity="0.5"/>
-    <rect x="514" y="10" width="124" height="54" rx="6" fill="none" stroke="#2a5b64" stroke-width="1.5"/>
-    <text x="576" y="34" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="currentColor">COCTAIL Hub</text>
-    <text x="576" y="50" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" fill-opacity="0.65">ISCB 2021</text>
-</svg>
+                        <svg viewBox="0 0 640 76" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto text-ink-800 dark:text-ink-200 mt-3" role="img" aria-label="COCTAIL Hub pipeline">
+                            <rect x="2" y="10" width="138" height="54" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.2"/>
+                            <text x="71" y="34" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="currentColor">Text Mining</text>
+                            <text x="71" y="50" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" fill-opacity="0.65">PubMed API</text>
+                            <line x1="140" y1="37" x2="164" y2="37" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.2"/>
+                            <polygon points="164,33 172,37 164,41" fill="currentColor" fill-opacity="0.5"/>
+                            <rect x="172" y="10" width="142" height="54" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.2"/>
+                            <text x="243" y="34" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="currentColor">Manual Curation</text>
+                            <text x="243" y="50" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" fill-opacity="0.65">1,900+ Trials</text>
+                            <line x1="314" y1="37" x2="338" y2="37" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.2"/>
+                            <polygon points="338,33 346,37 338,41" fill="currentColor" fill-opacity="0.5"/>
+                            <rect x="346" y="10" width="136" height="54" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.2"/>
+                            <text x="414" y="34" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="currentColor">Evidence Index</text>
+                            <text x="414" y="50" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" fill-opacity="0.65">Clinical &amp; Epi</text>
+                            <line x1="482" y1="37" x2="506" y2="37" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.2"/>
+                            <polygon points="506,33 514,37 506,41" fill="currentColor" fill-opacity="0.5"/>
+                            <rect x="514" y="10" width="124" height="54" rx="6" fill="none" stroke="#2a5b64" stroke-width="1.5"/>
+                            <text x="576" y="34" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="currentColor">COCTAIL Hub</text>
+                            <text x="576" y="50" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" fill-opacity="0.65">ISCB 2021</text>
+                        </svg>
                     </div>
                     <div class="pt-1 flex flex-wrap items-center gap-4 border-t border-ink-100 dark:border-ink-800/80 text-xs font-sans">
                         <a href="projects/coctail.html" class="text-accent dark:text-accent-dark font-medium editorial-link">Project Details &rarr;</a>
@@ -393,29 +528,29 @@
                                 Resistome-Lab Computational Resources
                             </a>
                         </h3>
-<p class="text-sm sm:text-base font-serif text-ink-700 dark:text-ink-300 leading-relaxed mt-2">
+                        <p class="text-sm sm:text-base font-serif text-ink-700 dark:text-ink-300 leading-relaxed mt-2">
                             An open-source computational initiative developing reproducible command-line pipelines, sequence analysis scripts, and statistical tools for microbial genomics, metagenomic resistome profiling, and mobile genetic element (MGE) surveillance.
                         </p>
-<svg viewBox="0 0 640 76" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto text-ink-800 dark:text-ink-200 mt-3" role="img" aria-label="Resistome-Lab metagenomic pipeline">
-    <rect x="2" y="10" width="138" height="54" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.2"/>
-    <text x="71" y="34" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="currentColor">Sequencing Reads</text>
-    <text x="71" y="50" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" fill-opacity="0.65">FASTQ / FASTA</text>
-    <line x1="140" y1="37" x2="164" y2="37" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.2"/>
-    <polygon points="164,33 172,37 164,41" fill="currentColor" fill-opacity="0.5"/>
-    <rect x="172" y="10" width="142" height="54" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.2"/>
-    <text x="243" y="34" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="currentColor">Read Alignment</text>
-    <text x="243" y="50" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" fill-opacity="0.65">Bowtie2 &bull; DIAMOND</text>
-    <line x1="314" y1="37" x2="338" y2="37" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.2"/>
-    <polygon points="338,33 346,37 338,41" fill="currentColor" fill-opacity="0.5"/>
-    <rect x="346" y="10" width="136" height="54" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.2"/>
-    <text x="414" y="34" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="currentColor">Resistome &amp; MGEs</text>
-    <text x="414" y="50" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" fill-opacity="0.65">SAMtools &bull; BEDTools</text>
-    <line x1="482" y1="37" x2="506" y2="37" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.2"/>
-    <polygon points="506,33 514,37 506,41" fill="currentColor" fill-opacity="0.5"/>
-    <rect x="514" y="10" width="124" height="54" rx="6" fill="none" stroke="#2a5b64" stroke-width="1.5"/>
-    <text x="576" y="30" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="currentColor">Resistome-Lab</text>
-    <text x="576" y="45" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="currentColor" fill-opacity="0.65"><tspan x="576" dy="0">Reproducible</tspan><tspan x="576" dy="10">Pipeline</tspan></text>
-</svg>
+                        <svg viewBox="0 0 640 76" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto text-ink-800 dark:text-ink-200 mt-3" role="img" aria-label="Resistome-Lab metagenomic pipeline">
+                            <rect x="2" y="10" width="138" height="54" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.2"/>
+                            <text x="71" y="34" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="currentColor">Sequencing Reads</text>
+                            <text x="71" y="50" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" fill-opacity="0.65">FASTQ / FASTA</text>
+                            <line x1="140" y1="37" x2="164" y2="37" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.2"/>
+                            <polygon points="164,33 172,37 164,41" fill="currentColor" fill-opacity="0.5"/>
+                            <rect x="172" y="10" width="142" height="54" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.2"/>
+                            <text x="243" y="34" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="currentColor">Read Alignment</text>
+                            <text x="243" y="50" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" fill-opacity="0.65">Bowtie2 &bull; DIAMOND</text>
+                            <line x1="314" y1="37" x2="338" y2="37" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.2"/>
+                            <polygon points="338,33 346,37 338,41" fill="currentColor" fill-opacity="0.5"/>
+                            <rect x="346" y="10" width="136" height="54" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.2"/>
+                            <text x="414" y="34" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="currentColor">Resistome &amp; MGEs</text>
+                            <text x="414" y="50" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" fill-opacity="0.65">SAMtools &bull; BEDTools</text>
+                            <line x1="482" y1="37" x2="506" y2="37" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.2"/>
+                            <polygon points="506,33 514,37 506,41" fill="currentColor" fill-opacity="0.5"/>
+                            <rect x="514" y="10" width="124" height="54" rx="6" fill="none" stroke="#2a5b64" stroke-width="1.5"/>
+                            <text x="576" y="30" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="currentColor">Resistome-Lab</text>
+                            <text x="576" y="45" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="currentColor" fill-opacity="0.65"><tspan x="576" dy="0">Reproducible</tspan><tspan x="576" dy="10">Pipeline</tspan></text>
+                        </svg>
                     </div>
                     <div class="pt-1 flex flex-wrap items-center gap-4 border-t border-ink-100 dark:border-ink-800/80 text-xs font-sans">
                         <a href="projects/resistome-lab.html" class="text-accent dark:text-accent-dark font-medium editorial-link">Explore Workflows &amp; Tools &rarr;</a>
@@ -795,10 +930,12 @@
 
         function initTheme() {
             const saved = localStorage.getItem('theme');
-            if (saved === 'light') {
-                document.documentElement.classList.remove('dark');
-            } else {
+            if (saved === 'dark') {
                 document.documentElement.classList.add('dark');
+                document.body.classList.remove('academic-skin');
+            } else {
+                document.documentElement.classList.remove('dark');
+                document.body.classList.add('academic-skin');
             }
         }
         initTheme();
@@ -808,9 +945,11 @@
             themeToggleBtn.addEventListener('click', () => {
                 if (document.documentElement.classList.contains('dark')) {
                     document.documentElement.classList.remove('dark');
+                    document.body.classList.add('academic-skin');
                     localStorage.setItem('theme', 'light');
                 } else {
                     document.documentElement.classList.add('dark');
+                    document.body.classList.remove('academic-skin');
                     localStorage.setItem('theme', 'dark');
                 }
                 if (typeof initParticles === 'function') initParticles();
@@ -838,6 +977,9 @@
 
         let particles = [];
         let animationFrameId = null;
+        let isScrolling = false;
+        let scrollTimer = null;
+        let canvasVisible = true;
         const mouse = { x: -1000, y: -1000, radius: 50 };
 
         canvas.addEventListener('mousemove', (e) => {
@@ -895,13 +1037,6 @@
             for (let i = 0; i < particles.length; i++) particles[i].scatter();
         }
 
-        function triggerEntranceAnimation(el) {
-            if (!el) return;
-            el.classList.remove('tab-animate');
-            void el.offsetWidth;
-            el.classList.add('tab-animate');
-        }
-
         function initParticles() {
             if (animationFrameId) cancelAnimationFrame(animationFrameId);
             particles = [];
@@ -940,10 +1075,6 @@
                 animate();
             };
         }
-
-        let isScrolling = false;
-        let scrollTimer = null;
-        let canvasVisible = true;
 
         function animate() {
             if (canvasVisible && !isScrolling) {
@@ -1030,6 +1161,6 @@
             }
         });
     </script>
-<script src="ask-mahmoud.js" defer></script>
+    <script src="ask-mahmoud.js" defer></script>
 </body>
 </html>
