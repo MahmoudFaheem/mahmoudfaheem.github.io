@@ -1,0 +1,133 @@
+/* academic-theme.css — Shared slate & white academic palette */
+:root {
+    --acad-nav-bg: #23272c;
+    --acad-nav-border: #191c20;
+    --acad-nav-text: #d6dce2;
+    --acad-nav-hover: #ffffff;
+    --acad-bg: #ffffff;
+    --acad-surface: #f8f9fa;
+    --acad-ink: #1f2328;
+    --acad-muted: #57606a;
+    --acad-border: #d8dee4;
+    --acad-link: #0969da;
+    --acad-link-hover: #054da3;
+}
+
+body.academic-skin {
+    background-color: var(--acad-bg) !important;
+    color: var(--acad-ink) !important;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+}
+
+/* Top Dark Slate Navigation Bar */
+body.academic-skin header.sticky {
+    background-color: var(--acad-nav-bg) !important;
+    border-bottom: 1px solid var(--acad-nav-border) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+body.academic-skin header.sticky a,
+body.academic-skin header.sticky nav a,
+body.academic-skin header.sticky button,
+body.academic-skin header.sticky span {
+    color: var(--acad-nav-text) !important;
+    border-color: rgba(255, 255, 255, 0.25) !important;
+}
+body.academic-skin header.sticky a:hover,
+body.academic-skin header.sticky nav a:hover,
+body.academic-skin header.sticky button:hover {
+    color: var(--acad-nav-hover) !important;
+}
+body.academic-skin #mobileMenu {
+    background-color: var(--acad-nav-bg) !important;
+    border-bottom: 1px solid var(--acad-nav-border) !important;
+}
+
+/* Crisp White Main Canvas & Section Dividers */
+body.academic-skin .editorial-dot-grid {
+    background-image: none !important;
+    background-color: var(--acad-bg) !important;
+}
+body.academic-skin .border-b {
+    border-bottom-color: var(--acad-border) !important;
+}
+
+/* Serif Headings & Clean Body Ink */
+body.academic-skin h1,
+body.academic-skin h2,
+body.academic-skin h3,
+body.academic-skin h4 {
+    font-family: "Newsreader", Georgia, serif !important;
+    color: var(--acad-ink) !important;
+}
+body.academic-skin p,
+body.academic-skin li {
+    color: var(--acad-ink) !important;
+}
+body.academic-skin .text-ink-500,
+body.academic-skin .text-ink-400,
+body.academic-skin .text-accent {
+    color: var(--acad-muted) !important;
+}
+
+/* Flat Academic Cards & TOC */
+body.academic-skin .visual-card,
+body.academic-skin details.group,
+body.academic-skin section#about .bg-warmcard,
+body.academic-skin figure {
+    background-color: var(--acad-surface) !important;
+    border-color: var(--acad-border) !important;
+    border-radius: 4px !important;
+    box-shadow: none !important;
+}
+body.academic-skin .visual-card:hover {
+    transform: none !important;
+    box-shadow: none !important;
+    border-color: #b6c0cb !important;
+}
+body.academic-skin .toc-link.active {
+    color: var(--acad-link) !important;
+    border-left-color: var(--acad-link) !important;
+}
+
+/* Filter Buttons & Academic Blue Links */
+body.academic-skin .filter-btn.active {
+    background-color: var(--acad-nav-bg) !important;
+    border-color: var(--acad-nav-bg) !important;
+    color: #ffffff !important;
+}
+body.academic-skin .editorial-link,
+body.academic-skin main a[href^="mailto:"],
+body.academic-skin main a[href^="http"] {
+    color: var(--acad-link) !important;
+    text-decoration-color: rgba(9, 105, 218, 0.4) !important;
+}
+body.academic-skin .editorial-link:hover,
+body.academic-skin main a[href^="mailto:"]:hover,
+body.academic-skin main a[href^="http"]:hover {
+    color: var(--acad-link-hover) !important;
+    text-decoration-color: var(--acad-link-hover) !important;
+}
+
+/* Scroll Progress, Timeline & Portrait Frame */
+body.academic-skin .scroll-progress-bar {
+    background: var(--acad-link) !important;
+}
+body.academic-skin .timeline-rail::before {
+    background: var(--acad-border) !important;
+}
+body.academic-skin #particle-canvas {
+    border: 1px solid var(--acad-border);
+    border-radius: 4px;
+    background: var(--acad-surface);
+}
+
+/* Footer */
+body.academic-skin footer {
+    background-color: var(--acad-surface) !important;
+    border-top: 1px solid var(--acad-border) !important;
+    color: var(--acad-muted) !important;
+}
+body.academic-skin footer div {
+    color: var(--acad-muted) !important;
+}
