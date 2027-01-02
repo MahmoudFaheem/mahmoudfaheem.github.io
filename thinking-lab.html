@@ -122,9 +122,11 @@
 <footer class="border-t border-ink-200 dark:border-ink-800 py-8 text-center text-xs text-ink-500"><a href="index.html" class="underline">Mahmoud Faheem</a> · Scientific Thinking Lab · <span id="year"></span></footer>
 <script>
   const root=document.documentElement;
-  const saved=localStorage.getItem('mf-theme');
+  function safeGetTheme(){try{return localStorage.getItem('mf-theme')}catch(error){return null}}
+  function safeSetTheme(value){try{localStorage.setItem('mf-theme',value)}catch(error){}}
+  const saved=safeGetTheme();
   if(saved==='dark'||(!saved&&window.matchMedia('(prefers-color-scheme: dark)').matches)) root.classList.add('dark');
-  document.getElementById('themeToggle').addEventListener('click',()=>{root.classList.toggle('dark');localStorage.setItem('mf-theme',root.classList.contains('dark')?'dark':'light')});
+  document.getElementById('themeToggle').addEventListener('click',()=>{root.classList.toggle('dark');safeSetTheme(root.classList.contains('dark')?'dark':'light')});
   const search=document.getElementById('search');
   const filters=[...document.querySelectorAll('.filter')];
   let active='all';
