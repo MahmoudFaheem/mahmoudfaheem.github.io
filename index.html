@@ -799,8 +799,10 @@
         const yearEl = document.getElementById('yearSpan');
         if (yearEl) yearEl.textContent = new Date().getFullYear();
 
+        function safeGetTheme() { try { return localStorage.getItem('theme'); } catch (error) { return null; } }
+        function safeSetTheme(value) { try { localStorage.setItem('theme', value); } catch (error) {} }
         function initTheme() {
-            const saved = localStorage.getItem('theme');
+            const saved = safeGetTheme();
             if (saved === 'light') {
                 document.documentElement.classList.remove('dark');
             } else {
@@ -814,10 +816,10 @@
             themeToggleBtn.addEventListener('click', () => {
                 if (document.documentElement.classList.contains('dark')) {
                     document.documentElement.classList.remove('dark');
-                    localStorage.setItem('theme', 'light');
+                    safeSetTheme('light');
                 } else {
                     document.documentElement.classList.add('dark');
-                    localStorage.setItem('theme', 'dark');
+                    safeSetTheme('dark');
                 }
                 if (typeof initParticles === 'function') initParticles();
             });
